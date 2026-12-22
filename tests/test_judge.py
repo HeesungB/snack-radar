@@ -1,0 +1,83 @@
+import io
+import os
+import sys
+import unittest
+import urllib.error
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+import judge  # noqa: E402
+
+
+def post(key, title, **kw):
+    return {"key": key, "source": "퍅미", "title": title, "url": "https://example.com/" + key, **kw}
+
+
+def add(key, name, **kw):
+    return {"action": "add", "keys": [key], "name": name, "category": "과자", "feature": "바삭한 과자", **kw}
+
+
+class Clean(unittest.TestCase):
+    def test_원문에_없는_값은_지운다(self):
+        box = {"a": post("a", "감자칩 출시", store="CU", body="2026-12-20 가격은 1,700원")}
+        d = judge.clean(add("a", "감자칩", price=2000, date="2026-12-25", date_type="출시",
+                            stores=["GS25"], exclusive=True), box)
+        self.assertEqual(d["stores"], ["CU"])
+        for k in ("price", "date", "date_type", "exclusive"):
+            self.assertNotIn(k, d)
+
+    def test_원문에_있는_값은_남긴다(self):
+        box = {"a": post("a", "감자칩", store="CU", body="CU 단독으로 오는 24일 1,700원에 나온다. 12월 20일 발표")}
+        d = judge.clean(add("a", "감자칩", price=1700, date="2026-12-24", date_type="출시",
+                            stores=["CU"], exclusive=True), box)
+        self.assertEqual((d["price"], d["date"], d["exclusive"]), (1700, "2026-12-24", True))
+
+    def test_꾸밈_기호를_지운다(self):
+        d = judge.clean(add("a", "감자칩", feature="달콤 · 바삭 — 겨울 한정"), {"a": post("a", "감자칩")})
+        self.assertEqual(d["feature"], "달콤, 바삭, 겨울 한정")
+
+
+class Judge(unittest.TestCase):
+    def test_빠진_글은_다시_묻고_그래도_없으면_내일로_미룬다(self):
+        asked, seen, products = [], {}, []
+
+        def ask(parts, schema):
+            asked.append(parts[0]["text"])
+            return {"decisions": [add("a", "감자칩")]}
+        log, left = judge.judge([post("a", "감자칩"), post("b", "초코볼")], products, seen, ask)
+        self.assertEqual((log["add"], len(asked), list(seen)), (1, 2, ["a"]))
+        self.assertIn("b", left[0])
+
+    def test_비슷한_상품은_다시_물어_합친다(self):
+        old = {"id": "p0001", "name": "초코 감자칩 대파맛", "stores": ["CU"], "sources": [], "date": "2026-12-01",
+               "date_type": "확인", "first_seen": "2026-12-01"}
+        answers = [[add("a", "초코 감자칩 대파")], [{"action": "merge", "keys": ["a"], "id": "p0001"}]]
+        answers[0][0]["name"] = "신상 초코 감자칩 대파맛"
+        seen, products = {}, [old]
+        log, left = judge.judge([post("a", "초코 감자칩", store="GS25")], products, seen,
+                                lambda *_: {"decisions": answers.pop(0)})
+        self.assertEqual((len(products), log["merge"], left), (1, 1, []))
+        self.assertEqual(products[0]["stores"], ["CU", "GS25"])
+
+    def test_모르는_글을_지어내면_무시한다(self):
+        products = []
+        judge.judge([post("a", "감자칩")], products, {}, lambda *_: {"decisions": [add("없는글", "가짜")]})
+        self.assertEqual(products, [])
+
+
+class Ask(unittest.TestCase):
+    def test_오류에_비밀_키가_나오지_않는다(self):
+        err = urllib.error.HTTPError(judge.API, 400, "bad", {}, io.BytesIO(b'{"error":"bad"}'))
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "dummy-key-for-test"}), \
+                mock.patch("urllib.request.urlopen", side_effect=err), self.assertRaises(RuntimeError) as c:
+            judge.ask([], {})
+        self.assertNotIn("dummy-key-for-test", str(c.exception))
+
+    def test_판단_기준을_지시서에서_읽는다(self):
+        self.assertIn("담는 것", judge.rules())
+        self.assertNotIn("## 지킬 것", judge.rules())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -12,6 +12,7 @@ import html
 import json
 import pathlib
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -271,7 +272,8 @@ def main():
     save("inbox.json", inbox)
     save("status.json", status)
     print("새 후보", len(inbox))
+    return 0 if any(s["ok"] for s in status.values()) else 1  # 모두 실패하면 뒤 작업을 멈춘다
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,0 +1,38 @@
+name: 신상 갱신
+on:
+  schedule:
+    - cron: "40 22 * * *"  # 한국 시간 아침 7시 40분
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - run: python collect.py
+      - name: Gemini 가 새 글 판단
+        run: python judge.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: python photos.py
+      - name: Gemini 가 새 사진 확인
+        run: python judge.py --photos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: python -m unittest discover -s tests
+      - run: python build.py
+      - name: 바뀐 내용 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet && exit 0
+          git commit -q -m "신상 갱신 $(TZ=Asia/Seoul date +%F)"
+          git push
