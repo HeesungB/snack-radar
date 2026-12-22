@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""여러 사이트에서 신상 후보를 모아 data/inbox.json 에 적는다.
+
+이미 처리한 글(data/seen.json)은 빼고 새것만 남긴다.
+한 곳이 실패해도 나머지는 계속하고, 결과를 data/status.json 에 남긴다.
+인스타그램과 농심 홈페이지는 자동 수집을 막아 두었으므로 읽지 않는다.
+"""
+import base64
+import concurrent.futures as cf
+import datetime as dt
+import html
+import json
+import pathlib
+import re
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).parent
+DATA = ROOT / "data"
+CACHE = ROOT / ".cache"  # 커밋하지 않는 임시 폴더
+KST = dt.timezone(dt.timedelta(hours=9))
+TODAY = dt.datetime.now(KST).date()
+UA = "Mozilla/5.0 (compatible; snack-radar/1.0)"
+
+
+def get(url, data=None, tries=2):
+    body = urllib.parse.urlencode(data).encode() if data else None
+    for n in range(tries):
+        try:
+            req = urllib.request.Request(url, body, {
+                "User-Agent": UA, "Accept": "application/json, text/html, */*",
+                "Accept-Language": "ko-KR,ko;q=0.9"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception:
+            if n == tries - 1:
+                raise
+            time.sleep(2)
+
+
+def text(s):
+    s = re.sub(r"(?s)<(script|style).*?</\1>|<!--.*?-->", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def won(s):
+    m = re.search(r"([\d,]{3,})\s*원?", s or "")
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def item(source, key, title, url, **kw):
+    return {"key": f"{source}:{key}", "source": source, "title": text(title), "url": url,
+            **{k: v for k, v in kw.items() if v not in (None, "", [])}}
+
+
+def month_day(s):
+    """'12/24 출시' 를 가장 가까운 연도의 날짜로 바꾼다."""
+    m = re.search(r"(\d{1,2})/(\d{1,2})", s or "")
+    if not m:
+        return None
+    days = []
+    for y in (TODAY.year - 1, TODAY.year, TODAY.year + 1):
+        try:
+            days.append(dt.date(y, int(m[1]), int(m[2])))
+        except ValueError:
+            pass
+    return min(days, key=lambda d: abs(d - TODAY)).isoformat() if days else None
+
+
+# ---- 편의점 -----------------------------------------------------------
+def cu(seen):
+    out = []
+    for code, kind in (("30", "과자"), ("40", "아이스크림")):
+        s = get("https://cu.bgfretail.com/product/productAjax.do", {
+            "pageIndex": 1, "searchMainCategory": code, "searchSubCategory": "", "listType": 0,
+            "searchCondition": "setA", "searchUseYn": "N", "gdIdx": 0, "codeParent": code})
+        for li in re.findall(r'(?s)<li class="prod_list">(.*?)</li>', s):
+            if 'class="new"' not in li:
+                continue
+            gid = re.search(r"view\((\d+)\)", li)
+            name = re.search(r'(?s)class="name"[^>]*>(.*?)</div>', li)
+            if not gid or not name:
+                continue
+            bar = re.search(r"/product/(\d{8,14})\.", li)
+            price = re.search(r"<strong>([\d,]+)</strong>", li)
+            url = f"https://cu.bgfretail.com/product/view.do?category=product&gdIdx={gid[1]}"
+            img = re.search(r'<img src="(//[^"]+/product/[^"]+)"', li)
+            out.append(item("CU", gid[1], name[1], url, kind=kind, store="CU",
+                            price=won(price[1]) if price else None, barcode=bar[1] if bar else None,
+                            image="https:" + img[1] if img else None))
+        time.sleep(1)
+    def detail(it):
+        try:
+            t = text(get(it["url"]))
+            m = re.search(r"상품 설명 (.*?)(?: 태그 (.*?))?(?: \+ 더보기| CU BGF리테일)", t)
+            if m:
+                it["body"], it["tags"] = m[1][:300], (m[2] or "")[:60]
+        except Exception:
+            pass  # 설명이 없어도 이름과 가격은 남긴다
+        time.sleep(0.2)
+    with cf.ThreadPoolExecutor(4) as ex:
+        list(ex.map(detail, [i for i in out if i["key"] not in seen]))
+    return out
+
+
+def seven(seen):
+    s = get("https://www.7-eleven.co.kr/product/listMoreAjax.asp",
+            {"intPageSize": 80, "intCurrPage": 1, "cateCd1": "", "cateCd2": "", "cateCd3": "", "pTab": 8})
+    return [item("세븐일레븐", m[3], m[1], "https://www.7-eleven.co.kr/product/hitProductList.asp",
+                 store="세븐일레븐", price=won(text(m[2])),
+                 image=(lambda i: "https://www.7-eleven.co.kr" + i[-1] if i else None)(
+                     re.findall(r'src="(/upload/product/[^"]+)"', m[0])))
+            for m in re.finditer(r"""(?s)class="pic_product">(?:(?!class="tit_product").)*class="tit_product">(.*?)</span>.*?class="price_list">(.*?)</dd>.*?fncGoView\('(\d+)'\)""", s)]
+
+
+def gs25(seen):
+    d = json.loads(get("https://www.gsretail.com/api/homepage/news/news/selectPressRelease?pageNo=1&pageSize=20"))
+    return [item("GS리테일 보도자료", a["prrSeqno"], a["prrTitle"],
+                 "https://www.gsretail.com/news/press-releases",
+                 published=a["regDttm"][:10], store="GS25", body=text(a.get("prrCntnt") or "")[:1500])
+            for a in d["list"]]
+
+
+# ---- 과자 회사 --------------------------------------------------------
+def with_body(items, seen):
+    """신제품 소식으로 보이는 새 보도자료만 본문을 붙인다."""
+    def body(it):
+        try:
+            page = re.sub(r"data:image/[^\"']+", "", get(it["url"]))
+            if it["source"].startswith("빙그레"):
+                img = re.search(r'(?i)<img[^>]+src="([^"]*(?:upload|editor|board|news)[^"]*\.(?:jpe?g|png|webp))"', page)
+                if img:
+                    it["image"] = urllib.parse.urljoin(it["url"], img[1])
+            t = text(page)
+            head = re.sub(r"\s*\.\.\.$", "", it["title"])[:18]
+            at = t.rfind(head, 0, max(len(t) * 3 // 4, 1))
+            it["body"] = t[max(at, 0):][:1500]
+        except Exception:
+            pass  # 본문을 못 읽어도 제목과 링크는 남긴다
+        time.sleep(0.3)
+    want = [i for i in items if i["key"] not in seen and (
+        i["source"].endswith("신제품") or re.search(r"출시|신제품|선보|한정|에디션|귀환|선봬|새로|[‘']", i["title"]))]
+    with cf.ThreadPoolExecutor(3) as ex:
+        list(ex.map(body, want))
+    return items
+
+
+def crown(seen):
+    s = get("https://www.crown.co.kr/sns/news")
+    # 크라운은 사진 주소 없이 화면 안에 사진을 넣어 두므로, 새 글의 사진만 임시 폴더에 꺼내 둔다
+    CACHE.mkdir(exist_ok=True)
+    pics = {}
+    for no, b64 in re.findall(r"""<img onclick="view\('(\d+)'\)"\s+src="data:image/\w+;base64,([^"]+)""", s):
+        if f"크라운 보도자료:{no}" not in seen:
+            (CACHE / f"crown_{no}").write_bytes(base64.b64decode(b64))
+            pics[no] = f"cache:crown_{no}"
+    s = re.sub(r"data:image/[^\"']+", "", s)
+    return with_body([item("크라운 보도자료", m[1], m[2], f"https://www.crown.co.kr/sns/news/view?idx={m[1]}", published=m[3],
+                 image=pics.get(m[1]))
+            for m in re.finditer(r"""(?s)<a onclick="view\('(\d+)'\)" class="tit"[^>]*>(.*?)</a>.*?(20\d\d-\d\d-\d\d)""", s)], seen)
+
+
+def lotte(seen):
+    s = get("https://www.lottewellfood.com/prcenter/news")
+    return with_body([item("롯데웰푸드 보도자료", m[1], m[2], f"https://www.lottewellfood.com/prcenter/news/{m[1]}", published=m[3],
+                 image=(re.search(r'<img src="\s*(https?://[^"]+)"', m[0]) or [None, None])[1])
+            for m in re.finditer(r'(?s)href="/prcenter/news/(\d+)\?[^"]*".*?fnt-title-s2">(.*?)</div>.*?(20\d\d-\d\d-\d\d)', s)], seen)
+
+
+def orion(seen):
+    s = get("https://www.orionworld.com/board/list/87")
+    out = [item("오리온 보도자료", m[1], m[2], f"https://www.orionworld.com/board/view/87?boardno={m[1]}",
+                published=m[3].replace(".", "-"))
+           for m in re.finditer(r'(?s)href="/board/view/87\?boardno=(\d+)[^"]*".*?<h8>(.*?)</h8>\s*<span class="date">([\d.]+)', s)]
+    time.sleep(1)
+    s = get("https://www.orionworld.com/goods/list/25?badge=new")
+    out += [item("오리온 신제품", m[1], m[3], f"https://www.orionworld.com/goods/view/25?goodsno={m[1]}", kind="과자",
+                 image="https://www.orionworld.com" + m[2])
+            for m in re.finditer(r'(?s)href="/goods/view/25\?[^"]*goodsno=(\d+)[^"]*".*?<img src="([^"]+)".*?<h8>(.*?)</h8>', s)]
+    return with_body(out, seen)
+
+
+def binggrae(seen):
+    s = get("https://www.bing.co.kr/news/news_announced")
+    return with_body([item("빙그레 보도자료", m[1], m[2], f"https://www.bing.co.kr/news/news_announced_view?anno_idx={m[1]}", published=m[3])
+            for m in re.finditer(r'(?s)news_announced_view\?anno_idx=(\d+)">(.*?)</a>.*?(20\d\d-\d\d-\d\d)', s)], seen)
+
+
+# ---- 모음 사이트 ------------------------------------------------------
+def pyakmi(seen):
+    out = []
+    months = {TODAY.strftime("%Y-%m"), (TODAY + dt.timedelta(days=7)).strftime("%Y-%m")}
+    for ym in sorted(months):
+        try:
+            s = get(f"https://pyakmi.com/new-products/monthly/{ym}/category/1")
+        except Exception:
+            if ym == TODAY.strftime("%Y-%m"):
+                raise
+            continue
+        for c in re.findall(r'(?s)<a href="(https://pyakmi\.com/products/\d+)" class="new-card(.*?)</a>', s):
+            name = re.search(r"(?s)new-card-name[^>]*>(.*?)</h", c[1])
+            ps = [text(p) for p in re.findall(r"(?s)<p [^>]*>(.*?)</p>", c[1])]
+            img = re.search(r'<img src="([^"]+)"', c[1])
+            alt = re.search(r'alt="(CU|GS25|세븐일레븐|이마트24) ', c[1])
+            if name:
+                day = next((p for p in ps if re.search(r"\d+/\d+", p) and len(p) < 20), None)
+                out.append(item("퍅미", c[0].rsplit("/", 1)[1], name[1], c[0], store=alt[1] if alt else None,
+                                body=max(ps, key=len, default="")[:400], release=month_day(day),
+                                image=img[1] if img else None,
+                                price=next((won(p) for p in ps if re.fullmatch(r"[\d,]+원", p)), None)))
+        time.sleep(1)
+    s = get("https://pyakmi.com/new-products?category_id=7")
+    for c in re.findall(r'(?s)<a href="(https://pyakmi\.com/products/\d+)" class="new-card(.*?)</a>', s):
+        name = re.search(r"(?s)new-card-name[^>]*>(.*?)</h", c[1])
+        ps = [text(p) for p in re.findall(r"(?s)<p [^>]*>(.*?)</p>", c[1])]
+        img = re.search(r'<img src="([^"]+)"', c[1])
+        if name:
+            out.append(item("퍅미", c[0].rsplit("/", 1)[1], name[1], c[0], body=max(ps, key=len, default="")[:400],
+                            image=img[1] if img else None))
+    return out
+
+
+def cocofun(seen):
+    s = get("https://cocofun.com/new_products.php")
+    out = []
+    for no, c in re.findall(r'(?s)<a href="new_product\.php\?id=(\d+)" class="product-card"(.*?)</a>', s):
+        name = re.search(r'(?s)class="product-name"[^>]*>(.*?)</div>', c)
+        if not name:
+            continue
+        store = re.match(r"(CU|GS25|세븐일레븐|이마트24)\b", text(name[1]))
+        ym, price = re.search(r"20\d\d\.\d\d", c), re.search(r'(?s)class="price-sale"[^>]*>(.*?)</div>', c)
+        out.append(item("코코펀", no, name[1], f"https://cocofun.com/new_product.php?id={no}",
+                        store=store[1] if store else None, month=ym[0] if ym else None,
+                        price=won(text(price[1])) if price else None))
+    return out
+
+
+SOURCES = {"CU": cu, "세븐일레븐": seven, "GS25": gs25, "크라운": crown, "롯데웰푸드": lotte,
+           "오리온": orion, "빙그레": binggrae, "퍅미": pyakmi, "코코펀": cocofun}
+
+
+def load(name, default):
+    p = DATA / name
+    return json.loads(p.read_text("utf-8")) if p.exists() else default
+
+
+def save(name, obj):
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+
+def main():
+    seen, inbox, status = load("seen.json", {}), [], load("status.json", {})
+    now = dt.datetime.now(KST).isoformat(timespec="minutes")
+    with cf.ThreadPoolExecutor(len(SOURCES)) as ex:
+        jobs = {name: ex.submit(fn, seen) for name, fn in SOURCES.items()}
+        for name, job in jobs.items():
+            old = status.get(name, {})
+            try:
+                got = job.result()
+                if not got:
+                    raise RuntimeError("읽었지만 상품을 하나도 찾지 못함")
+                uniq = {i["key"]: i for i in got}
+                fresh = [i for k, i in uniq.items() if k not in seen]
+                inbox += fresh
+                status[name] = {"ok": True, "checked": now, "last_ok": now, "found": len(uniq), "new": len(fresh)}
+            except Exception as e:
+                status[name] = {"ok": False, "checked": now, "last_ok": old.get("last_ok"),
+                                "error": f"{type(e).__name__}: {e}"[:160]}
+            print(name, status[name])
+    save("inbox.json", inbox)
+    save("status.json", status)
+    print("새 후보", len(inbox))
+
+
+if __name__ == "__main__":
+    main()

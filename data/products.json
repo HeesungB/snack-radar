@@ -1,0 +1,3366 @@
+[
+ {
+  "name": "빅콘 레드벨벳",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "레드벨벳 케이크 맛 옥수수 스낵. 보통 콘 스낵보다 약 70% 크고 80만 봉만 판매",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-22",
+  "date_type": "소개",
+  "price": 1700,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29079"
+   },
+   {
+    "name": "크라운 보도자료",
+    "url": "https://www.crown.co.kr/sns/news/view?idx=88302"
+   }
+  ],
+  "barcodes": [
+   "8801111967891"
+  ],
+  "aliases": [
+   "크라운)빅콘레드벨벳"
+  ],
+  "id": "p0001",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967891.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967891.jpg"
+ },
+ {
+  "name": "키커바 레드벨벳",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "밀크초콜릿에 레드벨벳 크림치즈 맛을 더한 초코 웨이퍼바. 겨울 한정",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-22",
+  "date_type": "소개",
+  "price": 1500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29078"
+   },
+   {
+    "name": "크라운 보도자료",
+    "url": "https://www.crown.co.kr/sns/news/view?idx=88302"
+   }
+  ],
+  "barcodes": [
+   "8801111967846"
+  ],
+  "aliases": [
+   "크라운)키커바레드벨벳"
+  ],
+  "id": "p0002",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967846.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967846.jpg"
+ },
+ {
+  "name": "크리스마스 선물세트 3종",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "산타양말, 산타우체통, 하임하우스로 구성한 과자 선물세트",
+  "stores": [],
+  "date": "2026-12-14",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "크라운 보도자료",
+    "url": "https://www.crown.co.kr/sns/news/view?idx=88301"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0003",
+  "first_seen": "2026-12-22",
+  "images": [
+   "cache:crown_88301"
+  ],
+  "photo": "img/p0003.webp"
+ },
+ {
+  "name": "C콘칲 김장김치맛",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "갓 담근 김장김치의 매콤짭짤한 맛을 살린 옥수수 과자. 100만 봉 한정",
+  "stores": [],
+  "date": "2026-12-03",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "크라운 보도자료",
+    "url": "https://www.crown.co.kr/sns/news/view?idx=88300"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0004",
+  "first_seen": "2026-12-22",
+  "images": [
+   "cache:crown_88300"
+  ],
+  "photo": "img/p0004.webp"
+ },
+ {
+  "name": "미니쉘 딸기, 아몬드",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "2년 만에 다시 나온 크림 든 한입 초콜릿. 스틱형 포장 그대로",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-01",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "크라운 보도자료",
+    "url": "https://www.crown.co.kr/sns/news/view?idx=88299"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0005",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111966429.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111966429.jpg"
+ },
+ {
+  "name": "죠리퐁 흑당밀크",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "진한 흑당 시럽 맛을 살린 죠리퐁",
+  "stores": [],
+  "date": "2026-11-10",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "크라운 보도자료",
+    "url": "https://www.crown.co.kr/sns/news/view?idx=88292"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/620"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "크라운 죠리퐁 흑당밀크"
+  ],
+  "id": "p0006",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1794670216_6af87e882f118.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1794670216_6af87e882f118.webp"
+ },
+ {
+  "name": "프리미엄 가나 쇼콜라 립파이 K-에디션",
+  "maker": "롯데웰푸드",
+  "category": "과자",
+  "feature": "무궁화 그림 포장의 한정판. 페스츄리에 밀크 초콜릿을 입힌 파이",
+  "stores": [],
+  "date": "2026-12-11",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "롯데웰푸드 보도자료",
+    "url": "https://www.lottewellfood.com/prcenter/news/2176"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0007",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://webimage.ldcc.co.kr/upload/conf/upload/2026/12/11/202612114b370b1f009c4e3.png"
+  ],
+  "photo": "https://webimage.ldcc.co.kr/upload/conf/upload/2026/12/11/202612114b370b1f009c4e3.png"
+ },
+ {
+  "name": "칸쵸 초코호빵",
+  "maker": "롯데웰푸드",
+  "category": "디저트",
+  "feature": "초코크림을 채우고 윗면에 칸쵸 캐릭터와 이름을 새긴 호빵",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "date": "2026-12-09",
+  "date_type": "출시",
+  "price": 1900,
+  "sources": [
+   {
+    "name": "롯데웰푸드 보도자료",
+    "url": "https://www.lottewellfood.com/prcenter/news/2173"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/702"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "롯데 칸쵸초코호빵 1입"
+  ],
+  "id": "p0008",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653824_6b16c30020432.webp",
+   "https://webimage.ldcc.co.kr/upload/conf/upload/2026/12/09/20261209be88ffd83f1d4d9.png"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653824_6b16c30020432.webp"
+ },
+ {
+  "name": "칸쵸 옥수수호빵",
+  "maker": "롯데웰푸드",
+  "category": "디저트",
+  "feature": "달콤하고 고소한 옥수수 맛 호빵. 윗면에 칸쵸 캐릭터와 이름을 새김",
+  "stores": [],
+  "date": "2026-12-09",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "롯데웰푸드 보도자료",
+    "url": "https://www.lottewellfood.com/prcenter/news/2173"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0009",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://webimage.ldcc.co.kr/upload/conf/upload/2026/12/09/20261209be88ffd83f1d4d9.png"
+  ],
+  "photo": "https://webimage.ldcc.co.kr/upload/conf/upload/2026/12/09/20261209be88ffd83f1d4d9.png"
+ },
+ {
+  "name": "끌레도르 호그와트 기숙사 배정 모자",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "해리포터 모자 모양 초코 아이스크림. 열면 기숙사 네 곳 중 하나가 나옴",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-22",
+  "date_type": "소개",
+  "price": 4500,
+  "sources": [
+   {
+    "name": "빙그레 보도자료",
+    "url": "https://www.bing.co.kr/news/news_announced_view?anno_idx=383"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29063"
+   }
+  ],
+  "barcodes": [
+   "8801104955003"
+  ],
+  "aliases": [
+   "빙그레)해리포터모자바"
+  ],
+  "id": "p0010",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104955003.jpg",
+   "https://www.bing.co.kr/img/sub/news/news_logo.png"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104955003.jpg"
+ },
+ {
+  "name": "클린라벨 아이스크림",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "유화제, 증점제, 색소를 쓰지 않고 국내산 원유와 유크림으로 만든 아이스크림",
+  "stores": [],
+  "date": "2026-11-20",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "빙그레 보도자료",
+    "url": "https://www.bing.co.kr/news/news_announced_view?anno_idx=377"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0011",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://image.zdnet.co.kr/2026/11/20/a813c2430122419c5d091a22ffebb407.jpg",
+   "https://www.bing.co.kr/img/sub/news/news_logo.png"
+  ],
+  "photo": "https://image.zdnet.co.kr/2026/11/20/a813c2430122419c5d091a22ffebb407.jpg"
+ },
+ {
+  "name": "오리지널 삼겹살칩 참기름소금맛",
+  "maker": "빙그레",
+  "category": "과자",
+  "feature": "구운 삼겹살을 참기름소금에 찍어 먹는 맛의 스낵. 편의점에 먼저 출시",
+  "stores": [],
+  "date": "2026-11-10",
+  "date_type": "출시",
+  "sources": [
+   {
+    "name": "빙그레 보도자료",
+    "url": "https://www.bing.co.kr/news/news_announced_view?anno_idx=374"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/615"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0012",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1794670203_6af87e7b02952.webp",
+   "https://www.bing.co.kr/img/sub/news/news_logo.png"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1794670203_6af87e7b02952.webp"
+ },
+ {
+  "name": "뉴룽지 김자반맛",
+  "maker": "오리온",
+  "category": "과자",
+  "feature": "구수한 누룽지 과자에 짭조름한 김자반을 더한 맛",
+  "stores": [],
+  "sources": [
+   {
+    "name": "오리온 신제품",
+    "url": "https://www.orionworld.com/goods/view/25?goodsno=187"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0013",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://www.orionworld.com/upload/goods/006bc9f5c1f1420294ab0e5421ad40b8.png"
+  ],
+  "photo": "https://www.orionworld.com/upload/goods/006bc9f5c1f1420294ab0e5421ad40b8.png"
+ },
+ {
+  "name": "찍먹 꼬북칩 치미추리소스맛",
+  "maker": "오리온",
+  "category": "과자",
+  "feature": "네 겹 꼬북칩을 매콤상큼한 치미추리 소스에 찍어 먹는 과자",
+  "stores": [
+   "CU"
+  ],
+  "sources": [
+   {
+    "name": "오리온 신제품",
+    "url": "https://www.orionworld.com/goods/view/25?goodsno=186"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29031"
+   }
+  ],
+  "barcodes": [
+   "8801117001162"
+  ],
+  "aliases": [
+   "꼬북칩 치미추리",
+   "오리온)꼬북칩치미추리"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0014",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801117001162.jpg",
+   "https://www.orionworld.com/upload/goods/137a8359641eda4bd91f888ca2153d92.png"
+  ],
+  "price": 2000,
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801117001162.jpg"
+ },
+ {
+  "name": "로로멜로 딸기꾸덕바",
+  "maker": "GS25",
+  "category": "아이스크림",
+  "feature": "딸기 조각이 든 쫀득한 아이스크림에 딸기 코팅을 입힌 바. 12월 1+1 행사",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-09",
+  "date_type": "출시",
+  "price": 3300,
+  "sources": [
+   {
+    "name": "GS리테일 보도자료",
+    "url": "https://www.gsretail.com/news/press-releases"
+   },
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=48"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "GS25 로로멜로 딸기꾸덕바 (90ml · 12월 1+1 행사 아이스크림 디저트)"
+  ],
+  "id": "p0015",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://ecn.edailystatic.com/data/ecn/image/2026/12/09/ecn20261209000024.600x.0.jpg"
+  ],
+  "photo": "https://ecn.edailystatic.com/data/ecn/image/2026/12/09/ecn20261209000024.600x.0.jpg"
+ },
+ {
+  "name": "로로멜로 레어치즈타르트",
+  "maker": "GS25",
+  "category": "디저트",
+  "feature": "레어치즈케이크 위에 생딸기와 바삭한 크럼블을 올린 타르트",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-14",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "GS리테일 보도자료",
+    "url": "https://www.gsretail.com/news/press-releases"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0016",
+  "first_seen": "2026-12-22",
+  "images": []
+ },
+ {
+  "name": "피스타치오 머랭롤",
+  "maker": "조이",
+  "category": "디저트",
+  "feature": "폭신한 머랭 시트에 피스타치오 크림과 바삭한 카다이프를 넣은 롤",
+  "stores": [
+   "CU"
+  ],
+  "exclusive": true,
+  "date": "2026-12-17",
+  "date_type": "출시",
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29029"
+   },
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=53"
+   }
+  ],
+  "barcodes": [
+   "8800361442073"
+  ],
+  "aliases": [
+   "CU 피스타치오 머랭롤 (파블로바 스타일 머랭 · 피스타치오 크림 & 카다이프 · 12월 17일 단독 출시)",
+   "조이)피스타치오머랭롤"
+  ],
+  "id": "p0017",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442073.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442073.jpg"
+ },
+ {
+  "name": "라즈베리 머랭롤",
+  "maker": "조이",
+  "category": "디저트",
+  "feature": "머랭 시트에 라즈베리잼과 요거트 크림을 채운 롤",
+  "stores": [
+   "CU"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29047"
+   }
+  ],
+  "barcodes": [
+   "8800361442097"
+  ],
+  "aliases": [
+   "조이)라즈베리머랭롤"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0018",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442097.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442097.jpg"
+ },
+ {
+  "name": "그릭타임 그릭크래커 2종, 플레인그래놀라",
+  "maker": "그릭타임",
+  "category": "디저트",
+  "feature": "꾸덕한 그릭요거트에 크래커나 그래놀라를 곁들인 컵 디저트",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-02",
+  "date_type": "출시",
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/731"
+   },
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=46"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "CU 그릭타임 디저트 2종 (딸기그릭크래커 · 말차그릭크래커, 72시간 유청분리 꾸덕 그릭요거트)",
+   "그릭타임 그릭크래커 2종 & 플레인그래놀라"
+  ],
+  "id": "p0019",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653862_6b16c32642b98.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653862_6b16c32642b98.webp"
+ },
+ {
+  "name": "생초코파이 고구마",
+  "category": "디저트",
+  "feature": "고구마 크림을 넣고 화이트초콜릿을 입힌 생초코파이",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-01",
+  "date_type": "출시",
+  "price": 2900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/734"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0020",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653866_6b16c32a9d2a0.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653866_6b16c32a9d2a0.webp"
+ },
+ {
+  "name": "출판사 무제 협업 디저트 4종",
+  "category": "디저트",
+  "feature": "마카롱, 쿠키샌드, 씬쿠키, 토스트. 소설 한 장면을 듣는 오디오북 카드 동봉",
+  "stores": [
+   "CU"
+  ],
+  "exclusive": true,
+  "date": "2026-11-26",
+  "date_type": "출시",
+  "price": 2700,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=42"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "CU × 출판사 '무제' 협업 디저트 4종 (마카롱·쿠키샌드·씬쿠키·토스트, 오디오북 QR 카드 동봉)"
+  ],
+  "id": "p0021",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441700.jpg"
+  ],
+  "bad_images": [
+   "https://cocofun.com/assets/uploads/discounts/np_20261204_cu_muje_dessert.webp"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361441700.jpg"
+ },
+ {
+  "name": "로로멜로 떠먹는 딸기케이크",
+  "maker": "GS25",
+  "category": "디저트",
+  "feature": "숟가락으로 떠먹는 컵 모양 딸기 케이크",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-06",
+  "date_type": "출시",
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/711"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "로로멜로 떠먹는딸기케이크"
+  ],
+  "id": "p0022",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653836_6b16c30c8a98a.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653836_6b16c30c8a98a.webp"
+ },
+ {
+  "name": "휘태커스 미니슬랩 2종",
+  "maker": "휘태커스",
+  "category": "과자",
+  "feature": "아몬드 밀크와 호키포키 맛 초콜릿을 낱개 포장한 제품",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-04",
+  "date_type": "출시",
+  "price": 14900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/712"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0023",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653837_6b16c30db200a.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653837_6b16c30db200a.webp"
+ },
+ {
+  "name": "아침미소목장 찰떡초코파이 2종",
+  "maker": "아침미소목장",
+  "category": "디저트",
+  "feature": "제주 목장 우유와 찹쌀떡을 넣은 초코파이",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-03",
+  "date_type": "출시",
+  "price": 3900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/719"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0024",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653845_6b16c315ee4fe.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653845_6b16c315ee4fe.webp"
+ },
+ {
+  "name": "던킨 카라멜 크림 도넛",
+  "maker": "던킨",
+  "category": "디저트",
+  "feature": "구멍 없는 도넛에 카라멜 크림을 채움",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-03",
+  "date_type": "출시",
+  "price": 3600,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/713"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0025",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653839_6b16c30f1ac84.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653839_6b16c30f1ac84.webp"
+ },
+ {
+  "name": "태극당 크림단팥빵",
+  "maker": "태극당",
+  "category": "디저트",
+  "feature": "태극당과 함께 만든 크림 든 단팥빵",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-03",
+  "date_type": "출시",
+  "price": 3400,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/710"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0026",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653835_6b16c30b7682f.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653835_6b16c30b7682f.webp"
+ },
+ {
+  "name": "하트티라미수 헬로키티 에디션 2종",
+  "category": "디저트",
+  "feature": "초코 코팅을 깨서 떠먹는 티라미수. 오리지널과 딸기우유 맛, 사전예약 판매",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "date": "2026-12-23",
+  "date_type": "출시",
+  "price": 16500,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/644"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "id": "p0027",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1795012208_6afdb67082b40.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1795012208_6afdb67082b40.webp"
+ },
+ {
+  "name": "유자요거트모찌롤, 요거트샤인머스켓찹쌀떡",
+  "category": "디저트",
+  "feature": "요거트 크림에 쫀득한 떡 식감을 더한 디저트 두 가지",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "date": "2026-12-03",
+  "date_type": "출시",
+  "price": 3900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/703"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "유자요거트모찌롤 & 홍만당 요거트샤인머스켓찹쌀떡"
+  ],
+  "id": "p0028",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653825_6b16c301a26f7.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653825_6b16c301a26f7.webp"
+ },
+ {
+  "name": "오하요 저지우유푸딩 카페라떼",
+  "maker": "오하요",
+  "category": "디저트",
+  "feature": "일본 오하요의 저지우유 푸딩 카페라떼 맛. 한정 판매",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "exclusive": true,
+  "date": "2026-12-10",
+  "date_type": "출시",
+  "price": 4500,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=45"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "세븐일레븐 오하요 저지우유푸딩 카페라떼 (12월 10일 국내 단독 한정 출시)"
+  ],
+  "id": "p0029",
+  "first_seen": "2026-12-22",
+  "images": [],
+  "bad_images": [
+   "https://cocofun.com/assets/uploads/discounts/np_20261207_seven_ohayo_latte.webp"
+  ]
+ },
+ {
+  "name": "옐로우 구미초코볼 3종",
+  "maker": "이마트24",
+  "category": "과자",
+  "feature": "레몬, 키위, 망고 맛 젤리를 초콜릿으로 감싼 간식",
+  "stores": [
+   "이마트24"
+  ],
+  "exclusive": true,
+  "date": "2026-12-03",
+  "date_type": "출시",
+  "price": 1700,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/689"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "옐로우 구미초코볼 3종(레몬·키위·망고)"
+  ],
+  "id": "p0030",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1796653806_6b16c2ee6a60a.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1796653806_6b16c2ee6a60a.webp"
+ },
+ {
+  "name": "성수310 솔티초코붕어빵",
+  "maker": "이마트24",
+  "category": "디저트",
+  "feature": "헤이즐넛 초코크림을 넣은 찹쌀 반죽 붕어빵 4개입",
+  "stores": [
+   "이마트24"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=51"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "이마트24 성수310 솔티초코붕어빵 (4개입 · 헤이즐넛 초코크림 · 찹쌀반죽 겨울 간식)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0031",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8800296375958.JPG"
+  ],
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8800296375958.JPG"
+ },
+ {
+  "name": "딸기크림카스테라",
+  "category": "디저트",
+  "feature": "딸기잼과 딸기크림을 함께 넣은 카스테라",
+  "stores": [
+   "이마트24"
+  ],
+  "price": 3500,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=50"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "이마트24 딸기크림카스테라 (135g · 딸기잼·딸기크림 이중 샌딩 겨울 디저트)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0032",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8809494072430.JPG"
+  ],
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8809494072430.JPG"
+ },
+ {
+  "name": "성수310 폭신피자설기",
+  "maker": "이마트24",
+  "category": "디저트",
+  "feature": "피자 맛을 더한 냉동 떡 간식",
+  "stores": [
+   "이마트24"
+  ],
+  "price": 3400,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=47"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "이마트24 성수310 폭신피자설기 (80g · 175kcal 냉동 퓨전 떡 디저트)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0033",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8800244010948.JPG"
+  ],
+  "bad_images": [
+   "https://cocofun.com/assets/uploads/discounts/np_20261210_emart24_pizza_seolgi.webp"
+  ],
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8800244010948.JPG"
+ },
+ {
+  "name": "초코카다이프모찌",
+  "category": "디저트",
+  "feature": "피스타치오와 카다이프를 넣은 두바이 스타일 찹쌀떡",
+  "stores": [
+   "이마트24"
+  ],
+  "price": 3100,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=43"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "이마트24 초코카다이프모찌 (두바이 스타일 피스타치오)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0034",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8809243176808.JPG"
+  ],
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8809243176808.JPG"
+ },
+ {
+  "name": "스스스 우유크림샌드",
+  "category": "디저트",
+  "feature": "생딸기 네 알과 우유크림을 넣은 디저트 샌드위치",
+  "stores": [
+   "CU"
+  ],
+  "price": 3800,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=49"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "CU 스스스우유크림샌드 (생딸기 4알 · 우유크림 겨울 디저트 샌드위치)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0035",
+  "first_seen": "2026-12-22",
+  "images": [],
+  "bad_images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791138.jpg"
+  ]
+ },
+ {
+  "name": "프리미엄 가나 겨울 한정판 3종",
+  "maker": "롯데웰푸드",
+  "category": "과자",
+  "feature": "크림브륄레, 소금우유, 호지차 맛 초콜릿",
+  "stores": [],
+  "price": 4800,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=41"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "프리미엄 가나 2026 겨울 시즌 한정판 3종 (크림브륄레·소금우유·호지차 72g)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0036",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://cdn.nextdaily.co.kr/news/photo/202611/254523_354188_62.jpg"
+  ],
+  "bad_images": [
+   "https://cocofun.com/assets/uploads/discounts/np_20261203_ghana_premium.webp"
+  ],
+  "photo": "https://cdn.nextdaily.co.kr/news/photo/202611/254523_354188_62.jpg"
+ },
+ {
+  "name": "연세우유 씨앗호떡생크림빵",
+  "maker": "연세우유",
+  "category": "디저트",
+  "feature": "씨앗호떡 맛을 더한 겨울 한정 생크림빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 3600,
+  "sources": [
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=40"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "연세우유 씨앗호떡생크림빵 (겨울 시즌 한정)"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0037",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118040.jpg"
+  ],
+  "bad_images": [
+   "https://cocofun.com/assets/uploads/discounts/np_20261202_cu_hotteok_bread.webp"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118040.jpg"
+ },
+ {
+  "name": "레쉬피 겹겹이 초코찹쌀떡",
+  "maker": "레쉬피",
+  "category": "디저트",
+  "feature": "얇은 찹쌀떡 사이사이에 초코크림을 채운 디저트",
+  "stores": [
+   "CU"
+  ],
+  "price": 4500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29030"
+   },
+   {
+    "name": "코코펀",
+    "url": "https://cocofun.com/new_product.php?id=54"
+   }
+  ],
+  "barcodes": [
+   "8800402600141"
+  ],
+  "aliases": [
+   "CU 레쉬피 겹겹이초코찹쌀떡 (4겹 찹쌀떡 시트 · 꾸덕 초코크림 가나슈 · 12월 신상 디저트)",
+   "레쉬피)겹겹이초코찹쌀떡"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0038",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800402600141.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800402600141.jpg"
+ },
+ {
+  "name": "너구링",
+  "maker": "농심",
+  "category": "과자",
+  "feature": "양파링에 너구리 라면스프를 뿌려 먹는 맛을 제품으로 만든 스낵",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/456"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0039",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1791383409_6ac6577163228.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1791383409_6ac6577163228.webp"
+ },
+ {
+  "name": "포카칩 황치즈맛",
+  "maker": "오리온",
+  "category": "과자",
+  "feature": "황치즈 크림을 입히고 치즈 가루를 한 번 더 뿌린 감자칩",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/592"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/219"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0040",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1793802636_6aeb418c8d8b4.webp",
+   "https://pyakmi.com/storage/products/1788847363_6a9fa50370adc.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1793802636_6aeb418c8d8b4.webp"
+ },
+ {
+  "name": "신당동 짜장떡볶이 스낵",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "우리할매떡볶이와 함께 만든 짜장떡볶이 맛 스낵",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/304"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "해태 신당동짜장떡볶이 × 우리할매떡볶이"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0041",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1789526555_6aaa021be88f6.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1789526555_6aaa021be88f6.webp"
+ },
+ {
+  "name": "버터링 에쉬레버터",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "프랑스 에쉬레 버터를 넣어 버터 맛을 살린 쿠키",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/305"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "해태 버터링 with 에쉬레버터"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0042",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1789526505_6aaa01e915cc6.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1789526505_6aaa01e915cc6.webp"
+ },
+ {
+  "name": "ABC초코 한글 한정판",
+  "maker": "롯데웰푸드",
+  "category": "과자",
+  "feature": "알파벳 대신 한글 자음과 모음 모양으로 만든 초콜릿",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/273"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "롯데웰푸드 ABC초코 한글 한정판"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0043",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1789523520_6aa9f6405bc97.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1789523520_6aa9f6405bc97.webp"
+ },
+ {
+  "name": "요맘때 초코크러쉬 플레인",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "요거트 아이스크림에 초코 코팅과 딸기 토핑을 더함. 할인점과 온라인 판매",
+  "stores": [
+   "마트·온라인"
+  ],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/457"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0044",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1791383413_6ac6577586c2a.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1791383413_6ac6577586c2a.webp"
+ },
+ {
+  "name": "3:15pm 밀크티 베이커리 8종",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "대만 밀크티 브랜드와 함께 만든 밀크티 맛 빵과 디저트",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/424"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0045",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1791210623_6ac3b47f7582d.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1791210623_6ac3b47f7582d.webp"
+ },
+ {
+  "name": "포켓몬빵 30주년 7종",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "포켓몬스터 30주년 기념 포켓몬빵",
+  "stores": [],
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/185"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "포켓몬빵 30주년 신상 라인업 7종"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0046",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://pyakmi.com/storage/products/1788492011_6a9a38eb21f48.webp"
+  ],
+  "photo": "https://pyakmi.com/storage/products/1788492011_6a9a38eb21f48.webp"
+ },
+ {
+  "name": "트러플 하몽 팝콘",
+  "maker": "라라스윗",
+  "category": "과자",
+  "feature": "블랙트러플 향과 하몽의 감칠맛을 더한 대용량 팝콘",
+  "stores": [
+   "CU"
+  ],
+  "price": 6900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29081"
+   }
+  ],
+  "barcodes": [
+   "8809599362184"
+  ],
+  "aliases": [
+   "라라스윗)트러플하몽팝콘"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0047",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362184.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362184.jpg"
+ },
+ {
+  "name": "쥬얼스타 젤리초코볼",
+  "maker": "SA",
+  "category": "과자",
+  "feature": "초콜릿 속에 쫄깃한 딸기젤리를 넣은 티니핑 초코볼",
+  "stores": [
+   "CU"
+  ],
+  "price": 2200,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29077"
+   }
+  ],
+  "barcodes": [
+   "8800372655912"
+  ],
+  "aliases": [
+   "SA)쥬얼스타젤리초코볼"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0048",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655912.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655912.jpg"
+ },
+ {
+  "name": "빤쮸토끼 마시멜로우",
+  "maker": "보람",
+  "category": "과자",
+  "feature": "빤쮸토끼 모양 막대 마시멜로. 모양은 여섯 가지",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29070"
+   }
+  ],
+  "barcodes": [
+   "8809648263158"
+  ],
+  "aliases": [
+   "보람)빤쮸토끼마시멜로우"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0049",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809648263158.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809648263158.jpg"
+ },
+ {
+  "name": "미나미의 야채호빵",
+  "maker": "405",
+  "category": "디저트",
+  "feature": "불고기 소스에 채소와 돼지고기, 새송이버섯을 넣은 호빵. 스티커 동봉",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29061"
+   }
+  ],
+  "barcodes": [
+   "8801068947557"
+  ],
+  "aliases": [
+   "405)미나미의야호빵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0050",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg"
+ },
+ {
+  "name": "리브제나의 소세지호빵",
+  "maker": "405",
+  "category": "디저트",
+  "feature": "매콤한 고추장 소스에 소시지, 마카로니, 치즈를 넣은 호빵. 스티커 동봉",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29060"
+   }
+  ],
+  "barcodes": [
+   "8801068947540"
+  ],
+  "aliases": [
+   "405)리브제나의소세지호빵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0051",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg"
+ },
+ {
+  "name": "아기호빵맨 생크림빵",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "마스카포네 치즈 맛이 나는 작은 생크림빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29059"
+   }
+  ],
+  "barcodes": [
+   "8801068947366"
+  ],
+  "aliases": [
+   "삼립)아기호빵맨생크림빵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0052",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947366.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947366.jpg"
+ },
+ {
+  "name": "이노스케 흑당소보루",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "흑당 향 빵에 초코 소보로를 얹은 귀멸의 칼날 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2600,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29057"
+   }
+  ],
+  "barcodes": [
+   "8801068947236"
+  ],
+  "aliases": [
+   "귀칼)이노스케흑당소보루"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0053",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947236.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947236.jpg"
+ },
+ {
+  "name": "도우마 우유브레드",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "우유 커스터드를 넣은 부드러운 귀멸의 칼날 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2600,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29056"
+   }
+  ],
+  "barcodes": [
+   "8801068947205"
+  ],
+  "aliases": [
+   "귀칼)도우마우유브레드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0054",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947205.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947205.jpg"
+ },
+ {
+  "name": "네즈코의 베리샌드",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "베리크림을 넣은 귀멸의 칼날 크림샌드빵. 스티커 동봉",
+  "stores": [
+   "CU"
+  ],
+  "price": 2600,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29007"
+   }
+  ],
+  "barcodes": [
+   "8801068947243"
+  ],
+  "aliases": [
+   "귀칼)네즈코의베리샌드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0055",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947243.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947243.jpg"
+ },
+ {
+  "name": "젠이츠 크림카스테라",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "커스터드 크림이 든 귀멸의 칼날 카스테라. 스티커 동봉",
+  "stores": [
+   "CU"
+  ],
+  "price": 3500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29006"
+   }
+  ],
+  "barcodes": [
+   "8801068947229"
+  ],
+  "aliases": [
+   "귀칼)젠이츠크림카스테라"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0056",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947229.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947229.jpg"
+ },
+ {
+  "name": "탄지로의 회오리빵",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "초코 시트를 겹겹이 말고 가운데 초코크림을 넣은 빵. 스티커 동봉",
+  "stores": [
+   "CU"
+  ],
+  "price": 2600,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29005"
+   }
+  ],
+  "barcodes": [
+   "8801068947212"
+  ],
+  "aliases": [
+   "귀칼)탄지로의회오리빵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0057",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947212.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947212.jpg"
+ },
+ {
+  "name": "피스타치오 꾸덕케이크",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "초코 코팅과 코코아 가루로 마무리한 진한 케이크",
+  "stores": [
+   "CU"
+  ],
+  "price": 4800,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29055"
+   }
+  ],
+  "barcodes": [
+   "8801068947144"
+  ],
+  "aliases": [
+   "삼립)피스타치오꾸덕케"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0058",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947144.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947144.jpg"
+ },
+ {
+  "name": "꿀고구마 아시나요",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "부드러운 케이크 시트 사이에 고구마크림을 넣은 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29054"
+   }
+  ],
+  "barcodes": [
+   "8801068947069"
+  ],
+  "aliases": [
+   "삼립)꿀고구마아시나요"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0059",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947069.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947069.jpg"
+ },
+ {
+  "name": "호빵맨 쿠앤크샌드",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "초코 시트에 쿠키앤크림을 채운 샌드 케이크",
+  "stores": [
+   "CU"
+  ],
+  "price": 2400,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29053"
+   }
+  ],
+  "barcodes": [
+   "8801068946543"
+  ],
+  "aliases": [
+   "삼립)호빵맨쿠앤크샌드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0060",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946543.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946543.jpg"
+ },
+ {
+  "name": "구운감자 블랙",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "트러플 향 소금으로 맛을 낸 구운감자",
+  "stores": [
+   "CU"
+  ],
+  "price": 1400,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29052"
+   }
+  ],
+  "barcodes": [
+   "8801019321221"
+  ],
+  "aliases": [
+   "해태)구운감자블랙24g"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0061",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321221.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321221.jpg"
+ },
+ {
+  "name": "아이비 저당 크래커",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "80시간 발효해 바삭하고 당을 줄인 크래커",
+  "stores": [
+   "CU"
+  ],
+  "price": 1500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29051"
+   }
+  ],
+  "barcodes": [
+   "8801019321214"
+  ],
+  "aliases": [
+   "해태)아이비77g"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0062",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321214.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321214.jpg"
+ },
+ {
+  "name": "쥬얼스타 말랑젤리",
+  "maker": "SA",
+  "category": "과자",
+  "feature": "티니핑 캐릭터 모양의 큰 젤리. 타투스티커 동봉",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29048"
+   }
+  ],
+  "barcodes": [
+   "8800372655592"
+  ],
+  "aliases": [
+   "SA)쥬얼스타말랑젤리"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0063",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655592.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655592.jpg"
+ },
+ {
+  "name": "쥬얼스타 팝핑솜사탕",
+  "maker": "SA",
+  "category": "과자",
+  "feature": "톡톡 터지는 캔디가 든 네 가지 색 솜사탕",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28994"
+   }
+  ],
+  "barcodes": [
+   "8800372655899"
+  ],
+  "aliases": [
+   "SA)쥬얼스타팝핑솜사탕"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0064",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655899.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655899.jpg"
+ },
+ {
+  "name": "더블콘 솜사탕",
+  "maker": "에이블",
+  "category": "과자",
+  "feature": "아이스크림콘처럼 생긴 두 가지 맛 솜사탕",
+  "stores": [
+   "CU"
+  ],
+  "price": 1800,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29046"
+   }
+  ],
+  "barcodes": [
+   "8800292950098"
+  ],
+  "aliases": [
+   "에이블)더블콘솜사탕"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0065",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800292950098.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800292950098.jpg"
+ },
+ {
+  "name": "오션젤리 4입",
+  "maker": "비달",
+  "category": "과자",
+  "feature": "바다 생물 모양의 스페인 젤리",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29045"
+   }
+  ],
+  "barcodes": [
+   "8413178409391"
+  ],
+  "aliases": [
+   "비달)오션젤리4입"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0066",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409391.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409391.jpg"
+ },
+ {
+  "name": "다이노젤리 4입",
+  "maker": "비달",
+  "category": "과자",
+  "feature": "공룡 모양의 스페인 딸기향 젤리",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29044"
+   }
+  ],
+  "barcodes": [
+   "8413178409384"
+  ],
+  "aliases": [
+   "비달)다이노젤리4입"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0067",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409384.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409384.jpg"
+ },
+ {
+  "name": "페투치니 레드키위",
+  "maker": "스위트",
+  "category": "과자",
+  "feature": "씨가 톡톡 씹히는 달콤한 레드키위 맛 젤리",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29042"
+   }
+  ],
+  "barcodes": [
+   "4901360368549"
+  ],
+  "aliases": [
+   "스위트)페투치니레드키위"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0068",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360368549.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360368549.jpg"
+ },
+ {
+  "name": "페투치니 샤인",
+  "maker": "스위트",
+  "category": "과자",
+  "feature": "샤인머스캣과 화이트소다 맛이 나는 새콤달콤한 젤리",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29041"
+   }
+  ],
+  "barcodes": [
+   "4901360364404"
+  ],
+  "aliases": [
+   "스위트)페투치니샤인"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0069",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360364404.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360364404.jpg"
+ },
+ {
+  "name": "버릴스 다크 아몬드",
+  "maker": "키즈웰",
+  "category": "과자",
+  "feature": "가나산 카카오와 통아몬드를 쓴 다크 초콜릿",
+  "stores": [
+   "CU"
+  ],
+  "price": 3500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29033"
+   }
+  ],
+  "barcodes": [
+   "9556247545565"
+  ],
+  "aliases": [
+   "키즈웰)버릴스다크아몬드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0070",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/9556247545565.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/9556247545565.jpg"
+ },
+ {
+  "name": "마블 시나몬메이플빵",
+  "maker": "405",
+  "category": "디저트",
+  "feature": "시나몬을 바른 반죽을 꼬고 허니메이플 크림을 넣은 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 3200,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29032"
+   }
+  ],
+  "barcodes": [
+   "8809895791473"
+  ],
+  "aliases": [
+   "405)마블시나몬메이플빵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0071",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791473.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791473.jpg"
+ },
+ {
+  "name": "킷캣 청키 피넛버터",
+  "maker": "네슬레",
+  "category": "과자",
+  "feature": "두툼한 웨이퍼 사이에 피넛버터 맛을 넣은 초콜릿 과자",
+  "stores": [
+   "CU"
+  ],
+  "price": 2200,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29028"
+   }
+  ],
+  "barcodes": [
+   "3800020417447"
+  ],
+  "aliases": [
+   "네슬레)킷캣청키피넛버터"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0072",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3800020417447.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3800020417447.jpg"
+ },
+ {
+  "name": "데일리민트 레몬체리",
+  "maker": "PBICK",
+  "category": "과자",
+  "feature": "레몬과 체리 맛 무설탕 민트캔디",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29023"
+   }
+  ],
+  "barcodes": [
+   "8809682781663"
+  ],
+  "aliases": [
+   "PBICK)데일리민트레몬체리"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0073",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781663.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781663.jpg"
+ },
+ {
+  "name": "데일리민트 딸기블루베리",
+  "maker": "PBICK",
+  "category": "과자",
+  "feature": "딸기와 블루베리 맛 무설탕 민트캔디",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29022"
+   }
+  ],
+  "barcodes": [
+   "8809682781656"
+  ],
+  "aliases": [
+   "PBICK)데일리민트딸기블베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0074",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781656.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781656.jpg"
+ },
+ {
+  "name": "먼작귀 립스틱캔디",
+  "maker": "스위트",
+  "category": "과자",
+  "feature": "립스틱처럼 돌려 꺼내 먹는 캐릭터 캔디",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29020"
+   }
+  ],
+  "barcodes": [
+   "8809632256470"
+  ],
+  "aliases": [
+   "스위트)먼작귀립스틱캔디"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0075",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809632256470.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809632256470.jpg"
+ },
+ {
+  "name": "미각 꿀고구마 바스크치즈케이크",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "높은 온도에서 구운 바스크 치즈케이크",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29004"
+   }
+  ],
+  "barcodes": [
+   "8801068947137"
+  ],
+  "aliases": [
+   "삼립)미각꿀고구마바치케"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0076",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947137.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947137.jpg"
+ },
+ {
+  "name": "꿀고구마 보름달",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "폭신한 케이크 사이에 고구마크림을 넣은 보름달 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29003"
+   }
+  ],
+  "barcodes": [
+   "8801068947014"
+  ],
+  "aliases": [
+   "삼립)꿀고구마보름달"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0077",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947014.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947014.jpg"
+ },
+ {
+  "name": "허쉬 딥초코 파운드",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "허쉬 초코 맛을 진하게 살린 꾸덕한 파운드케이크",
+  "stores": [
+   "CU"
+  ],
+  "price": 2400,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29002"
+   }
+  ],
+  "barcodes": [
+   "8801068946444"
+  ],
+  "aliases": [
+   "삼립)허쉬딥초코파운드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0078",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946444.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946444.jpg"
+ },
+ {
+  "name": "오예스 빅위시케이크",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "카카오 시트에 딸기크림과 우유크림을 다섯 층으로 쌓은 큰 오예스",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28996"
+   }
+  ],
+  "barcodes": [
+   "8801019321252"
+  ],
+  "aliases": [
+   "오예스 BIG 케이크",
+   "해태)오예스BIG케이크"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0079",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321252.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321252.jpg"
+ },
+ {
+  "name": "몬치치 딸기우유샌드",
+  "maker": "서주",
+  "category": "아이스크림",
+  "feature": "몬치치 캐릭터의 딸기우유 샌드 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29066"
+   }
+  ],
+  "barcodes": [
+   "8801206007358"
+  ],
+  "aliases": [
+   "서주)몬치치딸기우유샌드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0080",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007358.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007358.jpg"
+ },
+ {
+  "name": "산리오 요거트모나카",
+  "maker": "서주",
+  "category": "아이스크림",
+  "feature": "그릭요거트에 자몽을 더한 모나카 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29065"
+   }
+  ],
+  "barcodes": [
+   "8801206007341"
+  ],
+  "aliases": [
+   "서주)산리오요거트모나카"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0081",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007341.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007341.jpg"
+ },
+ {
+  "name": "딸기요거트 미니컵",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "한 번에 먹기 좋은 크기의 딸기 생요거트 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29019"
+   }
+  ],
+  "barcodes": [
+   "8809599362061"
+  ],
+  "aliases": [
+   "라라스윗)딸기요거미니컵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0082",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362061.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362061.jpg"
+ },
+ {
+  "name": "바닐라빈 미니컵",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "한 번에 먹기 좋은 크기의 바닐라빈 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29018"
+   }
+  ],
+  "barcodes": [
+   "8809599362016"
+  ],
+  "aliases": [
+   "라라스윗)바닐라빈미니컵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0083",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362016.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362016.jpg"
+ },
+ {
+  "name": "초콜릿 미니컵",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "한 번에 먹기 좋은 크기의 초콜릿 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29017"
+   }
+  ],
+  "barcodes": [
+   "8809599362009"
+  ],
+  "aliases": [
+   "라라스윗)초콜릿미니컵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0084",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362009.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362009.jpg"
+ },
+ {
+  "name": "파리파리 샌드",
+  "maker": "모리나가",
+  "category": "아이스크림",
+  "feature": "바삭한 초콜릿과 촉촉한 비스킷, 바닐라 아이스크림을 겹친 샌드",
+  "stores": [
+   "CU"
+  ],
+  "price": 4000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28990"
+   }
+  ],
+  "barcodes": [
+   "4902888351747"
+  ],
+  "aliases": [
+   "모리나가)파리파리샌드"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0085",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4902888351747.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4902888351747.jpg"
+ },
+ {
+  "name": "통초코 더블초코",
+  "maker": "알렉스",
+  "category": "아이스크림",
+  "feature": "통초콜릿 안에 초코 아이스크림을 채운 바",
+  "stores": [
+   "CU"
+  ],
+  "price": 3800,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28969"
+   }
+  ],
+  "barcodes": [
+   "8809682781670"
+  ],
+  "aliases": [
+   "알렉스)통초코더블초코"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0086",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781670.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781670.jpg"
+ },
+ {
+  "name": "크런치 생초코바",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "초코 코팅을 입힌 당류 3.2g 생초코 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28858"
+   }
+  ],
+  "barcodes": [
+   "8809599361989"
+  ],
+  "aliases": [
+   "라라스윗)크런치생초코바"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0087",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361989.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361989.jpg"
+ },
+ {
+  "name": "크런치 저당말차",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "말차 초코 코팅을 입힌 당류 3.2g 말차 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28857"
+   }
+  ],
+  "barcodes": [
+   "8809599361941"
+  ],
+  "aliases": [
+   "라라스윗)크런치저당말차"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0088",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361941.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361941.jpg"
+ },
+ {
+  "name": "크런치 바닐라바",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "안팎에 바삭한 볼을 넣은 당류 3g 바닐라초코바",
+  "stores": [
+   "CU"
+  ],
+  "price": 3300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28426"
+   }
+  ],
+  "barcodes": [
+   "8809599361835"
+  ],
+  "aliases": [
+   "라라스윗)크런치바닐라바"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0089",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361835.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361835.jpg"
+ },
+ {
+  "name": "로열저지 우유콘",
+  "maker": "삼우",
+  "category": "아이스크림",
+  "feature": "영국 저지 우유를 넣은 진한 콘 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28795"
+   }
+  ],
+  "barcodes": [
+   "8809194495546"
+  ],
+  "aliases": [
+   "삼우)로열저지우유콘"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0090",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194495546.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194495546.jpg"
+ },
+ {
+  "name": "로열저지 초코모나카",
+  "maker": "삼우",
+  "category": "아이스크림",
+  "feature": "영국 저지 우유를 넣은 초코 모나카 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28287"
+   }
+  ],
+  "barcodes": [
+   "8809194494174"
+  ],
+  "aliases": [
+   "삼우)로열저지초코모나카"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0091",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494174.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494174.jpg"
+ },
+ {
+  "name": "로열저지 우유모나카",
+  "maker": "삼우",
+  "category": "아이스크림",
+  "feature": "영국 저지 우유를 넣은 우유 모나카 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28250"
+   }
+  ],
+  "barcodes": [
+   "8809194494167"
+  ],
+  "aliases": [
+   "삼우)로열저지우유모나카"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0092",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494167.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494167.jpg"
+ },
+ {
+  "name": "찰떡아이스 쿠키앤크림",
+  "maker": "롯데웰푸드",
+  "category": "아이스크림",
+  "feature": "쫀득한 찰떡 속에 쿠키앤크림 아이스크림을 넣음",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28697"
+   }
+  ],
+  "barcodes": [
+   "8801062887729"
+  ],
+  "aliases": [
+   "롯데)찰떡아이스쿠앤크"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0093",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062887729.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062887729.jpg"
+ },
+ {
+  "name": "망고요거트 파인트",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "망고 과육이 씹히는 요거트 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 11900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28655"
+   }
+  ],
+  "barcodes": [
+   "8809599361620"
+  ],
+  "aliases": [
+   "라라스윗)망고요거파인트"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0094",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361620.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361620.jpg"
+ },
+ {
+  "name": "바스크치즈 파인트",
+  "maker": "라라스윗",
+  "category": "아이스크림",
+  "feature": "치즈케이크 덩어리를 듬뿍 넣은 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 11900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28654"
+   }
+  ],
+  "barcodes": [
+   "8809599360517"
+  ],
+  "aliases": [
+   "라라스윗)바스크치즈파인"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0095",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599360517.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599360517.jpg"
+ },
+ {
+  "name": "잉어킹 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "잉어킹 모양의 오렌지 맛 소르베",
+  "stores": [
+   "CU"
+  ],
+  "price": 5900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28495"
+   }
+  ],
+  "barcodes": [
+   "8809971933636"
+  ],
+  "aliases": [
+   "피치)잉어킹소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0096",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933636.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933636.jpg"
+ },
+ {
+  "name": "창백츄 메타몽바",
+  "maker": "포코피아",
+  "category": "아이스크림",
+  "feature": "레몬 맛 창백츄와 포도 맛 메타몽을 붙인 바 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28491"
+   }
+  ],
+  "barcodes": [
+   "8809682781649"
+  ],
+  "aliases": [
+   "포코피아)창백츄메타몽바"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0097",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781649.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781649.jpg"
+ },
+ {
+  "name": "얼그레이밤콘",
+  "maker": "아이스크림 소사이어티",
+  "category": "아이스크림",
+  "feature": "셰프와 함께 만든 밤과 얼그레이 맛 콘 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28474"
+   }
+  ],
+  "barcodes": [
+   "8801206007327"
+  ],
+  "aliases": [
+   "아소)얼그레이밤콘"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0098",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007327.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007327.jpg"
+ },
+ {
+  "name": "딸기밀크티콘",
+  "maker": "아이스크림 소사이어티",
+  "category": "아이스크림",
+  "feature": "셰프와 함께 만든 딸기크림과 밀크티 맛 콘 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 3300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28473"
+   }
+  ],
+  "barcodes": [
+   "8801206007310"
+  ],
+  "aliases": [
+   "아소)딸기밀크티콘"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0099",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007310.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007310.jpg"
+ },
+ {
+  "name": "피카츄 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "피카츄 모양을 그대로 살린 소르베",
+  "stores": [
+   "CU"
+  ],
+  "price": 5900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28434"
+   }
+  ],
+  "barcodes": [
+   "8809971933544"
+  ],
+  "aliases": [
+   "피치)피카츄소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0100",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933544.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933544.jpg"
+ },
+ {
+  "name": "라즈베리앤쿠키바",
+  "maker": "하겐다즈",
+  "category": "아이스크림",
+  "feature": "바닐라 아이스크림에 코코아 쿠키와 라즈베리 조각을 넣은 바",
+  "stores": [
+   "CU"
+  ],
+  "price": 6900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28378"
+   }
+  ],
+  "barcodes": [
+   "3415587456299"
+  ],
+  "aliases": [
+   "하겐)라즈베리앤쿠키바"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0101",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415587456299.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415587456299.jpg"
+ },
+ {
+  "name": "카라멜와플 미니컵",
+  "maker": "하겐다즈",
+  "category": "아이스크림",
+  "feature": "카라멜 아이스크림에 카라멜 소스와 초콜릿 코팅을 더함",
+  "stores": [
+   "CU"
+  ],
+  "price": 6900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28377"
+   }
+  ],
+  "barcodes": [
+   "3415584314295"
+  ],
+  "aliases": [
+   "하겐)카라멜와플미니컵"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0102",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415584314295.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415584314295.jpg"
+ },
+ {
+  "name": "카라멜와플 파인트",
+  "maker": "하겐다즈",
+  "category": "아이스크림",
+  "feature": "카라멜 아이스크림에 카라멜 소스와 초콜릿 코팅을 더한 큰 통",
+  "stores": [
+   "CU"
+  ],
+  "price": 17900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28375"
+   }
+  ],
+  "barcodes": [
+   "3415583018293"
+  ],
+  "aliases": [
+   "하겐)카라멜와플파인트"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0103",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583018293.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583018293.jpg"
+ },
+ {
+  "name": "카페모카 파인트",
+  "maker": "하겐다즈",
+  "category": "아이스크림",
+  "feature": "커피 아이스크림에 카라멜 조각을 넣은 큰 통",
+  "stores": [
+   "CU"
+  ],
+  "price": 17900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28376"
+   }
+  ],
+  "barcodes": [
+   "3415583019290"
+  ],
+  "aliases": [
+   "하겐)카페모카파인트"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0104",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583019290.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583019290.jpg"
+ },
+ {
+  "name": "메타몽 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "메타몽 모양을 그대로 살린 소르베",
+  "stores": [
+   "CU"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28359"
+   }
+  ],
+  "barcodes": [
+   "8809971933322"
+  ],
+  "aliases": [
+   "피치)메타몽소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0105",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933322.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933322.jpg"
+ },
+ {
+  "name": "폼폼푸린 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "폼폼푸린 모양을 입체로 살린 소르베",
+  "stores": [
+   "CU"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28263"
+   }
+  ],
+  "barcodes": [
+   "8809971933582"
+  ],
+  "aliases": [
+   "피치)폼폼푸린소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0106",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933582.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933582.jpg"
+ },
+ {
+  "name": "한교동 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "한교동 표정을 입체로 살린 소르베",
+  "stores": [
+   "CU"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28262"
+   }
+  ],
+  "barcodes": [
+   "8809971933575"
+  ],
+  "aliases": [
+   "피치)한교동소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0107",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933575.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933575.jpg"
+ },
+ {
+  "name": "흰둥이 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "흰둥이 얼굴을 그대로 살린 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 4900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28203"
+   }
+  ],
+  "barcodes": [
+   "8809971933179"
+  ],
+  "aliases": [
+   "피치)흰둥이소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0108",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933179.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933179.jpg"
+ },
+ {
+  "name": "짱구 소르베",
+  "maker": "피치",
+  "category": "아이스크림",
+  "feature": "짱구 모양을 그대로 살린 아이스크림",
+  "stores": [
+   "CU"
+  ],
+  "price": 5900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28202"
+   }
+  ],
+  "barcodes": [
+   "8809971933162"
+  ],
+  "aliases": [
+   "피치)짱구소르베"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0109",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933162.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933162.jpg"
+ },
+ {
+  "name": "미니언즈 스탬프바",
+  "maker": "스위트",
+  "category": "아이스크림",
+  "feature": "도장으로도 쓰는 아크릴 키링이 든 미니언즈 아이스바",
+  "stores": [
+   "CU"
+  ],
+  "price": 3900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28288"
+   }
+  ],
+  "barcodes": [
+   "8809402813506"
+  ],
+  "aliases": [
+   "스위트)미니언즈스탬프바"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0110",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809402813506.jpg"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809402813506.jpg"
+ },
+ {
+  "name": "초코바닐라 케이크",
+  "maker": "하겐다즈",
+  "category": "아이스크림",
+  "feature": "바닐라 아이스크림으로 만든 케이크",
+  "stores": [
+   "CU"
+  ],
+  "price": 45000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28153"
+   }
+  ],
+  "barcodes": [
+   "8809276203908"
+  ],
+  "aliases": [
+   "하겐)초코바닐라케이크"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0111",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809276203908.png"
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809276203908.png"
+ },
+ {
+  "name": "로아커 카카오 45g",
+  "maker": "로아커",
+  "category": "과자",
+  "feature": "로아커의 카카오 맛 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2400,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "삼경)로아커카카오45g"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0112",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/80001/263.1.jpg"
+  ],
+  "photo": "https://www.7-eleven.co.kr/upload/product/80001/263.1.jpg"
+ },
+ {
+  "name": "말랑카우 딸기",
+  "maker": "롯데웰푸드",
+  "category": "과자",
+  "feature": "딸기 맛 말랑카우",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "롯데)말랑카우딸기79g"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0113",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg"
+  ],
+  "photo": "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg"
+ },
+ {
+  "name": "말차 붕어싸만코",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "말차 맛 붕어싸만코",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "빙그레)말차붕어싸만코150ml"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0114",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://ecn.edailystatic.com/data/ecn/image/2025/11/19/ecn20251119000011.551x482.0.png"
+  ],
+  "photo": "https://ecn.edailystatic.com/data/ecn/image/2025/11/19/ecn20251119000011.551x482.0.png"
+ },
+ {
+  "name": "ORIGO 화이트초코스틱",
+  "maker": "글로브",
+  "category": "과자",
+  "feature": "화이트초코 맛 스틱 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 1900,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "글로브)ORIGO화이트초코스틱40g"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0115",
+  "first_seen": "2026-12-22",
+  "images": [
+   "https://m.sevenstarmall.com/web/product/big/202605/637967eb40b117960303d7bed7dcca88.jpg"
+  ],
+  "photo": "https://m.sevenstarmall.com/web/product/big/202605/637967eb40b117960303d7bed7dcca88.jpg"
+ },
+ {
+  "name": "쿠앤크림 미니샌드",
+  "maker": "글로브",
+  "category": "과자",
+  "feature": "쿠키앤크림 맛의 작은 샌드 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2800,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+   }
+  ],
+  "barcodes": [],
+  "aliases": [
+   "글로브)쿠앤크림미니샌드80g"
+  ],
+  "date": "2026-12-22",
+  "date_type": "확인",
+  "id": "p0117",
+  "first_seen": "2026-12-22",
+  "images": []
+ }
+]
