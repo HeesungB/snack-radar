@@ -201,7 +201,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <script>
 // 관심 표시를 기기에 먼저 저장하고 서버와 맞추는 규칙. 화면(template.html)과 시험(tests/sync_sim.mjs)이 함께 쓴다.
 // 상태 s: code 링크 번호, dev 기기 번호, seq 이 기기에서 누른 순서, g 서버 목록의 이름, v 여기까지 본 번호, gap 서버 시계와의 차이(rtt 잴 때 걸린 시간, timed 잰 때),
-//         표시의 이름은 상품(관심), 상품~ate(먹어봄), 상품~r(내 후기), 상품~r~주인(다른 사람 후기, 받기만 한다)이다
+//         표시의 이름은 상품(관심 있음, 관심 없음, 먹어봄 가운데 하나), 상품~r(내 후기), 상품~r~주인(다른 사람 후기, 받기만 한다)이다
 //         srv 서버에서 받은 표시 {상품:[표시,번호]}, out 못 보낸 표시 {상품:[순서,표시,본 번호,누른 때]}, wipe 못 보낸 모두 지우기
 const Sync={
  start(code,dev,marks){const s={code,dev,seq:0,g:'',v:0,gap:null,rtt:0,timed:0,srv:{},out:{},wipe:null};
@@ -235,7 +235,8 @@ const read=k=>{try{return JSON.parse(memo.get(k))}catch{return null}};
 let link=null,mark=read('mark')||{};
 const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음'],['ate','먹어봄']];
 const hide=[]; // data/hidden_reviews.json 에 적은 후기는 보여 주지 않는다
-const has=(p,v)=>v==='ate'?mark[p.id+'~ate']==='yes':mark[p.id]===v;
+const stage=(m,id)=>m[id+'~ate']?'ate':m[id]||'',has=(p,v)=>stage(mark,p.id)===v; // 셋 가운데 하나. ~ate 는 먹어봄을 따로 적던 때의 이름이다
+const move=(m,id,v)=>({[id]:v,...m[id+'~ate']&&{[id+'~ate']:''}});
 const reviews=()=>{const o={};for(const k in mark){const[id,r,who]=k.split('~');if(r==='r'&&!hide.includes(k))(o[id]??=[])[who?'push':'unshift']({text:mark[k],mine:!who})}return o};
 const opts={store:[['','모든 곳'],['CU','CU'],['GS25','GS25'],['세븐일레븐','세븐일레븐'],['이마트24','이마트24'],['마트·온라인','마트, 온라인']],
  kind:[['','모든 종류'],['과자','과자'],['디저트','디저트'],['아이스크림','아이스크림']],
@@ -261,14 +262,15 @@ for(const b of $('view').children)b.onclick=()=>{S.view=b.dataset.v;memo.set('vi
 let timer;
 function hush(){clearTimeout(timer);$('toast').hidden=true}
 function say(text,act,f){hush();$('toast').firstChild.textContent=text;$('toast').lastChild.textContent=act;$('toast').lastChild.onclick=()=>{hush();f()};$('toast').hidden=false;timer=setTimeout(hush,6000)}
-async function put(id,pick){const at=Date.now();await edit(h=>{if(h.s)Sync.press(h.s,id,pick(Sync.view(h.s)[id]||''),at)}).catch(()=>{});
- if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[id]||'');if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw(true)}
-async function setMark(p,v){const ate=v==='ate',id=ate?p.id+'~ate':p.id,on=ate?'yes':v;let old;
- hush();await put(id,x=>{old=x;return x===on?'':on}); // 지금 상태는 저장하는 순간에 본다. 빠르게 두 번 눌러도 어긋나지 않는다
- const x=mark[id];
- if(ate&&x)say('먹어봄으로 표시했습니다.',mark[p.id+'~r']?'내 후기 고치기':'후기 쓰기',()=>talk(p));
- else if(S.tab?!has(p,S.tab):mark[p.id]==='no') // 지금 화면에서 사라졌을 때만 알린다
-  say(ate?'먹어봄 표시를 지웠습니다.':x==='no'?'관심 없음으로 옮겼습니다.':x==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.','되돌리기',()=>put(id,()=>old))}
+async function put(pick){const at=Date.now(); // pick 은 지금 표시를 보고 바꿀 것 {이름:표시}를 돌려준다. 저장하는 순간에 보므로 빠르게 두 번 눌러도 어긋나지 않는다
+ await edit(h=>{if(h.s)for(const[id,x]of Object.entries(pick(Sync.view(h.s))))Sync.press(h.s,id,x,at)}).catch(()=>{});
+ if(link)soon(1000);else{mark=read('mark')||{};for(const[id,x]of Object.entries(pick(mark)))if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw(true)}
+async function setMark(p,v){let old;
+ hush();await put(m=>{old=stage(m,p.id);return move(m,p.id,old===v?'':v)});
+ const x=stage(mark,p.id);
+ if(x==='ate')say('먹어봄으로 표시했습니다.',mark[p.id+'~r']?'내 후기 고치기':'후기 쓰기',()=>talk(p));
+ else if(S.tab&&x!==S.tab) // 지금 탭에서 사라졌을 때만 알린다
+  say(x==='no'?'관심 없음으로 옮겼습니다.':x==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.','되돌리기',()=>put(m=>move(m,p.id,old)))}
 // 후기. 상품에는 두 개까지 두 줄씩 보여 주고, 창을 열면 모두 보인다
 let now=null;const draft={},tidy=x=>x.trim().replace(/\n{3,}/g,'\n\n');
 function said(p,box,list){const ate=has(p,'ate'),key=JSON.stringify([ate,list]);if(box.dataset.k===key)return;box.dataset.k=key;
@@ -282,8 +284,8 @@ $('text').oninput=()=>{draft[now.id]=$('text').value;ready()};
 $('shut').onclick=()=>$('box').close();
 $('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 $('form').onsubmit=async e=>{e.preventDefault();const p=now,x=p&&tidy($('text').value);if(!x)return;delete draft[p.id];$('box').close();
- await put(p.id+'~r',()=>x);if(!has(p,'ate'))await put(p.id+'~ate',()=>'yes')};
-$('erase').onclick=async()=>{const p=now,id=p.id+'~r',my=mark[id];delete draft[p.id];$('box').close();await put(id,()=>'');say('내 후기를 지웠습니다.','되돌리기',()=>put(id,()=>my))};
+ await put(m=>({[p.id+'~r']:x,...stage(m,p.id)!=='ate'&&move(m,p.id,'ate')}))};
+$('erase').onclick=async()=>{const p=now,id=p.id+'~r',my=mark[id];delete draft[p.id];$('box').close();await put(()=>({[id]:''}));say('내 후기를 지웠습니다.','되돌리기',()=>put(()=>({[id]:my})))};
 $('q').oninput=e=>{S.q=flat(e.target.value);draw()};
 function toTop(){const bar=document.querySelector('.bar'),y=$('count').getBoundingClientRect().top+scrollY-bar.offsetHeight-14;if(scrollY>y)scrollTo(0,y)}
 const nodes=new Map(all.map(p=>[p,card(p)]));
@@ -314,12 +316,12 @@ function draw(keep){
  $('range').hidden=S.date!=='pick';$('from').value=S.from;$('to').value=S.to;$('from').max=S.to;$('to').min=S.from;
  const used=S.store||S.kind||S.date||S.price||S.q;$('reset').hidden=!used;
  const fit=all.filter(p=>(!S.store||p.stores.includes(S.store))&&(!S.kind||p.category===S.kind)&&inDate(p)&&inPrice(p)&&flat(p.name+(p.maker||'')+p.feature+p.find).includes(S.q));
- const L=fit.filter(p=>S.tab?has(p,S.tab):mark[p.id]!=='no'),hid=S.tab?0:fit.length-L.length;
- for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>v?has(p,v):mark[p.id]!=='no').length}
+ const L=fit.filter(p=>!S.tab||has(p,S.tab));
+ for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>!v||has(p,v)).length}
  const R=reviews();
  for(const p of L){const m=nodes.get(p).querySelector('.marks');for(const b of m.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',has(p,b.dataset.v));said(p,m.lastChild,R[p.id]||[])}
  if($('box').open)others(R[now.id]||[]);
- $('count').textContent=L.length+'개'+(hid?' (관심 없음 '+hid+'개 숨김)':'');
+ $('count').textContent=L.length+'개';
  $('empty').textContent=S.tab&&!all.some(p=>has(p,S.tab))?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
  $('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
  $('rows').className='items '+S.view;place(L.map(p=>nodes.get(p)),keep===true)}

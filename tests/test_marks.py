@@ -72,6 +72,10 @@ class Marks(unittest.TestCase):
         self.assertEqual(got[q[1][0]["id"]][1], 4)
         self.assertEqual(got["p0001~ate"], ["yes", 5])
 
+    def test_세_표시_가운데_하나를_받는다(self):
+        for m in ("yes", "no", "ate", ""):
+            self.assertEqual(ask({**OK, "ops": [[1, "p0001", m, 0, 0]]})[0], 200)
+
     def test_남의_후기나_이상한_이름은_받지_않는다(self):
         for pid, m in (("p0001~r~abcdefabcdef", "x"), ("p0001~x", "yes"), ("~r", "x"), ("p0001~ate", "no"), ("p0001~r", 3)):
             self.assertEqual(ask({**OK, "ops": [[1, pid, m, 0, 0]]})[:2], (400, None), pid)
