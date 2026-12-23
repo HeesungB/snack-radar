@@ -117,9 +117,12 @@
   "name": "미니쉘 딸기, 아몬드",
   "maker": "크라운",
   "category": "과자",
-  "feature": "2년 만에 다시 나온 크림 든 한입 초콜릿. 스틱형 포장 그대로",
+  "feature": "2년 만에 다시 나온 한입 초콜릿. 아몬드는 CU와 GS25, 딸기는 세븐일레븐과 이마트24에서 먼저 판매",
   "stores": [
-   "CU"
+   "CU",
+   "GS25",
+   "세븐일레븐",
+   "이마트24"
   ],
   "date": "2026-12-01",
   "date_type": "소개",
@@ -282,7 +285,7 @@
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104955003.jpg"
  },
  {
-  "name": "클린라벨 아이스크림",
+  "name": "클린라벨 커피, 화이트 마카다미아",
   "maker": "빙그레",
   "category": "아이스크림",
   "feature": "유화제, 증점제, 색소를 쓰지 않고 국내산 원유와 유크림으로 만든 아이스크림",
@@ -296,7 +299,9 @@
    }
   ],
   "barcodes": [],
-  "aliases": [],
+  "aliases": [
+   "클린라벨 아이스크림"
+  ],
   "id": "p0011",
   "first_seen": "2026-12-22",
   "images": [
@@ -406,7 +411,7 @@
   "sources": [
    {
     "name": "GS리테일 보도자료",
-    "url": "https://www.gsretail.com/news/press-releases"
+    "url": "https://www.gsretail.com/news/press-releases/detail?prrSeqno=4422"
    },
    {
     "name": "코코펀",
@@ -437,7 +442,7 @@
   "sources": [
    {
     "name": "GS리테일 보도자료",
-    "url": "https://www.gsretail.com/news/press-releases"
+    "url": "https://www.gsretail.com/news/press-releases/detail?prrSeqno=4422"
    }
   ],
   "barcodes": [],
@@ -3238,7 +3243,7 @@
   "sources": [
    {
     "name": "세븐일레븐",
-    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=104686"
    }
   ],
   "barcodes": [],
@@ -3266,7 +3271,7 @@
   "sources": [
    {
     "name": "세븐일레븐",
-    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=123326"
    }
   ],
   "barcodes": [],
@@ -3294,7 +3299,7 @@
   "sources": [
    {
     "name": "세븐일레븐",
-    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=129655"
    }
   ],
   "barcodes": [],
@@ -3322,7 +3327,7 @@
   "sources": [
    {
     "name": "세븐일레븐",
-    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=135029"
    }
   ],
   "barcodes": [],
@@ -3350,7 +3355,7 @@
   "sources": [
    {
     "name": "세븐일레븐",
-    "url": "https://www.7-eleven.co.kr/product/hitProductList.asp"
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=136343"
    }
   ],
   "barcodes": [],

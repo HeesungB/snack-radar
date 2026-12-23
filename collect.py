@@ -109,7 +109,7 @@ def cu(seen):
 def seven(seen):
     s = get("https://www.7-eleven.co.kr/product/listMoreAjax.asp",
             {"intPageSize": 80, "intCurrPage": 1, "cateCd1": "", "cateCd2": "", "cateCd3": "", "pTab": 8})
-    return [item("세븐일레븐", m[3], m[1], "https://www.7-eleven.co.kr/product/hitProductList.asp",
+    return [item("세븐일레븐", m[3], m[1], f"https://www.7-eleven.co.kr/product/presentView.asp?pCd={m[3]}",
                  store="세븐일레븐", price=won(text(m[2])),
                  image=(lambda i: "https://www.7-eleven.co.kr" + i[-1] if i else None)(
                      re.findall(r'src="(/upload/product/[^"]+)"', m[0])))
@@ -119,7 +119,7 @@ def seven(seen):
 def gs25(seen):
     d = json.loads(get("https://www.gsretail.com/api/homepage/news/news/selectPressRelease?pageNo=1&pageSize=20"))
     return [item("GS리테일 보도자료", a["prrSeqno"], a["prrTitle"],
-                 "https://www.gsretail.com/news/press-releases",
+                 f"https://www.gsretail.com/news/press-releases/detail?prrSeqno={a['prrSeqno']}",
                  published=a["regDttm"][:10], store="GS25", body=text(a.get("prrCntnt") or "")[:1500])
             for a in d["list"]]
 

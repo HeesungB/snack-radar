@@ -22,6 +22,17 @@ input::placeholder{color:var(--sub);opacity:1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 10px;margin-top:8px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.tabs{display:flex;gap:24px;margin-top:18px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:0 0 10px;height:42px;font-size:16px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:650;border-color:var(--ink)}
+.tabs b{font-weight:inherit;font-variant-numeric:tabular-nums;margin-left:5px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+select,.range input{height:36px;font-size:14px;border:1px solid var(--line);border-radius:8px;background-color:var(--bg);color:var(--ink);cursor:pointer}
+select{font-family:inherit;padding:0 30px 0 12px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:right 16px center,right 11px center;background-size:5px 5px;background-repeat:no-repeat}
+select.on{border-color:var(--ink);font-weight:650}
+.range{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
+.range input{width:auto;padding:0 8px;-webkit-appearance:auto;appearance:auto}
+.reset{border:0;background:none;height:36px;padding:0 6px;font-size:14px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .opts{display:flex;gap:6px}
 .opts button{font-size:14px;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;height:36px;cursor:pointer;flex:none}
 .opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -39,7 +50,8 @@ input::placeholder{color:var(--sub);opacity:1}
 .chip.b-none{border-color:var(--line);color:var(--sub);font-weight:400}
 .opts button[aria-pressed=false]{background:none;color:var(--ink);border-color:var(--line)}
 
-.count{color:var(--sub);font-size:14px;margin:14px 0 0}
+.info{display:flex;align-items:center;gap:4px 10px;margin-top:10px;min-height:38px}
+.count{color:var(--sub);font-size:14px;margin:0}
 .items{list-style:none;margin:0;padding:0}
 .pic{background:#fff;border-radius:8px;overflow:hidden;aspect-ratio:1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
 .pic img{display:block;width:100%;height:100%;object-fit:contain}
@@ -67,7 +79,7 @@ input::placeholder{color:var(--sub);opacity:1}
 
 /* 앨범형 */
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:32px 20px;padding-top:16px}
-.album li{display:grid;grid-template-columns:1fr auto;grid-template-rows:repeat(5,auto) 1fr;gap:4px 8px;align-items:baseline;align-content:start}
+.album li{display:grid;grid-template-columns:1fr auto;grid-template-rows:repeat(5,auto) 1fr auto;gap:4px 8px;align-items:baseline;align-content:start}
 .album li>*{grid-column:1/-1}
 .album .pic{border:1px solid var(--line);padding:10px;margin-bottom:6px}
 .album .store{order:1}.album .who{order:2}.album .what{order:3}
@@ -76,7 +88,15 @@ input::placeholder{color:var(--sub);opacity:1}
 .album .date{order:4;grid-column:1;font-size:14px;color:var(--sub)}
 .album .price{order:4;margin:0;grid-column:2;font-weight:650}
 .album .src{order:5;font-size:13px;color:var(--sub);align-self:start}
+.album .marks{order:6;align-self:end;margin-top:6px}
+.list .marks{grid-column:2/-1;margin-top:6px}.list .pic{grid-row:1/span 2}
 
+.marks{display:flex;gap:6px;margin-top:8px}
+.marks button{font-size:13px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--sub);cursor:pointer;white-space:nowrap}
+.marks button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--ink);font-weight:650}
+.marks .like[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
+.toast button{border:0;background:none;color:inherit;font-weight:650;height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .empty{padding:48px 0;color:var(--sub)}
 footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 [hidden]{display:none!important}
@@ -86,24 +106,32 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  h1{font-size:24px}
  .note{font-size:14px;margin-bottom:14px}
  input{width:100%;height:46px}
- .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;margin:6px -16px 0;padding:8px 16px calc(8px);align-items:center}
+ .bar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:6px -16px 0;padding:8px 16px calc(8px);align-items:center}
  .opts{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px}
  .opts::-webkit-scrollbar{display:none}
  #store{grid-column:1/-1}
- #kind{margin-right:0;padding-right:4px}
+ .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .picks select{width:100%;padding:0 22px 0 10px;background-position:right 12px center,right 7px center;text-overflow:ellipsis}
+ .range{grid-column:1/-1}.range input{flex:1;min-width:0}
+ select,.range input,.reset{height:40px}
+ .tabs{gap:22px;margin-top:14px}.tabs button{height:46px}
+ .marks button{height:40px;padding:0 13px}
  .opts button{height:40px}
  .view button{height:38px;padding:0 11px}
  .view span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .view svg{width:20px;height:20px}
  .head{display:none}
- .list li{grid-template-columns:84px auto minmax(0,1fr);grid-template-areas:"p w w" "p f f" "p s s" "p d c" "p l l";grid-template-rows:auto auto auto auto 1fr;gap:4px 14px;padding:16px 0}
- .list .pic{grid-area:p;width:84px}.list .who{grid-area:w}.list .what{grid-area:f}.list .store{grid-area:s;margin:3px 0}
+ .list li{grid-template-columns:84px auto minmax(0,1fr);grid-template-areas:"p w w" "p f f" "p s s" "p d c" "p l l" "p m m";grid-template-rows:auto auto auto auto auto 1fr;gap:4px 14px;padding:16px 0}
+ .list .pic{grid-area:p;width:84px;grid-row:1/-1}.list .who{grid-area:w}.list .what{grid-area:f}.list .store{grid-area:s;margin:3px 0}
  .list .date{grid-area:d;font-size:14px;color:var(--sub)}.list .price{grid-area:c;text-align:left;font-weight:650;font-size:15px}
  .list .src{grid-area:l;flex-direction:row;font-size:13px;color:var(--sub)}
+ .list .marks{grid-area:m;margin-top:4px}
  .list .kind{display:none}.list .maker{display:inline}
  .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
  .album .name{font-size:15px}
- .album li{grid-template-columns:1fr;grid-template-rows:repeat(6,auto) 1fr}.album .date,.album .price{grid-column:1}
+ .album li{grid-template-columns:1fr;grid-template-rows:repeat(6,auto) 1fr auto}
+ .album .marks button{flex:1;padding:0 4px}
+ .album .date,.album .price{grid-column:1}
  .src a{padding:5px 0}
 }
 @media (min-width:600px) and (max-width:860px){.album{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -114,36 +142,66 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <h1>신상 과자 모음</h1>
 <p class="note">__NOTE__</p>
 <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="이름으로 찾기" placeholder="이름으로 찾기">
+<div class="tabs" id="tab" role="group" aria-label="관심 표시로 나눠 보기"></div>
 <div class="bar">
  <div class="opts" id="store" role="group" aria-label="파는 곳"></div>
- <div class="opts" id="kind" role="group" aria-label="종류"></div>
+ <div class="picks">
+  <select id="kind" aria-label="종류"></select>
+  <select id="date" aria-label="날짜"></select>
+  <select id="price" aria-label="가격"></select>
+  <span class="range" id="range" hidden><input type="date" id="from" aria-label="이 날부터">부터<input type="date" id="to" aria-label="이 날까지">까지</span>
+ </div>
+</div>
+<div class="info">
+ <p class="count" id="count" aria-live="polite"></p>
+ <button type="button" class="reset" id="reset" hidden>조건 지우기</button>
  <div class="view" id="view" role="group" aria-label="보는 방식">
   <button type="button" data-v="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h4v4H1zM7 3h8v2H7zM1 10h4v4H1zM7 11h8v2H7z"/></svg><span>리스트</span></button>
   <button type="button" data-v="album"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><span>앨범</span></button>
  </div>
 </div>
-<p class="count" id="count" aria-live="polite"></p>
 <div class="head" id="head" aria-hidden="true"><span>사진</span><span>이름</span><span>특징</span><span>살 수 있는 곳</span><span>날짜</span><span>가격</span><span>출처</span></div>
 <ul class="items list" id="rows"></ul>
-<p class="empty" id="empty" hidden>조건에 맞는 신상이 없습니다. 파는 곳이나 종류를 바꿔 보세요.</p>
-<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다.</footer>
+<p class="empty" id="empty" hidden></p>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">되돌리기</button></div>
+<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 표시는 지금 쓰는 기기의 브라우저에만 저장됩니다.</footer>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
-const memo={get:()=>{try{return localStorage.getItem('view')}catch{return null}},set:v=>{try{localStorage.setItem('view',v)}catch{}}};
-const S={store:'',kind:'',q:'',view:memo.get()==='album'?'album':'list'};
+const memo={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const S={tab:'',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:memo.get('view')==='album'?'album':'list'};
+let mark={};try{mark=JSON.parse(memo.get('mark'))||{}}catch{}
+const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음']];
 const opts={store:[['','모든 곳'],['CU','CU'],['GS25','GS25'],['세븐일레븐','세븐일레븐'],['이마트24','이마트24'],['마트·온라인','마트, 온라인']],
- kind:[['','모든 종류'],['과자','과자'],['디저트','디저트'],['아이스크림','아이스크림']]};
+ kind:[['','모든 종류'],['과자','과자'],['디저트','디저트'],['아이스크림','아이스크림']],
+ date:[['','모든 날짜'],['7','최근 7일'],['30','최근 30일'],['known','출시일 확인됨'],['pick','직접 고르기']],
+ price:[['','모든 가격'],['2000','2천 원 이하'],['3000','3천 원 이하'],['5000','5천 원 이하'],['over','5천 원 넘음'],['none','가격 미확인']]};
+const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+const ago=n=>{const d=new Date(today+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-n+1);return d.toISOString().slice(0,10)};
+const inDate=p=>!S.date||(S.date==='known'?p.date_type==='출시':S.date==='pick'?(!S.from||p.date>=S.from)&&(!S.to||p.date<=S.to):p.date>=ago(+S.date));
+const inPrice=p=>!S.price||(S.price==='none'?!p.price:S.price==='over'?p.price>5000:p.price>0&&p.price<=+S.price);
 const brand={'CU':'b-cu','GS25':'b-gs25','세븐일레븐':'b-seven','이마트24':'b-emart24','마트·온라인':'b-mart'};
 const label=v=>opts.store.find(o=>o[0]===v)[1];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const seen=all.map(p=>p.first_seen).sort(),latest=seen.at(-1),first=seen[0];
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return(y!==new Date().getFullYear()?y+'년 ':'')+m+'월 '+d+'일'};
 const flat=s=>s.replace(/\s/g,'').toLowerCase();
-for(const k in opts)for(const[v,t]of opts[k]){const b=el('button',v!=='마트·온라인'&&brand[v]||'',t);b.type='button';b.dataset.v=v;
- b.onclick=()=>{S[k]=v;b.scrollIntoView({block:'nearest',inline:'center'});draw();toTop()};$(k).append(b)}
-for(const b of $('view').children)b.onclick=()=>{S.view=b.dataset.v;memo.set(S.view);draw();toTop()};
+for(const[v,t]of opts.store){const b=el('button',v!=='마트·온라인'&&brand[v]||'',t);b.type='button';b.dataset.v=v;
+ b.onclick=()=>{S.store=v;b.scrollIntoView({block:'nearest',inline:'center'});draw();toTop()};$('store').append(b)}
+for(const[v,t]of tabs){const b=el('button','',t);b.type='button';b.dataset.v=v;b.append(el('b'));b.onclick=()=>{S.tab=v;hush();draw();toTop()};$('tab').append(b)}
+for(const k of ['kind','date','price']){for(const[v,t]of opts[k])$(k).append(new Option(t,v));$(k).onchange=e=>{S[k]=e.target.value;draw();toTop()}}
+for(const k of ['from','to'])$(k).onchange=e=>{S[k]=e.target.value;draw();toTop()};
+$('reset').onclick=()=>{for(const k of ['store','kind','date','from','to','price','q'])S[k]='';$('q').value='';draw();toTop()};
+for(const b of $('view').children)b.onclick=()=>{S.view=b.dataset.v;memo.set('view',S.view);draw();toTop()};
+let timer;
+function hush(){clearTimeout(timer);$('toast').hidden=true}
+function setMark(p,v){const old=mark[p.id];
+ const put=x=>{if(x)mark[p.id]=x;else delete mark[p.id];memo.set('mark',JSON.stringify(mark));draw()};
+ put(old===v?'':v);hush();
+ if(S.tab?mark[p.id]!==S.tab:mark[p.id]==='no'){ // 지금 화면에서 사라졌을 때만 알린다
+  $('toast').firstChild.textContent=mark[p.id]==='no'?'관심 없음으로 옮겼습니다.':mark[p.id]==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.';
+  $('toast').lastChild.onclick=()=>{put(old);hush()};$('toast').hidden=false;timer=setTimeout(hush,6000)}}
 $('q').oninput=e=>{S.q=flat(e.target.value);draw()};
 function toTop(){const bar=document.querySelector('.bar'),y=$('count').getBoundingClientRect().top+scrollY-bar.offsetHeight-14;if(scrollY>y)scrollTo(0,y)}
 const nodes=new Map(all.map(p=>[p,card(p)]));
@@ -159,11 +217,20 @@ function card(p){
  if(!p.stores.length)s.append(el('span','chip b-none','파는 곳 확인 필요'));
  const d=el('div','date',day(p.date)+' '+p.date_type),c=el('div','price'+(p.price?'':' none'),p.price?p.price.toLocaleString('ko-KR')+'원':'가격 미확인');
  const o=el('div','src');for(const x of p.sources){const a=el('a','',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';o.append(a)}
- r.append(i,w,f,s,d,c,o);return r}
+ const m=el('div','marks');for(const[v,t]of tabs.slice(1)){const b=el('button',v==='yes'?'like':'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
+ r.append(i,w,f,s,d,c,o,m);return r}
 function draw(){
- for(const k in S)if(k!=='q')for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
- const L=all.filter(p=>(!S.store||p.stores.includes(S.store))&&(!S.kind||p.category===S.kind)&&flat(p.name+(p.maker||'')+p.feature+p.find).includes(S.q));
- $('count').textContent=L.length+'개';$('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
+ for(const k of ['tab','store','view'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
+ for(const k of ['kind','date','price']){$(k).value=S[k];$(k).classList.toggle('on',!!S[k])}
+ $('range').hidden=S.date!=='pick';$('from').value=S.from;$('to').value=S.to;$('from').max=S.to;$('to').min=S.from;
+ const used=S.store||S.kind||S.date||S.price||S.q;$('reset').hidden=!used;
+ const fit=all.filter(p=>(!S.store||p.stores.includes(S.store))&&(!S.kind||p.category===S.kind)&&inDate(p)&&inPrice(p)&&flat(p.name+(p.maker||'')+p.feature+p.find).includes(S.q));
+ const L=fit.filter(p=>S.tab?mark[p.id]===S.tab:mark[p.id]!=='no'),hid=S.tab?0:fit.length-L.length;
+ for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>v?mark[p.id]===v:mark[p.id]!=='no').length}
+ for(const p of L)for(const b of nodes.get(p).querySelector('.marks').children)b.setAttribute('aria-pressed',mark[p.id]===b.dataset.v);
+ $('count').textContent=L.length+'개'+(hid?' (관심 없음 '+hid+'개 숨김)':'');
+ $('empty').textContent=S.tab&&!all.some(p=>mark[p.id]===S.tab)?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
+ $('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
  $('rows').className='items '+S.view;$('rows').replaceChildren(...L.map(p=>nodes.get(p)))}
 draw();
 </script>
