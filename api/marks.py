@@ -165,7 +165,10 @@ def merge(body, ip, now=0):
     code, q = check(body)
     q.update(limit=PER_MINUTE, now=now, fresh=secrets.token_hex(8), max=MAX_ITEMS, keep=KEEP, late=LATE)
     # 링크 번호와 접속 주소는 그대로 적지 않고 되돌릴 수 없는 글자로 바꾼다
-    return json.loads(redis("EVAL", SCRIPT, "2", "list:" + hidden(code), "gate:" + hidden(ip), json.dumps(q)))
+    out = json.loads(redis("EVAL", SCRIPT, "2", "list:" + hidden(code), "gate:" + hidden(ip), json.dumps(q)))
+    if "items" in out:
+        out["items"] = out["items"] or {}  # Upstash 는 빈 목록을 [] 로 준다
+    return out
 
 
 class handler(BaseHTTPRequestHandler):

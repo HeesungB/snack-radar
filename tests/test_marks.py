@@ -50,6 +50,10 @@ class Marks(unittest.TestCase):
             self.assertEqual((code, sent), (400, None), b)
         self.assertEqual(ask(b" " * 60_001)[:2], (413, None))
 
+    def test_빈_목록의_모양을_맞춘다(self):
+        with mock.patch("marks.redis", return_value='{"v":1,"items":[]}'):
+            self.assertEqual(marks.merge(OK, "")["items"], {})
+
     def test_저장_공간이_멈추거나_요청이_많으면_알려_준다(self):
         self.assertEqual(ask(OK, reply=OSError("끊김"))[0], 503)
         self.assertEqual(ask(OK, reply='{"busy":true}')[0], 429)
