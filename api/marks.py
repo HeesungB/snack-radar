@@ -10,7 +10,14 @@
   4. 못 보고 누른 것이면 더 나중에 누른 것을 남긴다. 시각까지 같으면 기기 번호로 정한다.
 누른 때는 '보낸 때에서 몇 초 전에 눌렀는지'로 계산한다. 보낸 때는 기기가 미리 재 둔 서버 시계로 적는다.
 처음 이을 때 합치는 표시는 누른 때를 모르므로 서버에 없는 상품만 적는다.
+
+적는 것은 세 가지다.
+  p0001          관심 있음(yes), 관심 없음(no)
+  p0001~ate      먹어봄(yes)
+  p0001~r~주인   후기. 주인은 기기 번호를 되돌릴 수 없게 바꾼 글자라서, 그 기기만 고치고 지울 수 있다.
+                 화면은 자기 후기를 p0001~r 로 보내고 받는다. 기기 번호는 다른 사람에게 알려 주지 않는다.
 """
+import base64
 import hashlib
 import json
 import os
@@ -24,6 +31,7 @@ ORIGINS = {"https://heesungb.github.io"}
 KEEP = 365 * 24 * 3600  # 1년 동안 열지 않은 목록은 지워진다
 PER_MINUTE = 60  # 한 곳에서 1분에 받는 요청 수
 MAX_OPS, MAX_ITEMS, MAX_BODY = 200, 3000, 60_000
+MAX_REVIEWS, MAX_TEXT = 1000, 300  # 후기 수와 후기 하나의 글자 수
 MAX_AGE = 400 * 24 * 3600 * 1000
 LATE = 60_000  # 보낸 때와 1분 넘게 차이 나면 적지 않고, 시계를 다시 맞춰 보내게 한다
 
@@ -42,16 +50,17 @@ end
 if #q.ops > 0 and (q.sent == 0 or math.abs(now - q.sent) > q.late) then
   return cjson.encode({late = true, now = now})
 end
-local raw, h, count = redis.call('HGETALL', list), {}, 0
+local function said(k) return string.find(k, '~r~', 1, true) ~= nil end
+local raw, h, count = redis.call('HGETALL', list), {}, {[true] = 0, [false] = 0}
 for i = 1, #raw, 2 do
   h[raw[i]] = raw[i + 1]
-  if string.sub(raw[i], 1, 2) == 'p:' then count = count + 1 end
+  if string.sub(raw[i], 1, 2) == 'p:' then count[said(raw[i])] = count[said(raw[i])] + 1 end
 end
 
 local function int(x) return string.format('%.0f', x) end
 local function unpack4(s)
   if not s then return nil end
-  local m, rev, at, dev = string.match(s, '^(%a*),(%d+),(%d+),(.*)$')
+  local m, rev, at, dev = string.match(s, '^([^,]*),(%d+),(%d+),(.*)$')
   return {m = m, rev = tonumber(rev), at = tonumber(at), dev = dev}
 end
 local function pack4(x) return x.m .. ',' .. int(x.rev) .. ',' .. int(x.at) .. ',' .. x.dev end
@@ -78,7 +87,7 @@ for _, o in ipairs(q.ops) do
       for k, s in pairs(h) do
         if string.sub(k, 1, 2) == 'p:' and s and wins(unpack4(s)) then
           h[k] = false
-          count = count - 1
+          count[said(k)] = count[said(k)] - 1
           redis.call('HDEL', list, k)
         end
       end
@@ -90,8 +99,9 @@ for _, o in ipairs(q.ops) do
       local old = unpack4(h[k] or nil)
       local ok
       if at == 0 then ok = not old else ok = wins(old) and wins(wiped) end
-      if ok and (old or count < q.max) then
-        if not old then count = count + 1 end
+      local kind = said(k)
+      if ok and (old or count[kind] < (kind and q.maxr or q.max)) then
+        if not old then count[kind] = count[kind] + 1 end
         if old and at <= old.at then at = old.at + 1 end
         v = v + 1
         h[k] = pack4({m = o.m, rev = v, at = at, dev = q.dev})
@@ -131,17 +141,35 @@ def word(x, shape):
     return x
 
 
+def review(x):
+    """후기는 거절하지 않고 다듬는다. 거절하면 그 기기의 다른 표시까지 못 보내게 된다."""
+    if not isinstance(x, str):
+        raise Bad("글자가 맞지 않음")
+    x = re.sub("[\x00-\x09\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", "", x).encode("utf-8", "ignore").decode()
+    x = re.sub(r"\n{3,}", "\n\n", x.strip())[:MAX_TEXT].strip()
+    return base64.urlsafe_b64encode(x.encode()).decode()
+
+
+def owner(dev):
+    return hidden("review:" + dev)[:12]
+
+
 def check(body):
     """정해 둔 모양의 요청만 받는다."""
     big = 2 ** 50
     if not isinstance(body, dict) or not isinstance(body.get("ops"), list) or len(body["ops"]) > MAX_OPS:
         raise Bad("모양이 맞지 않음")
-    ops = []
+    dev, ops = word(body.get("dev"), r"[A-Za-z0-9_-]{8,16}"), []
     for o in body["ops"]:
         if not isinstance(o, list) or len(o) != 5:
             raise Bad("모양이 맞지 않음")
         seq, pid, mark, seen, age = o
-        ops.append({"seq": number(seq, 1, big), "id": word(pid, r"(p\d{4,8})?"), "m": word(mark, "(yes|no)?"),
+        word(pid, r"(p\d{4,8}(~ate|~r)?)?")
+        if pid.endswith("~r"):
+            pid, mark = pid + "~" + owner(dev), review(mark)
+        else:
+            word(mark, "(yes)?" if pid.endswith("~ate") else "(yes|no)?")
+        ops.append({"seq": number(seq, 1, big), "id": pid, "m": mark,
                     "seen": number(seen, 0, big), "age": min(number(age, -1, big), MAX_AGE)})
     if any(a["seq"] >= b["seq"] for a, b in zip(ops, ops[1:])):
         raise Bad("순서가 맞지 않음")
@@ -149,7 +177,7 @@ def check(body):
         raise Bad("함께 쓰는 목록은 한 번에 지울 수 없음")
     return word(body.get("code"), r"[A-Za-z0-9_-]{32}"), {
         "g": word(body.get("g"), r"[a-f0-9]{0,16}"), "since": number(body.get("since"), 0, big), "sent": number(body.get("sent"), 0, big),
-        "dev": word(body.get("dev"), r"[A-Za-z0-9_-]{8,16}"), "ops": ops}
+        "dev": dev, "ops": ops}
 
 
 def redis(*args):
@@ -166,11 +194,16 @@ def hidden(x):
 
 def merge(body, ip, now=0):
     code, q = check(body)
-    q.update(limit=PER_MINUTE, now=now, fresh=secrets.token_hex(8), max=MAX_ITEMS, keep=KEEP, late=LATE)
+    q.update(limit=PER_MINUTE, now=now, fresh=secrets.token_hex(8), max=MAX_ITEMS, maxr=MAX_REVIEWS, keep=KEEP, late=LATE)
     # 링크 번호와 접속 주소는 그대로 적지 않고 되돌릴 수 없는 글자로 바꾼다
     out = json.loads(redis("EVAL", SCRIPT, "2", "list:" + hidden(code), "gate:" + hidden(ip), json.dumps(q)))
     if "items" in out:
-        out["items"] = out["items"] or {}  # Upstash 는 빈 목록을 [] 로 준다
+        items, me = {}, "~" + owner(q["dev"])
+        for k, (m, rev) in (out["items"] or {}).items():  # Upstash 는 빈 목록을 [] 로 준다
+            if "~r~" in k:
+                k, m = k.removesuffix(me), base64.urlsafe_b64decode(m).decode()
+            items[k] = [m, rev]
+        out["items"] = items
     return out
 
 

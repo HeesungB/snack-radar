@@ -59,6 +59,31 @@ class Marks(unittest.TestCase):
         self.assertIn(f"const LIST='{marks.SHARED}'", page)
         self.assertRegex(marks.SHARED, r"^[A-Za-z0-9_-]{32}$")
 
+    def test_후기는_쓴_기기의_이름으로만_적힌다(self):
+        ops = [[1, "p0001~r", " 맛있다, 또 살래\n\n\n\n끝\u202e\x00 ", 0, 0], [2, "p0001~ate", "yes", 0, 0]]
+        q = [marks.check({**OK, "dev": d, "ops": ops})[1]["ops"] for d in ("device-1", "device-2")]
+        self.assertNotEqual(q[0][0]["id"], q[1][0]["id"])
+        self.assertNotIn("device-1", q[0][0]["id"])
+        self.assertNotIn(",", q[0][0]["m"])
+        back = {q[0][0]["id"]: [q[0][0]["m"], 3], q[1][0]["id"]: [q[1][0]["m"], 4], "p0001~ate": ["yes", 5]}
+        with mock.patch("marks.redis", return_value=json.dumps({"v": 5, "items": back})):
+            got = marks.merge({**OK, "dev": "device-1"}, "")["items"]
+        self.assertEqual(got["p0001~r"], ["맛있다, 또 살래\n\n끝", 3])
+        self.assertEqual(got[q[1][0]["id"]][1], 4)
+        self.assertEqual(got["p0001~ate"], ["yes", 5])
+
+    def test_남의_후기나_이상한_이름은_받지_않는다(self):
+        for pid, m in (("p0001~r~abcdefabcdef", "x"), ("p0001~x", "yes"), ("~r", "x"), ("p0001~ate", "no"), ("p0001~r", 3)):
+            self.assertEqual(ask({**OK, "ops": [[1, pid, m, 0, 0]]})[:2], (400, None), pid)
+
+    def test_긴_후기나_깨진_글자는_다듬어_받는다(self):
+        import base64
+        read = lambda x: base64.urlsafe_b64decode(marks.review(x)).decode()
+        self.assertEqual(len(read("가" * 999)), marks.MAX_TEXT)
+        self.assertEqual(read("좋다\ud83d"), "좋다")
+        self.assertEqual(read("👨‍👩‍👧 <b>맛</b>"), "👨‍👩‍👧 <b>맛</b>")
+        self.assertEqual(marks.review("  \n "), "")
+
     def test_빈_목록의_모양을_맞춘다(self):
         with mock.patch("marks.redis", return_value='{"v":1,"items":[]}'):
             self.assertEqual(marks.merge(OK, "")["items"], {})

@@ -79,7 +79,7 @@ select.on{border-color:var(--ink);font-weight:650}
 
 /* 앨범형 */
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:32px 20px;padding-top:16px}
-.album li{display:grid;grid-template-columns:1fr auto;grid-template-rows:repeat(5,auto) 1fr auto;gap:4px 8px;align-items:baseline;align-content:start}
+.album li{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:baseline;align-content:start}
 .album li>*{grid-column:1/-1}
 .album .pic{border:1px solid var(--line);padding:10px;margin-bottom:6px}
 .album .store{order:1}.album .who{order:2}.album .what{order:3}
@@ -88,13 +88,31 @@ select.on{border-color:var(--ink);font-weight:650}
 .album .date{order:4;grid-column:1;font-size:14px;color:var(--sub)}
 .album .price{order:4;margin:0;grid-column:2;font-weight:650}
 .album .src{order:5;font-size:13px;color:var(--sub);align-self:start}
-.album .marks{order:6;align-self:end;margin-top:6px}
+.album .marks{order:6;align-self:start;margin-top:6px}
 .list .marks{grid-column:2/-1;margin-top:6px}.list .pic{grid-row:1/span 2}
 
-.marks{display:flex;gap:6px;margin-top:8px}
-.marks button{font-size:13px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--sub);cursor:pointer;white-space:nowrap}
-.marks button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--ink);font-weight:650}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.marks>button{font-size:13px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--sub);cursor:pointer;white-space:nowrap}
+.album .marks{gap:5px}.album .marks>button{padding:0 7px;flex:1}
+.marks>button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--ink);font-weight:650}
 .marks .like[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.marks .ate[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.said{flex:0 0 100%;min-width:0;font-size:14px}
+.said p,.all p{margin:0;white-space:pre-line;border-left:2px solid var(--line);padding-left:10px}
+.said p{margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.said button{border:0;background:none;padding:0;height:32px;font-size:14px;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sub)}
+.box{border:0;border-radius:14px;padding:22px;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+.box::backdrop{background:rgb(0 0 0/.5)}
+.box h2{font-size:18px;line-height:1.4;margin:0 0 14px}
+.all{display:grid;gap:12px;margin-bottom:18px}.all p{font-size:15px}
+.box label,#others b{display:block;font-size:14px;font-weight:650;margin-bottom:6px}
+.box textarea{display:block;width:100%;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;min-height:104px}
+.box textarea::placeholder{color:var(--sub);opacity:1}
+.tip{font-size:13px;color:var(--sub);margin:8px 0 16px}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.acts button{height:44px;padding:0 18px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.acts #save{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}.acts #save:disabled{opacity:.4;cursor:default}
+.acts #erase{margin-right:auto;border-color:transparent;padding:0 4px;color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
 .toast button{border:0;background:none;color:inherit;font-weight:650;height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .wait{color:var(--accent);font-size:14px;margin:10px 0 0}
@@ -115,8 +133,9 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  .picks select{width:100%;padding:0 22px 0 10px;background-position:right 12px center,right 7px center;text-overflow:ellipsis}
  .range{grid-column:1/-1}.range input{flex:1;min-width:0}
  select,.range input,.reset{height:40px}
- .tabs{gap:22px;margin-top:14px}.tabs button{height:46px}
- .marks button{height:40px;padding:0 13px}
+ .tabs{gap:clamp(12px,5vw,22px);margin-top:14px}.tabs button{height:46px}
+ .marks>button{height:40px;padding:0 13px}
+ .said button{height:40px}
  .opts button{height:40px}
  .view button{height:38px;padding:0 11px}
  .view span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -130,11 +149,12 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  .list .kind{display:none}.list .maker{display:inline}
  .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
  .album .name{font-size:15px}
- .album li{grid-template-columns:1fr;grid-template-rows:repeat(6,auto) 1fr auto}
- .album .marks button{flex:1;padding:0 4px}
+ .album li{grid-template-columns:1fr}
+ .album .marks>button{flex:1;padding:0 4px}
  .album .date,.album .price{grid-column:1}
  .src a{padding:5px 0}
 }
+@media (max-width:360px){.tabs{gap:10px}.tabs button{font-size:14px}.tabs b{margin-left:3px}}
 @media (min-width:600px) and (max-width:860px){.album{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -166,8 +186,16 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <ul class="items list" id="rows"></ul>
 <p class="empty" id="empty" hidden></p>
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button">되돌리기</button></div>
-<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음과 관심 없음은 이 페이지를 여는 모든 사람이 함께 쓰는 목록입니다. 상품 번호와 표시, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
+<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음, 관심 없음, 먹어봄, 후기는 이 페이지를 여는 모든 사람이 함께 봅니다. 상품 번호와 표시, 후기, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
 </main>
+<dialog class="box" id="box" aria-labelledby="which"><form id="form">
+ <h2 id="which"></h2>
+ <div id="others"><b>다른 사람 후기</b><div class="all"></div></div>
+ <label for="text">내 후기</label>
+ <textarea id="text" rows="4" maxlength="300" placeholder="맛이 어땠는지 적어 주세요"></textarea>
+ <p class="tip">이 페이지를 여는 모든 사람에게 보입니다. 이름이나 연락처는 적지 마세요. 고치거나 지우는 것은 지금 쓰는 기기에서만 할 수 있습니다.</p>
+ <div class="acts"><button type="button" id="erase">내 후기 지우기</button><button type="button" id="shut">닫기</button><button type="submit" id="save">저장</button></div>
+</form></dialog>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 __SYNC__const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
@@ -175,7 +203,10 @@ const memo={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(
 const S={tab:'',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:['list','album'].includes(memo.get('view'))?memo.get('view'):matchMedia('(max-width:599px)').matches?'list':'album'};
 const read=k=>{try{return JSON.parse(memo.get(k))}catch{return null}};
 let link=null,mark=read('mark')||{};
-const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음']];
+const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음'],['ate','먹어봄']];
+const hide=__HIDE__; // data/hidden_reviews.json 에 적은 후기는 보여 주지 않는다
+const has=(p,v)=>v==='ate'?mark[p.id+'~ate']==='yes':mark[p.id]===v;
+const reviews=()=>{const o={};for(const k in mark){const[id,r,who]=k.split('~');if(r==='r'&&!hide.includes(k))(o[id]??=[])[who?'push':'unshift']({text:mark[k],mine:!who})}return o};
 const opts={store:[['','모든 곳'],['CU','CU'],['GS25','GS25'],['세븐일레븐','세븐일레븐'],['이마트24','이마트24'],['마트·온라인','마트, 온라인']],
  kind:[['','모든 종류'],['과자','과자'],['디저트','디저트'],['아이스크림','아이스크림']],
  date:[['','모든 날짜'],['7','최근 7일'],['30','최근 30일'],['known','출시일 확인됨'],['pick','직접 고르기']],
@@ -199,13 +230,30 @@ $('reset').onclick=()=>{for(const k of ['store','kind','date','from','to','price
 for(const b of $('view').children)b.onclick=()=>{S.view=b.dataset.v;memo.set('view',S.view);draw();toTop()};
 let timer;
 function hush(){clearTimeout(timer);$('toast').hidden=true}
-async function setMark(p,v){let old;
- const put=async pick=>{const now=Date.now();await edit(h=>{if(h.s)Sync.press(h.s,p.id,pick(Sync.view(h.s)[p.id]||''),now)}).catch(()=>{});
-  if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[p.id]||'');if(x)mark[p.id]=x;else delete mark[p.id];memo.set('mark',JSON.stringify(mark))}draw()};
- hush();await put(now=>{old=now;return now===v?'':v}); // 지금 상태는 저장하는 순간에 본다. 빠르게 두 번 눌러도 어긋나지 않는다
- if(S.tab?mark[p.id]!==S.tab:mark[p.id]==='no'){ // 지금 화면에서 사라졌을 때만 알린다
-  $('toast').firstChild.textContent=mark[p.id]==='no'?'관심 없음으로 옮겼습니다.':mark[p.id]==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.';
-  $('toast').lastChild.onclick=()=>{put(()=>old);hush()};$('toast').hidden=false;timer=setTimeout(hush,6000)}}
+function say(text,act,f){hush();$('toast').firstChild.textContent=text;$('toast').lastChild.textContent=act;$('toast').lastChild.onclick=()=>{hush();f()};$('toast').hidden=false;timer=setTimeout(hush,6000)}
+async function put(id,pick){const at=Date.now();await edit(h=>{if(h.s)Sync.press(h.s,id,pick(Sync.view(h.s)[id]||''),at)}).catch(()=>{});
+ if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[id]||'');if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw()}
+async function setMark(p,v){const ate=v==='ate',id=ate?p.id+'~ate':p.id,on=ate?'yes':v;let old;
+ hush();await put(id,x=>{old=x;return x===on?'':on}); // 지금 상태는 저장하는 순간에 본다. 빠르게 두 번 눌러도 어긋나지 않는다
+ const x=mark[id];
+ if(ate&&x)say('먹어봄으로 표시했습니다.',mark[p.id+'~r']?'내 후기 고치기':'후기 쓰기',()=>talk(p));
+ else if(S.tab?!has(p,S.tab):mark[p.id]==='no') // 지금 화면에서 사라졌을 때만 알린다
+  say(ate?'먹어봄 표시를 지웠습니다.':x==='no'?'관심 없음으로 옮겼습니다.':x==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.','되돌리기',()=>put(id,()=>old))}
+// 후기. 상품에는 두 개까지 두 줄씩 보여 주고, 창을 열면 모두 보인다
+let now=null;const draft={},tidy=x=>x.trim().replace(/\n{3,}/g,'\n\n');
+function said(p,box,list){const ate=has(p,'ate'),key=JSON.stringify([ate,list]);if(box.dataset.k===key)return;box.dataset.k=key;
+ box.hidden=!ate&&!list.length;const b=el('button','',list.length?'후기 '+list.length+'개 보기':'후기 쓰기');b.type='button';b.onclick=()=>talk(p);
+ box.replaceChildren(...list.slice(0,2).map(r=>el('p','',r.text)),b)}
+function others(list){list=list.filter(r=>!r.mine);$('others').hidden=!list.length;$('others').lastChild.replaceChildren(...list.map(r=>el('p','',r.text)))}
+function talk(p){now=p;hush();$('which').textContent=p.name;others(reviews()[p.id]||[]);const my=mark[p.id+'~r']||'';
+ $('text').value=draft[p.id]??my;$('erase').hidden=!my;ready();$('box').showModal()}
+function ready(){const x=tidy($('text').value);$('save').disabled=!x||x===mark[now.id+'~r']}
+$('text').oninput=()=>{draft[now.id]=$('text').value;ready()};
+$('shut').onclick=()=>$('box').close();
+$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
+$('form').onsubmit=async e=>{e.preventDefault();const p=now,x=p&&tidy($('text').value);if(!x)return;delete draft[p.id];$('box').close();
+ await put(p.id+'~r',()=>x);if(!has(p,'ate'))await put(p.id+'~ate',()=>'yes')};
+$('erase').onclick=async()=>{const p=now,id=p.id+'~r',my=mark[id];delete draft[p.id];$('box').close();await put(id,()=>'');say('내 후기를 지웠습니다.','되돌리기',()=>put(id,()=>my))};
 $('q').oninput=e=>{S.q=flat(e.target.value);draw()};
 function toTop(){const bar=document.querySelector('.bar'),y=$('count').getBoundingClientRect().top+scrollY-bar.offsetHeight-14;if(scrollY>y)scrollTo(0,y)}
 const nodes=new Map(all.map(p=>[p,card(p)]));
@@ -221,19 +269,21 @@ function card(p){
  if(!p.stores.length)s.append(el('span','chip b-none','파는 곳 확인 필요'));
  const d=el('div','date',day(p.date)+' '+p.date_type),c=el('div','price'+(p.price?'':' none'),p.price?p.price.toLocaleString('ko-KR')+'원':'가격 미확인');
  const o=el('div','src');for(const x of p.sources){const a=el('a','',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';o.append(a)}
- const m=el('div','marks');for(const[v,t]of tabs.slice(1)){const b=el('button',v==='yes'?'like':'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
- r.append(i,w,f,s,d,c,o,m);return r}
+ const m=el('div','marks');for(const[v,t]of tabs.slice(1)){const b=el('button',{yes:'like',ate:'ate'}[v]||'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
+ m.append(el('div','said'));r.append(i,w,f,s,d,c,o,m);return r}
 function draw(){
  for(const k of ['tab','store','view'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
  for(const k of ['kind','date','price']){$(k).value=S[k];$(k).classList.toggle('on',!!S[k])}
  $('range').hidden=S.date!=='pick';$('from').value=S.from;$('to').value=S.to;$('from').max=S.to;$('to').min=S.from;
  const used=S.store||S.kind||S.date||S.price||S.q;$('reset').hidden=!used;
  const fit=all.filter(p=>(!S.store||p.stores.includes(S.store))&&(!S.kind||p.category===S.kind)&&inDate(p)&&inPrice(p)&&flat(p.name+(p.maker||'')+p.feature+p.find).includes(S.q));
- const L=fit.filter(p=>S.tab?mark[p.id]===S.tab:mark[p.id]!=='no'),hid=S.tab?0:fit.length-L.length;
- for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>v?mark[p.id]===v:mark[p.id]!=='no').length}
- for(const p of L)for(const b of nodes.get(p).querySelector('.marks').children)b.setAttribute('aria-pressed',mark[p.id]===b.dataset.v);
+ const L=fit.filter(p=>S.tab?has(p,S.tab):mark[p.id]!=='no'),hid=S.tab?0:fit.length-L.length;
+ for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>v?has(p,v):mark[p.id]!=='no').length}
+ const R=reviews();
+ for(const p of L){const m=nodes.get(p).querySelector('.marks');for(const b of m.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',has(p,b.dataset.v));said(p,m.lastChild,R[p.id]||[])}
+ if($('box').open)others(R[now.id]||[]);
  $('count').textContent=L.length+'개'+(hid?' (관심 없음 '+hid+'개 숨김)':'');
- $('empty').textContent=S.tab&&!all.some(p=>mark[p.id]===S.tab)?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
+ $('empty').textContent=S.tab&&!all.some(p=>has(p,S.tab))?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
  $('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
  $('rows').className='items '+S.view;$('rows').replaceChildren(...L.map(p=>nodes.get(p)))}
 
@@ -273,7 +323,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)match();el
 // 보고 있는 동안에는 30초마다 다른 사람이 누른 것을 받는다. 5분 동안 만지지 않으면 쉰다
 let touched=Date.now();for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,()=>{touched=Date.now()},{passive:true});
 setInterval(()=>{if(!document.hidden&&Date.now()-touched<300000&&!fails)match()},30000);
-function show(){const n=link?Sync.left(link):0;$('wait').hidden=!(fails&&n);$('wait').textContent='아직 공유하지 못한 표시가 '+n+'개 있습니다. 이 기기에는 저장되어 있으며 연결되면 다시 보냅니다.'}
+function show(){const n=link?Sync.left(link):0;$('wait').hidden=!(fails&&n);$('wait').textContent='아직 공유하지 못한 표시나 후기가 '+n+'개 있습니다. 이 기기에는 저장되어 있으며 연결되면 다시 보냅니다.'}
 if(location.hash.startsWith('#list='))history.replaceState(null,'',location.pathname+location.search);
 draw();enter().then(match);
 </script>

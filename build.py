@@ -27,6 +27,7 @@ def main():
         note += f" {', '.join(failed)}에서는 이번에 새 정보를 읽지 못했습니다."
     data = json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
     out = PAGE.replace("__NOTE__", html.escape(note)).replace("__DATA__", data)
+    out = out.replace("__HIDE__", json.dumps(load("hidden_reviews.json", [])))
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "index.html").write_text(out, "utf-8")
     print(f"상품 {len(rows)}개로 페이지를 만들었습니다. 실패한 곳: {failed or '없음'}")
