@@ -97,6 +97,19 @@ select.on{border-color:var(--ink);font-weight:650}
 .marks .like[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
 .toast button{border:0;background:none;color:inherit;font-weight:650;height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.link,.box button{font-size:14px;height:36px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;white-space:nowrap;flex:none}
+.link.wait{border-color:var(--accent);color:var(--accent)}
+.box{border:0;border-radius:14px;padding:22px;width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 12px 40px #0004}
+.box::backdrop{background:#0007}
+.box h2{font-size:19px;line-height:1.4;margin:0 0 8px}
+.box p{margin:0 0 12px;font-size:15px}.box .small{font-size:14px;color:var(--sub)}
+.box input{width:100%;margin-bottom:10px;font-size:14px;color:var(--sub)}
+.box .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.box button{height:42px}
+.box .main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}
+.box .danger{color:var(--accent)}
+.box hr{border:0;border-top:1px solid var(--line);margin:18px 0 14px}
 .empty{padding:48px 0;color:var(--sub)}
 footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 [hidden]{display:none!important}
@@ -113,7 +126,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .picks select{width:100%;padding:0 22px 0 10px;background-position:right 12px center,right 7px center;text-overflow:ellipsis}
  .range{grid-column:1/-1}.range input{flex:1;min-width:0}
- select,.range input,.reset{height:40px}
+ select,.range input,.reset,.link{height:40px}.box button{height:44px}
  .tabs{gap:22px;margin-top:14px}.tabs button{height:46px}
  .marks button{height:40px;padding:0 13px}
  .opts button{height:40px}
@@ -139,8 +152,8 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 </head>
 <body>
 <main>
-<h1>신상 과자 모음</h1>
-<p class="note">__NOTE__</p>
+<div class="top"><div><h1>신상 과자 모음</h1>
+<p class="note">__NOTE__</p></div><button type="button" class="link" id="link">기기 잇기</button></div>
 <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="이름으로 찾기" placeholder="이름으로 찾기">
 <div class="tabs" id="tab" role="group" aria-label="관심 표시로 나눠 보기"></div>
 <div class="bar">
@@ -164,14 +177,16 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <ul class="items list" id="rows"></ul>
 <p class="empty" id="empty" hidden></p>
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button">되돌리기</button></div>
-<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 표시는 지금 쓰는 기기의 브라우저에만 저장됩니다.</footer>
+<dialog class="box" id="box" aria-labelledby="boxname"><h2 id="boxname"></h2><div id="boxin"></div></dialog>
+<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 표시는 지금 쓰는 기기의 브라우저에만 저장됩니다. 기기 잇기를 쓰면 상품 번호와 표시, 누른 때를 서버에도 저장하며, 1년 동안 열지 않으면 지웁니다.</footer>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
-const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+__SYNC__const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
 const memo={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const S={tab:'',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:memo.get('view')==='album'?'album':'list'};
-let mark={};try{mark=JSON.parse(memo.get('mark'))||{}}catch{}
+const read=k=>{try{return JSON.parse(memo.get(k))}catch{return null}};
+let link=null,mark=read('mark')||{};
 const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음']];
 const opts={store:[['','모든 곳'],['CU','CU'],['GS25','GS25'],['세븐일레븐','세븐일레븐'],['이마트24','이마트24'],['마트·온라인','마트, 온라인']],
  kind:[['','모든 종류'],['과자','과자'],['디저트','디저트'],['아이스크림','아이스크림']],
@@ -196,12 +211,13 @@ $('reset').onclick=()=>{for(const k of ['store','kind','date','from','to','price
 for(const b of $('view').children)b.onclick=()=>{S.view=b.dataset.v;memo.set('view',S.view);draw();toTop()};
 let timer;
 function hush(){clearTimeout(timer);$('toast').hidden=true}
-function setMark(p,v){const old=mark[p.id];
- const put=x=>{if(x)mark[p.id]=x;else delete mark[p.id];memo.set('mark',JSON.stringify(mark));draw()};
- put(old===v?'':v);hush();
+async function setMark(p,v){let old;
+ const put=async pick=>{const now=Date.now();await edit(h=>{if(h.s)Sync.press(h.s,p.id,pick(Sync.view(h.s)[p.id]||''),now)}).catch(()=>{});
+  if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[p.id]||'');if(x)mark[p.id]=x;else delete mark[p.id];memo.set('mark',JSON.stringify(mark))}draw()};
+ hush();await put(now=>{old=now;return now===v?'':v}); // 지금 상태는 저장하는 순간에 본다. 빠르게 두 번 눌러도 어긋나지 않는다
  if(S.tab?mark[p.id]!==S.tab:mark[p.id]==='no'){ // 지금 화면에서 사라졌을 때만 알린다
   $('toast').firstChild.textContent=mark[p.id]==='no'?'관심 없음으로 옮겼습니다.':mark[p.id]==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.';
-  $('toast').lastChild.onclick=()=>{put(old);hush()};$('toast').hidden=false;timer=setTimeout(hush,6000)}}
+  $('toast').lastChild.onclick=()=>{put(()=>old);hush()};$('toast').hidden=false;timer=setTimeout(hush,6000)}}
 $('q').oninput=e=>{S.q=flat(e.target.value);draw()};
 function toTop(){const bar=document.querySelector('.bar'),y=$('count').getBoundingClientRect().top+scrollY-bar.offsetHeight-14;if(scrollY>y)scrollTo(0,y)}
 const nodes=new Map(all.map(p=>[p,card(p)]));
@@ -232,7 +248,67 @@ function draw(){
  $('empty').textContent=S.tab&&!all.some(p=>mark[p.id]===S.tab)?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
  $('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
  $('rows').className='items '+S.view;$('rows').replaceChildren(...L.map(p=>nodes.get(p)))}
-draw();
+
+// 기기 잇기. 이어진 목록은 IndexedDB 에 둔다. localStorage 와 달리 탭 여러 개가 함께 고쳐도 하나씩 차례로 처리된다
+const API='https://snack-radar-seoul.vercel.app/api/marks';
+const db=new Promise((ok,no)=>{const r=indexedDB.open('snack',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+db.catch(()=>{});
+const tell='BroadcastChannel'in window?new BroadcastChannel('snack'):null;
+async function edit(f){const d=await db;return new Promise((ok,no)=>{ // f 는 h.s 를 고친다. 읽고 고치고 쓰는 동안 다른 탭은 기다린다
+ const t=d.transaction('s',f?'readwrite':'readonly'),o=t.objectStore('s'),g=o.get('link');let h,out;
+ g.onsuccess=()=>{h={s:g.result||null};if(f){out=f(h);o.put(h.s,'link')}};
+ t.oncomplete=()=>{link=h.s;if(link){mark=Sync.view(link);memo.set('mark',JSON.stringify(mark))}if(f&&tell)tell.postMessage(1);ok(out)};
+ t.onerror=t.onabort=()=>no(t.error)})}
+const again=()=>edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};draw();show()});
+const random=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_');
+let later,fails=0,busy=false;
+const send=()=>{const body=JSON.stringify(Sync.ask(link,Date.now()));return fetch(API,{method:'POST',body,keepalive:body.length<60000,signal:AbortSignal.timeout(10000)})};
+function soon(ms){clearTimeout(later);later=setTimeout(match,ms)}
+async function match(){if(busy)return;busy=true;clearTimeout(later);let ok=false,other=false;
+ const once=async()=>{for(let i=0;i<20;i++){await edit();if(!link)return true;
+   const from=Date.now(),mine=link.code+link.dev,a=await send();if(!a.ok)throw a.status;
+   const r=await a.json(),to=Date.now();
+   if(await edit(h=>!h.s||h.s.code+h.s.dev===mine&&Sync.take(h.s,r,from,to)&&!Sync.left(h.s)))return true}
+  return false};
+ try{ok=navigator.locks?await navigator.locks.request('sync',{ifAvailable:true},l=>l?once():(other=true,false)):await once()}catch{}
+ busy=false;if(other)return soon(3000); // 다른 탭이 맞추는 중
+ fails=ok?0:fails+1;draw();show();
+ if(!ok&&link)soon(Math.min(300,2**fails*2)*1000)} // 안 되면 4초, 8초, 16초로 늘려 최대 5분마다 다시 해 본다
+addEventListener('online',()=>soon(0));
+if(tell)tell.onmessage=again;
+addEventListener('storage',e=>{if(!link&&e.key==='mark')again()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)match();else if(link&&Sync.left(link))send().catch(()=>{})}); // 닫기 직전에 못 보낸 것을 보낸다. 두 번 가도 한 번만 적힌다
+
+const box=$('box');let page='';
+const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.onclick=f;return b};
+const row=(...b)=>{const r=el('div','row');r.append(...b);return r};
+async function join(code){try{await edit(h=>{h.s=Sync.start(code,random(9),{...mark})})}catch{return openBox('broken')}fails=0;openBox('main');match()}
+function openBox(p){page=p;show();if(!box.open)box.showModal()}
+box.onclose=()=>{page=''};box.onclick=e=>{if(e.target===box)box.close()};
+const shut=()=>box.close();
+let asked='';
+function show(){
+ const n=link?Sync.left(link):0;$('link').textContent=link?(fails&&n?'보내지 못함':'기기 이어짐'):'기기 잇기';$('link').classList.toggle('wait',!!(link&&fails&&n));
+ if(!page)return;const h=$('boxname'),b=$('boxin');
+ if(page==='ask'){h.textContent='이 기기를 이을까요?';
+  b.replaceChildren(el('p','',(link?'지금 이어진 목록 대신 이 링크의 목록을 씁니다. ':'이 링크의 관심 목록을 함께 씁니다. ')+'이 기기에 있던 표시도 합쳐집니다. 같은 상품이면 링크의 표시를 따릅니다.'),el('p','small','직접 만들었거나 믿을 수 있는 사람이 준 링크일 때만 이어 주세요.'),row(btn('잇기','main',()=>join(asked)),btn('그만두기','',shut)))}
+ else if(page==='broken'){h.textContent='이 브라우저에서는 이을 수 없습니다';b.replaceChildren(el('p','','저장이 막혀 있습니다. 비공개 창이라면 일반 창에서 다시 열어 주세요.'),row(btn('닫기','',shut)))}
+ else if(!link){h.textContent='휴대폰과 컴퓨터에서 같은 목록 보기';
+  b.replaceChildren(el('p','','나만의 링크를 만들어 다른 기기에서 한 번 열면 관심 표시가 이어집니다. 가입은 필요 없습니다.'),el('p','small','링크를 아는 사람은 목록을 보고 바꿀 수 있습니다. 링크를 잃어버리면 다시 찾을 수 없습니다.'),row(btn('나만의 링크 만들기','main',()=>join(random(24))),btn('닫기','',shut)))}
+ else if(page==='wipe'){h.textContent='목록을 모두 지울까요?';
+  b.replaceChildren(el('p','','이어진 모든 기기에서 관심 있음과 관심 없음 표시가 지워집니다. 되돌릴 수 없습니다.'),row(btn('모두 지우기','danger',async()=>{await edit(h=>{if(h.s)Sync.clear(h.s,Date.now())});hush();draw();openBox('main');match()}),btn('그만두기','',()=>openBox('main'))))}
+ else{h.textContent='기기가 이어졌습니다';
+  const i=el('input');i.readOnly=true;i.value=location.origin+location.pathname+'#list='+link.code;i.setAttribute('aria-label','나만의 링크');i.onfocus=()=>i.select();
+  const c=btn('링크 복사','main',async()=>{try{await navigator.clipboard.writeText(i.value);c.textContent='복사했습니다'}catch{i.focus();i.select();c.textContent='길게 눌러 복사해 주세요'}});
+  b.replaceChildren(el('p','','아래 링크를 다른 기기에서 한 번 열어 주세요.'),i,row(c,btn('닫기','',shut)),
+   el('p','small',n?(fails?'아직 서버에 보내지 못한 표시가 '+n+'개 있습니다. 이 기기에는 저장되어 있으며 연결되면 다시 보냅니다.':'서버와 맞추는 중입니다.'):fails?'서버에 연결하지 못했습니다. 잠시 뒤 다시 해 봅니다.':'서버와 맞춰져 있습니다.'),
+   el('hr'),row(btn('이 기기만 연결 끊기','',async()=>{await edit(h=>{h.s=null});fails=0;draw();openBox('main')}),btn('목록 모두 지우기','danger',()=>openBox('wipe'))));
+  b.children[3].style.marginTop='12px'}}
+$('link').onclick=()=>openBox('main');
+async function fromLink(){const m=location.hash.match(/^#list=([\w-]{32})$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);
+ await edit().catch(()=>{});if(link&&link.code===m[1])return;asked=m[1];openBox('ask')}
+addEventListener('hashchange',fromLink);
+draw();again().then(fromLink).then(match);
 </script>
 </body>
 </html>

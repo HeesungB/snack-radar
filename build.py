@@ -6,7 +6,7 @@ import json
 
 from collect import KST, ROOT, load
 
-PAGE = (ROOT / "template.html").read_text("utf-8")
+PAGE = (ROOT / "template.html").read_text("utf-8").replace("__SYNC__", (ROOT / "sync.js").read_text("utf-8"))
 
 
 def main():

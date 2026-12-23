@@ -11,6 +11,14 @@
 - `judge.py --photos` Gemini가 새 사진이 맞는지 확인하기
 - `build.py` 페이지(`docs/index.html`) 만들기
 
+관심 표시는 각자의 브라우저에 저장합니다. "기기 잇기"를 쓰는 사람만 서버와 맞춥니다.
+
+- `sync.js` 기기 쪽 규칙. `build.py`가 페이지에 넣습니다.
+- `api/marks.py` 서버 쪽 규칙. 누가 이기는지 정하는 순서가 맨 위에 적혀 있습니다. 저장 공간은 Vercel에 연결한 Upstash Redis입니다.
+- `node tests/sync_sim.mjs` 가상의 기기들로 충돌과 끊김을 시험합니다. `redis-server`가 있어야 합니다. 두 규칙 중 하나라도 고치면 꼭 돌려 봅니다.
+
+`api` 폴더나 `collect.py`를 고치면 Vercel 서울 서버에도 다시 올려야 합니다.
+
 `apply.py`는 중복을 거르는 규칙이고, `TASK.md`는 Claude에게 직접 정리를 맡길 때 쓰는 지시서입니다.
 
 파이썬 3.9 이상에서 `pip install -r requirements.txt` 를 한 번 실행하면 됩니다.

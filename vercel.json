@@ -1,1 +1,1 @@
-{"regions": ["icn1"], "functions": {"api/posts.py": {"maxDuration": 60}}}
+{"regions": ["icn1"], "functions": {"api/posts.py": {"maxDuration": 60}, "api/marks.py": {"maxDuration": 15}}}
