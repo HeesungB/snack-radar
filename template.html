@@ -119,7 +119,6 @@ select.on{border-color:var(--ink);font-weight:650}
 .acts #erase{margin-right:auto;border-color:transparent;padding:0 4px;color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
 .toast span{flex:1}.toast button{border:0;background:none;color:inherit;font-weight:650;height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.wait{color:var(--accent);font-size:14px;margin:10px 0 0}
 .empty{padding:48px 0;color:var(--sub)}
 footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 [hidden]{display:none!important}
@@ -169,7 +168,6 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <p class="note">__NOTE__</p>
 <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="이름으로 찾기" placeholder="이름으로 찾기">
 <div class="tabs" id="tab" role="group" aria-label="관심 표시로 나눠 보기"></div>
-<p class="wait" id="wait" role="status" hidden></p>
 <div class="bar">
  <div class="opts" id="store" role="group" aria-label="파는 곳"></div>
  <div class="picks">
@@ -250,13 +248,14 @@ async function setMark(p,v){let old;
 const enc=encodeURIComponent,apps={
  CU:{to:w=>'bgfcuk://deeplink?viewType=1&viewUrl='+enc('/search/stock/product/main?searchWord='+enc(w)),android:'com.bgfcu.membership',ios:573144133},
  GS25:{to:w=>'woodongs://link?view=productSearch&itemName='+enc(w),android:'com.gsr.gs25',ios:426644449},
- 세븐일레븐:{to:()=>'k7scheme://kork7app?target_url='+enc('https://new.7-elevenapp.co.kr/stock/product'),android:'kr.co.kork7app',ios:1253773772,paste:true}}; // 상품 이름을 받지 않는다
+ 세븐일레븐:{to:()=>'k7scheme://kork7app?target_url='+enc('https://new.7-elevenapp.co.kr/stock/product'),android:'kr.co.kork7app',ios:1253773772,find:'검색창'}, // 상품 이름을 받지 않아 복사해서 붙여 넣게 한다
+ 이마트24:{to:()=>'emart24everse://',android:'kr.co.emart24.everse',ios:1636816705,find:'재고확인'}}; // 재고 화면을 여는 주소를 찾지 못해 앱만 연다
 const phone=/Android/.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'';
 async function stock(v,w){const a=apps[v];
  if(!phone)return say('재고는 휴대폰의 '+v+' 앱에서 볼 수 있습니다. 휴대폰으로 이 페이지를 열어 눌러 주세요.');
- if(!a.paste)return launch(v,w);
- const done=await navigator.clipboard?.writeText(w).then(()=>true,()=>false);
- say(done?'‘'+w+'’ 이름을 복사했습니다. 앱의 검색창에 붙여 넣으세요.':'앱의 검색창에 ‘'+w+'’ 이름을 넣어 찾으세요.',['앱 열기',()=>launch(v,w)])}
+ if(a.find){const done=await navigator.clipboard?.writeText(w).then(()=>true,()=>false); // 이름을 받지 않는 앱은 복사해 두고 연다
+  say(done?'‘'+w+'’ 이름을 복사했습니다. '+v+' 앱의 '+a.find+'에 붙여 넣으세요.':v+' 앱의 '+a.find+'에 ‘'+w+'’ 이름을 넣어 찾으세요.')}
+ launch(v,w)}
 function launch(v,w){const a=apps[v],url=a.to(w),shop=phone==='ios'?'https://apps.apple.com/kr/app/id'+a.ios:'https://play.google.com/store/apps/details?id='+a.android;
  let left=false;const out=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',out);
  setTimeout(()=>{document.removeEventListener('visibilitychange',out);if(!left)say(v+' 앱이 열리지 않으면 앱이 깔려 있는지 확인해 주세요.',['설치 화면 열기',()=>{location.href=shop}])},2500);
@@ -329,9 +328,9 @@ async function edit(f){const d=await db;return new Promise((ok,no)=>{ // f 는 h
  g.onsuccess=()=>{h={s:g.result||null};if(f){out=f(h);o.put(h.s,'link')}};
  t.oncomplete=()=>{link=h.s;if(link){mark=Sync.view(link);memo.set('mark',JSON.stringify(mark))}if(f&&tell)tell.postMessage(1);ok(out)};
  t.onerror=t.onabort=()=>no(t.error)})}
-const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw(true);show()})};
+const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw(true)})};
 // 처음 온 기기나 전에 따로 쓰던 기기는 눌러 둔 표시를 가지고 함께 쓰는 목록에 들어온다
-const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw(true);show()});
+const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw(true)});
 const random=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_');
 let later,fails=0,busy=false;
 const send=()=>{const body=JSON.stringify(Sync.ask(link,Date.now()));return fetch(API,{method:'POST',body,keepalive:body.length<60000,signal:AbortSignal.timeout(10000)})};
@@ -344,7 +343,7 @@ async function match(){if(busy)return;busy=true;clearTimeout(later);let ok=false
   return false};
  try{ok=navigator.locks?await navigator.locks.request('sync',{ifAvailable:true},l=>l?once():(other=true,false)):await once()}catch{}
  busy=false;if(other)return soon(3000); // 다른 탭이 맞추는 중
- fails=ok?0:fails+1;if(JSON.stringify(mark)!==was)draw(true);show();
+ fails=ok?0:fails+1;if(JSON.stringify(mark)!==was)draw(true);
  if(!ok&&link)soon(Math.min(300,2**fails*2)*1000)} // 안 되면 4초, 8초, 16초로 늘려 최대 5분마다 다시 해 본다
 addEventListener('online',()=>soon(0));
 if(tell)tell.onmessage=again;
@@ -354,7 +353,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)match();el
 // 보고 있는 동안에는 30초마다 다른 사람이 누른 것을 받는다. 5분 동안 만지지 않으면 쉰다
 let touched=Date.now();for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,()=>{touched=Date.now()},{passive:true});
 setInterval(()=>{if(!document.hidden&&Date.now()-touched<300000&&!fails)match()},30000);
-function show(){const n=link?Sync.left(link):0;$('wait').hidden=!(fails&&n);$('wait').textContent='아직 공유하지 못한 표시나 후기가 '+n+'개 있습니다. 이 기기에는 저장되어 있으며 연결되면 다시 보냅니다.'}
 if(location.hash.startsWith('#list='))history.replaceState(null,'',location.pathname+location.search);
 draw();enter().then(match);
 </script>

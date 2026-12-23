@@ -28,7 +28,8 @@ class StockWords(unittest.TestCase):
                          {"GS25": "빅콘 레드벨벳", "CU": "빅콘레드벨벳"})
 
     def test_only_stores_with_a_link(self):
-        self.assertEqual(self.words("과자", ["이마트24", "마트·온라인"]), {})
+        self.assertEqual(self.words("과자", ["마트·온라인"]), {})
+        self.assertEqual(self.words("딸기크림카스테라", ["이마트24"], "가나)딸기카스"), {"이마트24": "딸기크림카스테라"})
 
 
 if __name__ == "__main__":
