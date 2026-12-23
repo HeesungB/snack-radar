@@ -9,6 +9,7 @@ Gemini 가 지어낸 값이 페이지에 오르지 않도록 가격, 날짜, 파
 비밀 키는 환경변수 GEMINI_API_KEY 로만 받고, 파일이나 화면에 적지 않는다.
 """
 import base64
+import collections
 import io
 import json
 import os
@@ -82,7 +83,7 @@ def rules():
 
 def prompt(items, products, problems):
     known = [{k: p[k] for k in ("id", "name", "maker", "stores", "aliases") if p.get(k)} for p in products]
-    posts = [{k: v for k, v in i.items() if k not in ("image", "url", "barcode")} for i in items]
+    posts = [{k: v for k, v in i.items() if k not in ("image", "url", "barcode", "shared")} for i in items]
     again = "\n\n지난 답에서 고칠 것:\n" + "\n".join(problems) if problems else ""
     return f"""한국의 신상 과자 목록을 정리한다. 아래 "새 글"을 모두 판단해 decisions 로 답한다.
 
@@ -148,6 +149,9 @@ def judge(items, products, seen, ask=ask):
             break
         answer = ask([{"type": "text", "text": prompt(list(inbox.values()), products, problems)}], DECISIONS)
         problems, done, bad = [], set(), set()
+        times = collections.Counter(k for d in answer["decisions"] for k in set(d.get("keys", [])))
+        for k, i in inbox.items():
+            i["shared"] = times[k] > 1  # 여러 상품을 함께 소개한 글의 제목과 바코드로는 같은 상품인지 따지지 않는다
         for d in answer["decisions"]:
             d["keys"] = [k for k in dict.fromkeys(d.get("keys", [])) if k in inbox]
             if d["keys"]:

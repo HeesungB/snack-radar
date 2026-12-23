@@ -119,9 +119,9 @@ def apply(decisions, inbox, products, seen, today):
                                      "date", "date_type", "price", "maybe_same") if d.get(k) not in (None, "")}
             new["sources"] = sorted(({"name": g["source"], "url": g["url"]} for g in got),
                                     key=lambda s: s["name"] not in OFFICIAL)
-            new["barcodes"] = sorted({g["barcode"] for g in got if g.get("barcode")})
+            new["barcodes"] = sorted({g["barcode"] for g in got if g.get("barcode") and not g.get("shared")})
             new["images"] = photos(got)
-            new["aliases"] = sorted({g["title"] for g in got if "보도자료" not in g["source"]} - {new.get("name")})
+            new["aliases"] = sorted({g["title"] for g in got if "보도자료" not in g["source"] and not g.get("shared")} - {new.get("name")})
             if d["action"] == "merge":
                 target = by_id.get(d.get("id"))
                 if not target:
