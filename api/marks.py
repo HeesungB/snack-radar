@@ -12,8 +12,8 @@
 처음 이을 때 합치는 표시는 누른 때를 모르므로 서버에 없는 상품만 적는다.
 
 적는 것은 세 가지다.
-  p0001          관심 있음(yes), 관심 없음(no)
-  p0001~ate      먹어봄(yes)
+  p0001          관심 있음(yes), 관심 없음(no), 먹어봄(ate) 가운데 하나
+  p0001~ate      12월 23일 하루 동안 먹어봄을 따로 적던 이름. 읽을 때는 먹어봄으로 보고, 다시 누르면 지운다
   p0001~r~주인   후기. 주인은 기기 번호를 되돌릴 수 없게 바꾼 글자라서, 그 기기만 고치고 지울 수 있다.
                  화면은 자기 후기를 p0001~r 로 보내고 받는다. 기기 번호는 다른 사람에게 알려 주지 않는다.
 """
@@ -168,7 +168,7 @@ def check(body):
         if pid.endswith("~r"):
             pid, mark = pid + "~" + owner(dev), review(mark)
         else:
-            word(mark, "(yes)?" if pid.endswith("~ate") else "(yes|no)?")
+            word(mark, "(yes)?" if pid.endswith("~ate") else "(yes|no|ate)?")
         ops.append({"seq": number(seq, 1, big), "id": pid, "m": mark,
                     "seen": number(seen, 0, big), "age": min(number(age, -1, big), MAX_AGE)})
     if any(a["seq"] >= b["seq"] for a, b in zip(ops, ops[1:])):

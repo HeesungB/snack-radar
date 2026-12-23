@@ -12,6 +12,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#eceef0;--sub:#a0a6ae;--line:#33363b;--soft:#222428;--accent:#ff8a70;--cu:#7d42ab}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html{overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
 h1{font-size:28px;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
@@ -113,8 +114,8 @@ select.on{border-color:var(--ink);font-weight:650}
 .acts button{height:44px;padding:0 18px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
 .acts #save{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}.acts #save:disabled{opacity:.4;cursor:default}
 .acts #erase{margin-right:auto;border-color:transparent;padding:0 4px;color:var(--accent)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
-.toast button{border:0;background:none;color:inherit;font-weight:650;height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
+.toast span{flex:1}.toast button{border:0;background:none;color:inherit;font-weight:650;height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .wait{color:var(--accent);font-size:14px;margin:10px 0 0}
 .empty{padding:48px 0;color:var(--sub)}
 footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
@@ -133,7 +134,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  .picks select{width:100%;padding:0 22px 0 10px;background-position:right 12px center,right 7px center;text-overflow:ellipsis}
  .range{grid-column:1/-1}.range input{flex:1;min-width:0}
  select,.range input,.reset{height:40px}
- .tabs{gap:clamp(12px,5vw,22px);margin-top:14px}.tabs button{height:46px}
+ .tabs{gap:22px;margin-top:14px}.tabs button{height:46px}
  .marks>button{height:40px;padding:0 13px}
  .said button{height:40px}
  .opts button{height:40px}
@@ -154,7 +155,8 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  .album .date,.album .price{grid-column:1}
  .src a{padding:5px 0}
 }
-@media (max-width:360px){.tabs{gap:10px}.tabs button{font-size:14px}.tabs b{margin-left:3px}}
+@media (max-width:599px){.tabs{gap:8px;justify-content:space-between;margin-top:10px}.tabs button{height:58px;font-size:15px;line-height:1.35;padding:0 0 6px}.tabs b{display:block;margin:0;font-size:14px}}
+@media (max-width:360px){.tabs button{font-size:14px}}
 @media (min-width:600px) and (max-width:860px){.album{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -185,7 +187,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <div class="head" id="head" aria-hidden="true"><span>사진</span><span>이름</span><span>특징</span><span>살 수 있는 곳</span><span>날짜</span><span>가격</span><span>출처</span></div>
 <ul class="items list" id="rows"></ul>
 <p class="empty" id="empty" hidden></p>
-<div class="toast" id="toast" role="status" hidden><span></span><button type="button">되돌리기</button></div>
+<div class="toast" id="toast" role="status" hidden><span></span></div>
 <footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음, 관심 없음, 먹어봄, 후기는 이 페이지를 여는 모든 사람이 함께 봅니다. 상품 번호와 표시, 후기, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
 </main>
 <dialog class="box" id="box" aria-labelledby="which"><form id="form">
@@ -200,7 +202,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <script>
 // 관심 표시를 기기에 먼저 저장하고 서버와 맞추는 규칙. 화면(template.html)과 시험(tests/sync_sim.mjs)이 함께 쓴다.
 // 상태 s: code 링크 번호, dev 기기 번호, seq 이 기기에서 누른 순서, g 서버 목록의 이름, v 여기까지 본 번호, gap 서버 시계와의 차이(rtt 잴 때 걸린 시간, timed 잰 때),
-//         표시의 이름은 상품(관심), 상품~ate(먹어봄), 상품~r(내 후기), 상품~r~주인(다른 사람 후기, 받기만 한다)이다
+//         표시의 이름은 상품(관심 있음, 관심 없음, 먹어봄 가운데 하나), 상품~r(내 후기), 상품~r~주인(다른 사람 후기, 받기만 한다)이다
 //         srv 서버에서 받은 표시 {상품:[표시,번호]}, out 못 보낸 표시 {상품:[순서,표시,본 번호,누른 때]}, wipe 못 보낸 모두 지우기
 const Sync={
  start(code,dev,marks){const s={code,dev,seq:0,g:'',v:0,gap:null,rtt:0,timed:0,srv:{},out:{},wipe:null};
@@ -229,12 +231,14 @@ const Sync={
 };
 const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
 const memo={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-const S={tab:'',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:['list','album'].includes(memo.get('view'))?memo.get('view'):matchMedia('(max-width:599px)').matches?'list':'album'};
+const S={tab:'none',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:['list','album'].includes(memo.get('view'))?memo.get('view'):matchMedia('(max-width:599px)').matches?'list':'album'};
 const read=k=>{try{return JSON.parse(memo.get(k))}catch{return null}};
 let link=null,mark=read('mark')||{};
-const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음'],['ate','먹어봄']];
+const tabs=[['none','선택 안 함'],['','전체'],['yes','관심 있음'],['no','관심 없음'],['ate','먹어봄']];
+if(tabs.some(t=>t[0]===memo.get('tab')))S.tab=memo.get('tab'); // 마지막에 본 탭은 이 기기에만 기억한다
 const hide=[]; // data/hidden_reviews.json 에 적은 후기는 보여 주지 않는다
-const has=(p,v)=>v==='ate'?mark[p.id+'~ate']==='yes':mark[p.id]===v;
+const stage=(m,id)=>m[id+'~ate']?'ate':m[id]||'',has=(p,v)=>stage(mark,p.id)===(v==='none'?'':v); // 셋 가운데 하나. ~ate 는 먹어봄을 따로 적던 때의 이름이다
+const move=(m,id,v)=>({[id]:v,...m[id+'~ate']&&{[id+'~ate']:''}});
 const reviews=()=>{const o={};for(const k in mark){const[id,r,who]=k.split('~');if(r==='r'&&!hide.includes(k))(o[id]??=[])[who?'push':'unshift']({text:mark[k],mine:!who})}return o};
 const opts={store:[['','모든 곳'],['CU','CU'],['GS25','GS25'],['세븐일레븐','세븐일레븐'],['이마트24','이마트24'],['마트·온라인','마트, 온라인']],
  kind:[['','모든 종류'],['과자','과자'],['디저트','디저트'],['아이스크림','아이스크림']],
@@ -252,22 +256,22 @@ const day=s=>{const[y,m,d]=s.split('-').map(Number);return(y!==new Date().getFul
 const flat=s=>s.replace(/\s/g,'').toLowerCase();
 for(const[v,t]of opts.store){const b=el('button',v!=='마트·온라인'&&brand[v]||'',t);b.type='button';b.dataset.v=v;
  b.onclick=()=>{S.store=v;b.scrollIntoView({block:'nearest',inline:'center'});draw();toTop()};$('store').append(b)}
-for(const[v,t]of tabs){const b=el('button','',t);b.type='button';b.dataset.v=v;b.append(el('b'));b.onclick=()=>{S.tab=v;hush();draw();toTop()};$('tab').append(b)}
+for(const[v,t]of tabs){const b=el('button','',t);b.type='button';b.dataset.v=v;b.append(el('b'));b.onclick=()=>{S.tab=v;memo.set('tab',v);hush();draw();toTop()};$('tab').append(b)}
 for(const k of ['kind','date','price']){for(const[v,t]of opts[k])$(k).append(new Option(t,v));$(k).onchange=e=>{S[k]=e.target.value;draw();toTop()}}
 for(const k of ['from','to'])$(k).onchange=e=>{S[k]=e.target.value;draw();toTop()};
 $('reset').onclick=()=>{for(const k of ['store','kind','date','from','to','price','q'])S[k]='';$('q').value='';draw();toTop()};
 for(const b of $('view').children)b.onclick=()=>{S.view=b.dataset.v;memo.set('view',S.view);draw();toTop()};
 let timer;
 function hush(){clearTimeout(timer);$('toast').hidden=true}
-function say(text,act,f){hush();$('toast').firstChild.textContent=text;$('toast').lastChild.textContent=act;$('toast').lastChild.onclick=()=>{hush();f()};$('toast').hidden=false;timer=setTimeout(hush,6000)}
-async function put(id,pick){const at=Date.now();await edit(h=>{if(h.s)Sync.press(h.s,id,pick(Sync.view(h.s)[id]||''),at)}).catch(()=>{});
- if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[id]||'');if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw()}
-async function setMark(p,v){const ate=v==='ate',id=ate?p.id+'~ate':p.id,on=ate?'yes':v;let old;
- hush();await put(id,x=>{old=x;return x===on?'':on}); // 지금 상태는 저장하는 순간에 본다. 빠르게 두 번 눌러도 어긋나지 않는다
- const x=mark[id];
- if(ate&&x)say('먹어봄으로 표시했습니다.',mark[p.id+'~r']?'내 후기 고치기':'후기 쓰기',()=>talk(p));
- else if(S.tab?!has(p,S.tab):mark[p.id]==='no') // 지금 화면에서 사라졌을 때만 알린다
-  say(ate?'먹어봄 표시를 지웠습니다.':x==='no'?'관심 없음으로 옮겼습니다.':x==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.','되돌리기',()=>put(id,()=>old))}
+function say(text,...acts){hush();$('toast').firstChild.textContent=text;$('toast').replaceChildren($('toast').firstChild,...acts.map(([t,f])=>{const b=el('button','',t);b.type='button';b.onclick=()=>{hush();f()};return b}));$('toast').hidden=false;timer=setTimeout(hush,6000)}
+async function put(pick){const at=Date.now(); // pick 은 지금 표시를 보고 바꿀 것 {이름:표시}를 돌려준다. 저장하는 순간에 보므로 빠르게 두 번 눌러도 어긋나지 않는다
+ await edit(h=>{if(h.s)for(const[id,x]of Object.entries(pick(Sync.view(h.s))))Sync.press(h.s,id,x,at)}).catch(()=>{});
+ if(link)soon(1000);else{mark=read('mark')||{};for(const[id,x]of Object.entries(pick(mark)))if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw(true)}
+async function setMark(p,v){let old;
+ hush();await put(m=>{old=stage(m,p.id);return move(m,p.id,old===v?'':v)});
+ const x=stage(mark,p.id),undo=['되돌리기',()=>put(m=>move(m,p.id,old))],gone=S.tab&&!has(p,S.tab); // 지금 탭에서 사라지면 알린다
+ if(x==='ate')say('먹어봄으로 옮겼습니다.',...gone?[undo]:[],[mark[p.id+'~r']?'내 후기 고치기':'후기 쓰기',()=>talk(p)]);
+ else if(gone)say(x==='no'?'관심 없음으로 옮겼습니다.':x==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.',undo)}
 // 후기. 상품에는 두 개까지 두 줄씩 보여 주고, 창을 열면 모두 보인다
 let now=null;const draft={},tidy=x=>x.trim().replace(/\n{3,}/g,'\n\n');
 function said(p,box,list){const ate=has(p,'ate'),key=JSON.stringify([ate,list]);if(box.dataset.k===key)return;box.dataset.k=key;
@@ -281,8 +285,8 @@ $('text').oninput=()=>{draft[now.id]=$('text').value;ready()};
 $('shut').onclick=()=>$('box').close();
 $('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 $('form').onsubmit=async e=>{e.preventDefault();const p=now,x=p&&tidy($('text').value);if(!x)return;delete draft[p.id];$('box').close();
- await put(p.id+'~r',()=>x);if(!has(p,'ate'))await put(p.id+'~ate',()=>'yes')};
-$('erase').onclick=async()=>{const p=now,id=p.id+'~r',my=mark[id];delete draft[p.id];$('box').close();await put(id,()=>'');say('내 후기를 지웠습니다.','되돌리기',()=>put(id,()=>my))};
+ await put(m=>({[p.id+'~r']:x,...stage(m,p.id)!=='ate'&&move(m,p.id,'ate')}))};
+$('erase').onclick=async()=>{const p=now,id=p.id+'~r',my=mark[id];delete draft[p.id];$('box').close();await put(()=>({[id]:''}));say('내 후기를 지웠습니다.',['되돌리기',()=>put(()=>({[id]:my}))])};
 $('q').oninput=e=>{S.q=flat(e.target.value);draw()};
 function toTop(){const bar=document.querySelector('.bar'),y=$('count').getBoundingClientRect().top+scrollY-bar.offsetHeight-14;if(scrollY>y)scrollTo(0,y)}
 const nodes=new Map(all.map(p=>[p,card(p)]));
@@ -298,23 +302,30 @@ function card(p){
  if(!p.stores.length)s.append(el('span','chip b-none','파는 곳 확인 필요'));
  const d=el('div','date',day(p.date)+' '+p.date_type),c=el('div','price'+(p.price?'':' none'),p.price?p.price.toLocaleString('ko-KR')+'원':'가격 미확인');
  const o=el('div','src');for(const x of p.sources){const a=el('a','',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';o.append(a)}
- const m=el('div','marks');for(const[v,t]of tabs.slice(1)){const b=el('button',{yes:'like',ate:'ate'}[v]||'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
+ const m=el('div','marks');for(const[v,t]of tabs.slice(2)){const b=el('button',{yes:'like',ate:'ate'}[v]||'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
  m.append(el('div','said'));r.append(i,w,f,s,d,c,o,m);return r}
-function draw(){
+// 바뀐 상품만 빼고 넣는다. 목록을 통째로 바꾸면 화면이 맨 위로 튄다. keep 이면 보고 있던 상품이 화면의 같은 자리에 남는다
+function place(want,keep){const box=$('rows'),set=new Set(want),bar=document.querySelector('.bar').offsetHeight;
+ const from=keep&&scrollY>0?[...box.children]:[],i=from.findIndex(n=>n.getBoundingClientRect().top>=bar);
+ const eye=i>=0&&from.slice(i).find(n=>set.has(n)),top=eye&&from[i].getBoundingClientRect().top; // 누른 상품이 빠지면 다음 상품이 그 자리로 온다
+ for(const n of [...box.children])if(!set.has(n))n.remove();
+ let at=box.firstChild;for(const n of want)if(n===at)at=at.nextSibling;else box.insertBefore(n,at);
+ if(eye){const d=eye.getBoundingClientRect().top-top;if(Math.abs(d)>1)scrollBy(0,d)}}
+function draw(keep){
  for(const k of ['tab','store','view'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
  for(const k of ['kind','date','price']){$(k).value=S[k];$(k).classList.toggle('on',!!S[k])}
  $('range').hidden=S.date!=='pick';$('from').value=S.from;$('to').value=S.to;$('from').max=S.to;$('to').min=S.from;
  const used=S.store||S.kind||S.date||S.price||S.q;$('reset').hidden=!used;
  const fit=all.filter(p=>(!S.store||p.stores.includes(S.store))&&(!S.kind||p.category===S.kind)&&inDate(p)&&inPrice(p)&&flat(p.name+(p.maker||'')+p.feature+p.find).includes(S.q));
- const L=fit.filter(p=>S.tab?has(p,S.tab):mark[p.id]!=='no'),hid=S.tab?0:fit.length-L.length;
- for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>v?has(p,v):mark[p.id]!=='no').length}
+ const L=fit.filter(p=>!S.tab||has(p,S.tab));
+ for(const b of $('tab').children){const v=b.dataset.v;b.lastChild.textContent=all.filter(p=>!v||has(p,v)).length}
  const R=reviews();
  for(const p of L){const m=nodes.get(p).querySelector('.marks');for(const b of m.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',has(p,b.dataset.v));said(p,m.lastChild,R[p.id]||[])}
  if($('box').open)others(R[now.id]||[]);
- $('count').textContent=L.length+'개'+(hid?' (관심 없음 '+hid+'개 숨김)':'');
- $('empty').textContent=S.tab&&!all.some(p=>has(p,S.tab))?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
+ $('count').textContent=L.length+'개';
+ $('empty').textContent=!S.tab||all.some(p=>has(p,S.tab))?'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.':S.tab==='none'?'모든 상품에 표시를 했습니다. 새 상품이 들어오면 여기에 나옵니다.':'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.';
  $('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
- $('rows').className='items '+S.view;$('rows').replaceChildren(...L.map(p=>nodes.get(p)))}
+ $('rows').className='items '+S.view;place(L.map(p=>nodes.get(p)),keep===true)}
 
 // 관심 표시는 모두가 목록 하나를 함께 쓴다. 기기에는 IndexedDB 에 둔다. localStorage 와 달리 탭 여러 개가 함께 고쳐도 하나씩 차례로 처리된다
 const LIST='snack-radar-shared-list-00000001'; // api/marks.py 의 SHARED 와 같아야 한다
@@ -327,9 +338,9 @@ async function edit(f){const d=await db;return new Promise((ok,no)=>{ // f 는 h
  g.onsuccess=()=>{h={s:g.result||null};if(f){out=f(h);o.put(h.s,'link')}};
  t.oncomplete=()=>{link=h.s;if(link){mark=Sync.view(link);memo.set('mark',JSON.stringify(mark))}if(f&&tell)tell.postMessage(1);ok(out)};
  t.onerror=t.onabort=()=>no(t.error)})}
-const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw();show()})};
+const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw(true);show()})};
 // 처음 온 기기나 전에 따로 쓰던 기기는 눌러 둔 표시를 가지고 함께 쓰는 목록에 들어온다
-const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw();show()});
+const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw(true);show()});
 const random=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_');
 let later,fails=0,busy=false;
 const send=()=>{const body=JSON.stringify(Sync.ask(link,Date.now()));return fetch(API,{method:'POST',body,keepalive:body.length<60000,signal:AbortSignal.timeout(10000)})};
@@ -342,7 +353,7 @@ async function match(){if(busy)return;busy=true;clearTimeout(later);let ok=false
   return false};
  try{ok=navigator.locks?await navigator.locks.request('sync',{ifAvailable:true},l=>l?once():(other=true,false)):await once()}catch{}
  busy=false;if(other)return soon(3000); // 다른 탭이 맞추는 중
- fails=ok?0:fails+1;if(JSON.stringify(mark)!==was)draw();show();
+ fails=ok?0:fails+1;if(JSON.stringify(mark)!==was)draw(true);show();
  if(!ok&&link)soon(Math.min(300,2**fails*2)*1000)} // 안 되면 4초, 8초, 16초로 늘려 최대 5분마다 다시 해 본다
 addEventListener('online',()=>soon(0));
 if(tell)tell.onmessage=again;

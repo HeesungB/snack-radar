@@ -48,7 +48,8 @@ const cases = {
   async '바뀐 것이 없으면 아무것도 보내지 않는다'() { const c = fresh(), a = dev(c, 'a'); Sync.press(a, 'p0001', 'yes', 1); await sync(a, 1); const r = await call(Sync.ask(a, 2), 2); same(r.items, {}); same(r.full, false) },
   async '한참 뒤에 도착한 요청은 적지 않고 다시 보내면 적는다'() { const c = fresh(), a = await first(dev(c, 'a'), 900); Sync.press(a, 'p0001', 'yes', 1000); const q = Sync.ask(a, 1000); const r = await call(q, 200000); same(r.late, true); same(await cmd('HGET', 'list:' + c, 'p:p0001'), null); await sync(a, 200001); same(Sync.left(a), 0) },
   async '기기 시계가 몇 시간 틀려도 나중에 누른 것이 남는다'() { const c = fresh(), a = dev(c, 'a'), b = dev(c, 'b'), H = 3 * 3600e3, T = 1e9; await sync(a, T, -H); await sync(b, T, H); Sync.press(b, 'p0001', 'no', T + 1000 + H); Sync.press(a, 'p0001', 'yes', T + 2000 - H); await sync(a, T + 2500, -H); await sync(b, T + 9000, H); same(Sync.view(b), {p0001: 'yes'}) },
-  async '먹어봄은 관심 표시와 따로 켜고 끈다'() { const c = fresh(), a = dev(c, 'a'), b = dev(c, 'b'); Sync.press(a, 'p0001', 'yes', 1000); Sync.press(b, 'p0001~ate', 'yes', 1001); await sync(a, 1002); await sync(b, 1003); await sync(a, 1004); same(Sync.view(a), {p0001: 'yes', 'p0001~ate': 'yes'}); Sync.press(a, 'p0001', '', 1005); await sync(a, 1005); await sync(b, 1006); same(Sync.view(b), {'p0001~ate': 'yes'}) },
+  async '두 사람이 관심 있음과 먹어봄을 누르면 나중 것 하나만 남는다'() { const c = fresh(), a = dev(c, 'a'), b = dev(c, 'b'); Sync.press(a, 'p0001', 'ate', 2000); Sync.press(b, 'p0001', 'yes', 1000); await sync(a, 2001); await sync(b, 2002); await sync(a, 2003); same(Sync.view(a), {p0001: 'ate'}); same(Sync.view(b), Sync.view(a)) },
+  async '예전에 따로 적은 먹어봄도 받는다'() { const c = fresh(), a = dev(c, 'a'), b = dev(c, 'b'); Sync.press(a, 'p0001', 'yes', 1000); Sync.press(b, 'p0001~ate', 'yes', 1001); await sync(a, 1002); await sync(b, 1003); await sync(a, 1004); same(Sync.view(a), {p0001: 'yes', 'p0001~ate': 'yes'}); Sync.press(a, 'p0001', '', 1005); await sync(a, 1005); await sync(b, 1006); same(Sync.view(b), {'p0001~ate': 'yes'}) },
   async '후기가 가득 차도 관심 표시는 적는다'() { const c = fresh(), a = dev(c, 'a'); for (let i = 1; i <= 7; i++) Sync.press(a, `p000${i}~r~x`, 'aGk=', 1000 + i); Sync.press(a, 'p0001', 'yes', 1010); await sync(a, 1011); const b = dev(c, 'b'); await sync(b, 1012); same(Object.keys(Sync.view(b)).length, 6); same(Sync.view(b).p0001, 'yes') },
   async '긴 후기가 많이 밀려도 나눠 보낸다'() { const a = dev(fresh(), 'a'), len = b => Buffer.byteLength(JSON.stringify(b)); for (let i = 0; i < 100; i++) Sync.press(a, 'p' + (1000 + i) + '~r', '가'.repeat(300), 1000 + i); const q = Sync.ask(a, 2000); assert(q.ops.length > 20 && len(q) < 60000); same(q.ops.map(o => o[0]), q.ops.map((_, i) => i + 1)) },
   async '목록이 지워져도 다른 사람의 후기를 내 것으로 올리지 않는다'() { const a = dev(fresh(), 'a'); await sync(a, 1000); a.srv = {'p0001~r~x': ['남의 후기', 1], 'p0001~r': ['내 후기', 2], 'p0001~ate': ['yes', 3]}; a.g = 'ff'; Sync.take(a, {g: 'aa', v: 1, ack: 0, full: true, items: {}, now: 1}, 1, 1); same(Object.keys(a.out).sort(), ['p0001~ate', 'p0001~r']) },
@@ -61,12 +62,12 @@ console.log(`정해 둔 상황 ${Object.keys(cases).length}가지 통과`);
 // 2. 무작위 상황. late 가 0 이면 정답(가장 나중에 누른 것)과 비교하고, 아니면 모두 같아지는지만 본다
 async function random(seed, late) {
   let x = seed * 2654435761 >>> 0 || 1; const R = n => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x % n };
-  const c = fresh(), D = Array.from({length: 2 + R(3)}, (_, i) => dev(c, i)), ids = ['p0001', 'p0001~ate', 'p0003', 'p0004'];
+  const c = fresh(), D = Array.from({length: 2 + R(3)}, (_, i) => dev(c, i)), ids = ['p0001', 'p0002', 'p0003', 'p0004'];
   const log = [], air = [], used = []; let t = 1e9; const off = D.map(() => R(7200e3) - 3600e3);
   const arrive = async () => { air.sort((a, b) => a.due - b.due); while (air.length && air[0].due <= t) { const m = air.shift(); if (m.r) Sync.take(D[m.d], m.r, m.from, m.due + off[m.d]); else { const r = await call(m.q, m.due); if (R(4) && (late || !m.dup)) air.push({due: m.due + (late ? R(late) : 0), d: m.d, r, from: m.from}); air.sort((a, b) => a.due - b.due) } } };
   for (let i = 0; i < 60; i++) {
     t += 1 + R(500); await arrive(); const d = R(D.length), k = R(20);
-    if (k < 9) { const id = ids[R(4)], m = ['yes', 'no', ''][R(3)]; Sync.press(D[d], id, m, t + off[d]); log.push([t, id, m, d]) }
+    if (k < 9) { const id = ids[R(4)], m = ['yes', 'no', 'ate', ''][R(4)]; Sync.press(D[d], id, m, t + off[d]); log.push([t, id, m, d]) }
     else if (k === 9) { Sync.clear(D[d], t + off[d]); log.push([t, '', '', d]) }
     else if (k < 17) { const q = structuredClone(Sync.ask(D[d], t + off[d])); used.push([d, q, t + off[d]]); if (R(4)) air.push({due: t + (late ? R(late) : 0), d, q, from: t + off[d]}); await arrive() } // 네 번에 한 번은 요청이 사라진다
     else if (used.length) { const [e, q, from] = used[R(used.length)]; air.push({due: t + (late ? R(late) : 0), d: e, q, from, dup: true}); await arrive() } // 같은 요청이 또 도착한다. 지연이 없는 시험에서는 그 답을 화면이 받지 않는다
