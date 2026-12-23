@@ -430,26 +430,36 @@
   "photo": "https://ecn.edailystatic.com/data/ecn/image/2026/12/09/ecn20261209000024.600x.0.jpg"
  },
  {
-  "name": "로로멜로 레어치즈타르트",
-  "maker": "GS25",
+  "name": "로로멜로 딸기 레어 치즈 케이크",
+  "maker": "로로멜로",
   "category": "디저트",
-  "feature": "레어치즈케이크 위에 생딸기와 바삭한 크럼블을 올린 타르트",
+  "feature": "부드러운 레어치즈케이크에 생딸기를 올리고 바삭한 버터 크럼블을 더한 컵 케이크",
   "stores": [
    "GS25"
   ],
-  "date": "2026-12-14",
-  "date_type": "소개",
+  "date": "2026-12-15",
+  "date_type": "출시",
   "sources": [
    {
     "name": "GS리테일 보도자료",
     "url": "https://www.gsretail.com/news/press-releases/detail?prrSeqno=4422"
+   },
+   {
+    "name": "서울신문",
+    "url": "https://www.seoul.co.kr/news/economy/2026/12/14/20261214500132"
    }
   ],
   "barcodes": [],
-  "aliases": [],
+  "aliases": [
+   "로로멜로 레어치즈타르트"
+  ],
   "id": "p0016",
   "first_seen": "2026-12-22",
-  "images": []
+  "images": [
+   "https://img.seoul.co.kr/img/upload/2026/12/14/SSC_20261214140557_O2.jpg"
+  ],
+  "price": 4600,
+  "photo": "https://img.seoul.co.kr/img/upload/2026/12/14/SSC_20261214140557_O2.jpg"
  },
  {
   "name": "피스타치오 머랭롤",
@@ -812,10 +822,13 @@
   ],
   "id": "p0029",
   "first_seen": "2026-12-22",
-  "images": [],
+  "images": [
+   "https://cdn.apnews.kr/news/photo/202612/3053879_88409_958.jpg"
+  ],
   "bad_images": [
    "https://cocofun.com/assets/uploads/discounts/np_20261207_seven_ohayo_latte.webp"
-  ]
+  ],
+  "photo": "https://cdn.apnews.kr/news/photo/202612/3053879_88409_958.jpg"
  },
  {
   "name": "옐로우 구미초코볼 3종",
@@ -971,6 +984,10 @@
    {
     "name": "코코펀",
     "url": "https://cocofun.com/new_product.php?id=49"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28933"
    }
   ],
   "barcodes": [],
@@ -981,10 +998,10 @@
   "date_type": "확인",
   "id": "p0035",
   "first_seen": "2026-12-22",
-  "images": [],
-  "bad_images": [
+  "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791138.jpg"
-  ]
+  ],
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791138.jpg"
  },
  {
   "name": "프리미엄 가나 겨울 한정판 3종",
