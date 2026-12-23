@@ -10,6 +10,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SEOUL_API: https://snack-radar-seoul.vercel.app
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

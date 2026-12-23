@@ -1,0 +1,24 @@
+name: Gemini 판단 시험
+on:
+  push:
+    branches: [trial]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SEOUL_API: https://snack-radar-seoul.vercel.app
+      SEOUL_REF: "&ref=trial"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - run: python -u tests/trial_gemini.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

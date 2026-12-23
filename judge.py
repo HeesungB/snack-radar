@@ -191,19 +191,26 @@ def picture(p):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def look_at(p, ask=ask):
+    """사진이 이 상품의 것인지 Gemini 에게 묻는다."""
+    data = picture(p)
+    if not data:
+        return None
+    q = (f"상품 이름: {p['name']} ({p.get('maker', '회사 모름')}, {p['category']})\n"
+         "이 사진이 이 상품의 사진인지 본다. 포장에 적힌 이름이나 맛이 다르거나, 로고, 광고, 다른 상품이면 "
+         "same 은 false 다. 사람 얼굴이나 몸이 나오면 person 은 true 다. reason 은 한국어로 짧게 적는다.")
+    return ask([{"type": "text", "text": q}, {"type": "image", "data": data, "mime_type": "image/jpeg"}], PHOTO)
+
+
 def check_photos(ask=ask):
     for _ in range(3):  # 틀린 사진을 빼면 다음 후보가 들어오므로 다시 본다
         drop = []
         for p in load("products.json", []):
             if p["first_seen"] != TODAY.isoformat() or not p.get("photo") or p["id"] in CHECKED:
                 continue
-            data = picture(p)
-            if not data:
+            got = look_at(p, ask)
+            if not got:
                 continue
-            q = (f"상품 이름: {p['name']} ({p.get('maker', '회사 모름')}, {p['category']})\n"
-                 "이 사진이 이 상품의 사진인지 본다. 포장에 적힌 이름이나 맛이 다르거나, 로고, 광고, 다른 상품이면 "
-                 "same 은 false 다. 사람 얼굴이나 몸이 나오면 person 은 true 다. reason 은 한국어로 짧게 적는다.")
-            got = ask([{"type": "text", "text": q}, {"type": "image", "data": data, "mime_type": "image/jpeg"}], PHOTO)
             print(p["id"], p["name"], got)
             if got["same"] and not got["person"]:
                 CHECKED.add(p["id"])

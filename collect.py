@@ -10,6 +10,7 @@ import concurrent.futures as cf
 import datetime as dt
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -239,6 +240,19 @@ def cocofun(seen):
 
 SOURCES = {"CU": cu, "세븐일레븐": seven, "GS25": gs25, "크라운": crown, "롯데웰푸드": lotte,
            "오리온": orion, "빙그레": binggrae, "퍅미": pyakmi, "코코펀": cocofun}
+
+
+def seoul(store):
+    """GitHub 서버에서 열리지 않는 곳은 Vercel 서울 서버(api/posts.py)가 읽은 목록을 받는다."""
+    def fn(seen):
+        url = f"{os.environ['SEOUL_API']}/api/posts?store={store}" + os.environ.get("SEOUL_REF", "")
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
+            return json.load(r)
+    return fn
+
+
+if os.environ.get("SEOUL_API"):
+    SOURCES |= {"CU": seoul("cu"), "세븐일레븐": seoul("seven")}
 
 
 def load(name, default):
