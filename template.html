@@ -12,6 +12,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#eceef0;--sub:#a0a6ae;--line:#33363b;--soft:#222428;--accent:#ff8a70;--cu:#7d42ab}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html{overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
 h1{font-size:28px;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
@@ -232,7 +233,7 @@ let timer;
 function hush(){clearTimeout(timer);$('toast').hidden=true}
 function say(text,act,f){hush();$('toast').firstChild.textContent=text;$('toast').lastChild.textContent=act;$('toast').lastChild.onclick=()=>{hush();f()};$('toast').hidden=false;timer=setTimeout(hush,6000)}
 async function put(id,pick){const at=Date.now();await edit(h=>{if(h.s)Sync.press(h.s,id,pick(Sync.view(h.s)[id]||''),at)}).catch(()=>{});
- if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[id]||'');if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw()}
+ if(link)soon(1000);else{mark=read('mark')||{};const x=pick(mark[id]||'');if(x)mark[id]=x;else delete mark[id];memo.set('mark',JSON.stringify(mark))}draw(true)}
 async function setMark(p,v){const ate=v==='ate',id=ate?p.id+'~ate':p.id,on=ate?'yes':v;let old;
  hush();await put(id,x=>{old=x;return x===on?'':on}); // 지금 상태는 저장하는 순간에 본다. 빠르게 두 번 눌러도 어긋나지 않는다
  const x=mark[id];
@@ -271,7 +272,14 @@ function card(p){
  const o=el('div','src');for(const x of p.sources){const a=el('a','',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';o.append(a)}
  const m=el('div','marks');for(const[v,t]of tabs.slice(1)){const b=el('button',{yes:'like',ate:'ate'}[v]||'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
  m.append(el('div','said'));r.append(i,w,f,s,d,c,o,m);return r}
-function draw(){
+// 바뀐 상품만 빼고 넣는다. 목록을 통째로 바꾸면 화면이 맨 위로 튄다. keep 이면 보고 있던 상품이 화면의 같은 자리에 남는다
+function place(want,keep){const box=$('rows'),set=new Set(want),bar=document.querySelector('.bar').offsetHeight;
+ const from=keep&&scrollY>0?[...box.children]:[],i=from.findIndex(n=>n.getBoundingClientRect().top>=bar);
+ const eye=i>=0&&from.slice(i).find(n=>set.has(n)),top=eye&&from[i].getBoundingClientRect().top; // 누른 상품이 빠지면 다음 상품이 그 자리로 온다
+ for(const n of [...box.children])if(!set.has(n))n.remove();
+ let at=box.firstChild;for(const n of want)if(n===at)at=at.nextSibling;else box.insertBefore(n,at);
+ if(eye){const d=eye.getBoundingClientRect().top-top;if(Math.abs(d)>1)scrollBy(0,d)}}
+function draw(keep){
  for(const k of ['tab','store','view'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
  for(const k of ['kind','date','price']){$(k).value=S[k];$(k).classList.toggle('on',!!S[k])}
  $('range').hidden=S.date!=='pick';$('from').value=S.from;$('to').value=S.to;$('from').max=S.to;$('to').min=S.from;
@@ -285,7 +293,7 @@ function draw(){
  $('count').textContent=L.length+'개'+(hid?' (관심 없음 '+hid+'개 숨김)':'');
  $('empty').textContent=S.tab&&!all.some(p=>has(p,S.tab))?'아직 표시한 상품이 없습니다. 상품마다 있는 '+tabs.find(t=>t[0]===S.tab)[1]+' 버튼을 누르면 여기에 모입니다.':'조건에 맞는 상품이 없습니다. 조건을 바꾸거나 지워 보세요.';
  $('empty').hidden=!!L.length;$('head').hidden=!L.length||S.view!=='list';
- $('rows').className='items '+S.view;$('rows').replaceChildren(...L.map(p=>nodes.get(p)))}
+ $('rows').className='items '+S.view;place(L.map(p=>nodes.get(p)),keep===true)}
 
 // 관심 표시는 모두가 목록 하나를 함께 쓴다. 기기에는 IndexedDB 에 둔다. localStorage 와 달리 탭 여러 개가 함께 고쳐도 하나씩 차례로 처리된다
 const LIST='snack-radar-shared-list-00000001'; // api/marks.py 의 SHARED 와 같아야 한다
@@ -298,9 +306,9 @@ async function edit(f){const d=await db;return new Promise((ok,no)=>{ // f 는 h
  g.onsuccess=()=>{h={s:g.result||null};if(f){out=f(h);o.put(h.s,'link')}};
  t.oncomplete=()=>{link=h.s;if(link){mark=Sync.view(link);memo.set('mark',JSON.stringify(mark))}if(f&&tell)tell.postMessage(1);ok(out)};
  t.onerror=t.onabort=()=>no(t.error)})}
-const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw();show()})};
+const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw(true);show()})};
 // 처음 온 기기나 전에 따로 쓰던 기기는 눌러 둔 표시를 가지고 함께 쓰는 목록에 들어온다
-const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw();show()});
+const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw(true);show()});
 const random=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_');
 let later,fails=0,busy=false;
 const send=()=>{const body=JSON.stringify(Sync.ask(link,Date.now()));return fetch(API,{method:'POST',body,keepalive:body.length<60000,signal:AbortSignal.timeout(10000)})};
@@ -313,7 +321,7 @@ async function match(){if(busy)return;busy=true;clearTimeout(later);let ok=false
   return false};
  try{ok=navigator.locks?await navigator.locks.request('sync',{ifAvailable:true},l=>l?once():(other=true,false)):await once()}catch{}
  busy=false;if(other)return soon(3000); // 다른 탭이 맞추는 중
- fails=ok?0:fails+1;if(JSON.stringify(mark)!==was)draw();show();
+ fails=ok?0:fails+1;if(JSON.stringify(mark)!==was)draw(true);show();
  if(!ok&&link)soon(Math.min(300,2**fails*2)*1000)} // 안 되면 4초, 8초, 16초로 늘려 최대 5분마다 다시 해 본다
 addEventListener('online',()=>soon(0));
 if(tell)tell.onmessage=again;
