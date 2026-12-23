@@ -33,6 +33,10 @@ class Clean(unittest.TestCase):
                             stores=["CU"], exclusive=True), box)
         self.assertEqual((d["price"], d["date"], d["exclusive"]), (1700, "2026-12-24", True))
 
+    def test_회사_표기를_맞춘다(self):
+        d = judge.clean(add("a", "말랑카우", maker="롯데", feature="부드러운 캔디."), {"a": post("a", "말랑카우")})
+        self.assertEqual((d["maker"], d["feature"]), ("롯데웰푸드", "부드러운 캔디"))
+
     def test_꾸밈_기호를_지운다(self):
         d = judge.clean(add("a", "감자칩", feature="달콤 · 바삭 — 겨울 한정"), {"a": post("a", "감자칩")})
         self.assertEqual(d["feature"], "달콤, 바삭, 겨울 한정")

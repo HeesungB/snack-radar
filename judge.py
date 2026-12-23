@@ -29,6 +29,8 @@ BATCH = 20
 STORE_WORDS = {"CU": r"CU|씨유", "GS25": r"GS\s*25", "세븐일레븐": r"세븐\s*일레븐|7-?eleven",
                "이마트24": r"이마트\s*24|emart\s*24", "마트·온라인": r"마트(?!\s*24)|온라인|쿠팡|자사몰|공식몰|네이버"}
 
+MAKERS = {"롯데": "롯데웰푸드", "크라운제과": "크라운", "해태제과": "해태", "SPC삼립": "삼립"}  # 표기가 다르면 같은 상품을 못 알아본다
+
 TEXT = {"type": "string"}
 DECISIONS = {"type": "object", "required": ["decisions"], "properties": {"decisions": {"type": "array", "items": {
     "type": "object", "required": ["action", "keys"], "properties": {
@@ -92,6 +94,7 @@ def prompt(items, products, problems):
 답하는 방법
 - 새 글의 key 는 하나도 빠짐없이 keys 에 넣는다.
 - add: 목록에 없는 새 상품. name, category, feature 를 꼭 적는다. name 은 회사 약칭과 용량을 뺀 상품 이름이다.
+  원문이 이름을 붙여 썼어도 읽기 쉽게 띄어 쓴다. 예: "오리온)꼬북칩치미추리80g" 은 "꼬북칩 치미추리".
 - merge: "이미 있는 상품"과 같은 상품. 그 상품의 id 를 적는다.
 - skip: 담지 않는 글. reason 을 짧게 적는다.
 - 글 하나가 상품 여럿을 소개하고 이름이 각각 적혀 있으면 상품마다 따로 답한다. 이때는 같은 key 를 여러 번 쓴다.
@@ -136,7 +139,9 @@ def clean(d, inbox):
         d.pop("date_type", None)
     for k in ("name", "feature", "maker"):
         if d.get(k):
-            d[k] = re.sub(r"\s*[·—–→]\s*", ", ", re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", "", d[k])).strip()
+            d[k] = re.sub(r"\s*[·—–→]\s*", ", ", re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", "", d[k])).strip().rstrip(".")
+    if d.get("maker"):
+        d["maker"] = MAKERS.get(d["maker"], d["maker"])
     return d
 
 

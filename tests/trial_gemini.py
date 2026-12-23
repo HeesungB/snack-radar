@@ -1,5 +1,6 @@
 """이미 답을 아는 글을 Gemini 에게 다시 판단하게 하고, 지금 목록과 비교한다. 파일은 바꾸지 않는다."""
 import concurrent.futures as cf
+import os
 import sys
 import time
 from pathlib import Path
@@ -37,6 +38,7 @@ multi = [i for i in items if any(len(p["sources"]) > 1 for p in answer(i))][:50]
 rest = [i for i in items if i not in multi]
 pick = multi + rest[::max(1, len(rest) // 30)][:30]
 pick.sort(key=lambda i: items.index(i))
+pick = pick[:int(os.environ.get("TRIAL_LIMIT") or len(pick))]
 print("시험할 글", len(pick), "(여러 곳에 나온 상품의 글", len(multi), ")")
 
 products, seen = [], {}
