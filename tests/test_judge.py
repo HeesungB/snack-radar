@@ -60,6 +60,21 @@ class Judge(unittest.TestCase):
         self.assertEqual((len(products), log["merge"], left), (1, 1, []))
         self.assertEqual(products[0]["stores"], ["CU", "GS25"])
 
+    def test_글_하나에_상품이_둘이면_둘_다_넣는다(self):
+        products, seen = [], {}
+        log, left = judge.judge([post("a", "빅콘과 키커바 레드벨벳 2종")], products, seen, lambda *_: {
+            "decisions": [add("a", "빅콘 레드벨벳"), add("a", "키커바 초코")]})
+        self.assertEqual(([p["name"] for p in products], left, list(seen)), (["빅콘 레드벨벳", "키커바 초코"], [], ["a"]))
+
+    def test_둘_중_하나가_걸리면_다시_묻고_먼저_넣은_것은_늘지_않는다(self):
+        products, seen, n = [], {}, []
+
+        def ask(*_):
+            n.append(1)
+            return {"decisions": [add("a", "빅콘 레드벨벳"), add("a", "키커바 초코", category="과자" if len(n) > 1 else "음료")]}
+        log, left = judge.judge([post("a", "2종")], products, seen, ask)
+        self.assertEqual((len(products), len(n), left), (2, 2, []))
+
     def test_모르는_글을_지어내면_무시한다(self):
         products = []
         judge.judge([post("a", "감자칩")], products, {}, lambda *_: {"decisions": [add("없는글", "가짜")]})
@@ -67,6 +82,19 @@ class Judge(unittest.TestCase):
 
 
 class Ask(unittest.TestCase):
+    def test_붐비면_다른_모델로_넘어간다(self):
+        used = []
+
+        def busy(req, timeout):
+            used.append(judge.json.loads(req.data)["model"])
+            if len(used) < 3:
+                raise urllib.error.HTTPError(judge.API, 503, "busy", {}, io.BytesIO(b"busy"))
+            return io.BytesIO(b'{"status":"completed","steps":[{"type":"model_output","content":[{"type":"text","text":"{\\"a\\":1}"}]}]}')
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "dummy"}), mock.patch("time.sleep"), \
+                mock.patch("urllib.request.urlopen", side_effect=busy):
+            self.assertEqual(judge.ask([], {}), {"a": 1})
+        self.assertEqual(used[2], "gemini-3.6-flash")
+
     def test_오류에_비밀_키가_나오지_않는다(self):
         err = urllib.error.HTTPError(judge.API, 400, "bad", {}, io.BytesIO(b'{"error":"bad"}'))
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "dummy-key-for-test"}), \

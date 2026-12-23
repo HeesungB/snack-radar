@@ -9,7 +9,7 @@ concurrency: daily
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       SEOUL_API: https://snack-radar-seoul.vercel.app
     steps:
