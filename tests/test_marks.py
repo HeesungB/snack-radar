@@ -50,6 +50,15 @@ class Marks(unittest.TestCase):
             self.assertEqual((code, sent), (400, None), b)
         self.assertEqual(ask(b" " * 60_001)[:2], (413, None))
 
+    def test_함께_쓰는_목록은_한_번에_지울_수_없다(self):
+        self.assertEqual(ask({**OK, "code": marks.SHARED})[0], 400)
+        self.assertEqual(ask({**OK, "code": marks.SHARED, "ops": OK["ops"][:1]})[0], 200)
+
+    def test_화면과_서버가_같은_목록을_쓴다(self):
+        page = (Path(__file__).parent.parent / "template.html").read_text("utf-8")
+        self.assertIn(f"const LIST='{marks.SHARED}'", page)
+        self.assertRegex(marks.SHARED, r"^[A-Za-z0-9_-]{32}$")
+
     def test_빈_목록의_모양을_맞춘다(self):
         with mock.patch("marks.redis", return_value='{"v":1,"items":[]}'):
             self.assertEqual(marks.merge(OK, "")["items"], {})

@@ -19,6 +19,7 @@ import secrets
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
+SHARED = "snack-radar-shared-list-00000001"  # 모두가 함께 쓰는 목록. template.html 의 LIST 와 같아야 한다
 ORIGINS = {"https://heesungb.github.io"}
 KEEP = 365 * 24 * 3600  # 1년 동안 열지 않은 목록은 지워진다
 PER_MINUTE = 60  # 한 곳에서 1분에 받는 요청 수
@@ -144,6 +145,8 @@ def check(body):
                     "seen": number(seen, 0, big), "age": min(number(age, -1, big), MAX_AGE)})
     if any(a["seq"] >= b["seq"] for a, b in zip(ops, ops[1:])):
         raise Bad("순서가 맞지 않음")
+    if body.get("code") == SHARED and any(not o["id"] for o in ops):
+        raise Bad("함께 쓰는 목록은 한 번에 지울 수 없음")
     return word(body.get("code"), r"[A-Za-z0-9_-]{32}"), {
         "g": word(body.get("g"), r"[a-f0-9]{0,16}"), "since": number(body.get("since"), 0, big), "sent": number(body.get("sent"), 0, big),
         "dev": word(body.get("dev"), r"[A-Za-z0-9_-]{8,16}"), "ops": ops}
