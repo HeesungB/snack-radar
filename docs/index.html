@@ -198,7 +198,7 @@ const Sync={
 };
 const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
 const memo={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-const S={tab:'',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:memo.get('view')==='list'?'list':'album'};
+const S={tab:'',store:'',kind:'',date:'',from:'',to:'',price:'',q:'',view:['list','album'].includes(memo.get('view'))?memo.get('view'):matchMedia('(max-width:599px)').matches?'list':'album'};
 const read=k=>{try{return JSON.parse(memo.get(k))}catch{return null}};
 let link=null,mark=read('mark')||{};
 const tabs=[['','전체'],['yes','관심 있음'],['no','관심 없음']];
