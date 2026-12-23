@@ -245,7 +245,7 @@ SOURCES = {"CU": cu, "세븐일레븐": seven, "GS25": gs25, "크라운": crown,
 def seoul(store):
     """GitHub 서버에서 열리지 않는 곳은 Vercel 서울 서버(api/posts.py)가 읽은 목록을 받는다."""
     def fn(seen):
-        url = f"{os.environ['SEOUL_API']}/api/posts?store={store}" + os.environ.get("SEOUL_REF", "")
+        url = f"{os.environ['SEOUL_API']}/api/posts?store={store}"
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
             return json.load(r)
     return fn

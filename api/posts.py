@@ -11,18 +11,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from collect import cu, get, seven  # noqa: E402
 
-READ = {f"/api/posts?store={s}{r}": (fn, ref) for s, fn in (("cu", cu), ("seven", seven))
-        for r, ref in (("", "main"), ("&ref=trial", "trial"))}
+SEEN = "https://raw.githubusercontent.com/HeesungB/snack-radar/main/data/seen.json"
+READ = {"/api/posts?store=cu": cu, "/api/posts?store=seven": seven}
 
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         code, body = 404, {"error": "없는 주소"}
         if self.path in READ:  # 정해 둔 주소만 받아, 남이 두 사이트를 자꾸 읽게 만들지 못하게 한다
-            fn, ref = READ[self.path]
             try:
-                seen = json.loads(get(f"https://raw.githubusercontent.com/HeesungB/snack-radar/{ref}/data/seen.json"))
-                code, body = 200, fn(seen)
+                code, body = 200, READ[self.path](json.loads(get(SEEN)))
             except Exception as e:
                 code, body = 502, {"error": f"{type(e).__name__}: {e}"[:150]}
         raw = json.dumps(body, ensure_ascii=False).encode()
