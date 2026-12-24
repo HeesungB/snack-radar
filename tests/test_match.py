@@ -78,6 +78,9 @@ class Match(unittest.TestCase):
         self.assertTrue(close("찰떡아이스쿠키앤크림", "찰떡아이스쿠앤크"))
         self.assertFalse(close("고구마", "고구마빵") or close("죠리퐁흑당밀크", "허쉬딥초코파운드"))
 
+    def test_right_flavor_is_a_candidate(self):
+        self.assertTrue(close("신당동짜장떡볶이×우리할매떡볶이", "신당동x우할매짜장맛"))
+
     def test_empty_shelf(self):
         self.assertEqual(pairs([product()], [], {}), ([], []))
 

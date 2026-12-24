@@ -40,9 +40,10 @@ def close(a, b):
     if short in long:
         return True
     pairs = [{x[i:i + 2] for i in range(len(x) - 1)} for x in (a, b)]
-    if len(pairs[0] & pairs[1]) < 0.4 * min(map(len, pairs)):  # 글자가 거의 안 겹치면 느린 비교를 하지 않는다
+    both = len(pairs[0] & pairs[1])
+    if both < 0.4 * min(map(len, pairs)):  # 글자가 거의 안 겹치면 느린 비교를 하지 않는다
         return False
-    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.6
+    return both >= 4 or difflib.SequenceMatcher(None, a, b).ratio() >= 0.6
 
 
 def add(p, i):
@@ -79,6 +80,8 @@ def prompt(batch):
 - 편의점 목록의 이름은 "회사)이름용량" 모양이고 줄여 쓴 것이 많다. 회사 자리에는 만든 곳 대신 납품한 곳이 적히기도 한다.
 - 용량, 띄어쓰기, 줄임말만 다르면 same 은 true 다.
 - 맛, 종류, 모양이 다르거나 한쪽에만 다른 맛이나 이름이 붙어 있으면 false 다. 예: "초코파이" 와 "찰떡초코파이", "딸기" 와 "딸기우유" 는 다르다.
+- 상품에 적힌 맛, 한정판, 에디션 표시가 편의점 목록의 이름에 없으면 false 다. 예: "짜장떡볶이" 와 "떡볶이" 는 다르다.
+- 한 상품이 여러 번 나오면 그중 가장 잘 맞는 것을 고르고, 맛이 다른 나머지는 false 다.
 - 이름이 흔한 말뿐이고 회사가 서로 다르면 false 다.
 - "2종" 이나 쉼표로 여러 상품을 묶은 이름은 그중 하나와 확실히 같으면 true 다.
 - 조금이라도 확실하지 않으면 false 다. reason 은 한국어로 짧게 적는다.
