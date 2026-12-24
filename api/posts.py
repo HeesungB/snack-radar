@@ -1,4 +1,4 @@
-"""서울 서버에서 CU 나 세븐일레븐의 신상 목록을 읽어 돌려준다.
+"""서울 서버에서 CU 나 세븐일레븐의 신상 목록을 읽어 돌려준다. all=1 이면 지금 파는 상품 목록을 돌려준다.
 
 GitHub 서버에서는 두 사이트가 열리지 않아 이 부분만 Vercel 서울 서버가 맡는다.
 이미 처리한 글은 저장소의 data/seen.json 을 보고 상세 페이지를 다시 열지 않는다.
@@ -9,10 +9,12 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from collect import cu, get, seven  # noqa: E402
+from collect import cu, cu_all, emart24_all, get, seven, seven_all  # noqa: E402
 
 SEEN = "https://raw.githubusercontent.com/HeesungB/snack-radar/main/data/seen.json"
-READ = {"/api/posts?store=cu": cu, "/api/posts?store=seven": seven}
+READ = {"/api/posts?store=cu": cu, "/api/posts?store=seven": seven,
+        "/api/posts?store=cu&all=1": cu_all, "/api/posts?store=seven&all=1": seven_all,
+        "/api/posts?store=emart24&all=1": emart24_all}
 
 
 class handler(BaseHTTPRequestHandler):

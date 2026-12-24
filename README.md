@@ -7,6 +7,7 @@
 
 - `collect.py` 새 글 모으기. CU와 세븐일레븐은 GitHub 서버에서 열리지 않아 Vercel 서울 서버(`api/posts.py`)가 읽습니다.
 - `judge.py` Gemini가 새 글을 판단해 상품 목록에 반영하기. 판단 기준은 `TASK.md`에 있습니다.
+- `match.py` 이미 담은 상품을 다른 편의점에서도 파는지 찾기. 편의점 홈페이지의 상품 목록과 바코드로 맞춰 보고, 이름만 비슷하면 Gemini가 판단합니다. 세븐일레븐과 이마트24는 행사 상품 위주로만, GS25는 전혀 확인하지 못합니다.
 - `photos.py` 사진 주소를 확인하고, 주소가 없는 사진만 작게 줄여 저장하기
 - `judge.py --photos` Gemini가 새 사진이 맞는지 확인하기
 - `build.py` 페이지(`docs/index.html`) 만들기

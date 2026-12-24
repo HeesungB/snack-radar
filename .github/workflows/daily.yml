@@ -46,6 +46,10 @@ jobs:
         run: python judge.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 다른 편의점에서도 파는지 찾기
+        run: python match.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: python photos.py
       - name: Gemini 가 새 사진 확인
         run: python judge.py --photos

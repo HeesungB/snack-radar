@@ -71,26 +71,35 @@ def month_day(s):
 
 
 # ---- 편의점 -----------------------------------------------------------
+def cu_page(code, kind, page=1, new=False):
+    s = get("https://cu.bgfretail.com/product/productAjax.do", {
+        "pageIndex": page, "searchMainCategory": code, "searchSubCategory": "", "listType": 0,
+        "searchCondition": "setA", "searchUseYn": "N", "gdIdx": 0, "codeParent": code})
+    out = []
+    for li in re.findall(r'(?s)<li class="prod_list">(.*?)</li>', s):
+        if new and 'class="new"' not in li:
+            continue
+        gid = re.search(r"view\((\d+)\)", li)
+        name = re.search(r'(?s)class="name"[^>]*>(.*?)</div>', li)
+        if not gid or not name:
+            continue
+        bar = re.search(r"/product/(\d{8,14})\.", li)
+        price = re.search(r"<strong>([\d,]+)</strong>", li)
+        url = f"https://cu.bgfretail.com/product/view.do?category=product&gdIdx={gid[1]}"
+        img = re.search(r'<img src="(//[^"]+/product/[^"]+)"', li)
+        out.append(item("CU", gid[1], name[1], url, kind=kind, store="CU",
+                        price=won(price[1]) if price else None, barcode=bar[1] if bar else None,
+                        image="https:" + img[1] if img else None))
+    return out
+
+
+CU_KINDS = (("30", "과자"), ("40", "아이스크림"))
+
+
 def cu(seen):
     out = []
-    for code, kind in (("30", "과자"), ("40", "아이스크림")):
-        s = get("https://cu.bgfretail.com/product/productAjax.do", {
-            "pageIndex": 1, "searchMainCategory": code, "searchSubCategory": "", "listType": 0,
-            "searchCondition": "setA", "searchUseYn": "N", "gdIdx": 0, "codeParent": code})
-        for li in re.findall(r'(?s)<li class="prod_list">(.*?)</li>', s):
-            if 'class="new"' not in li:
-                continue
-            gid = re.search(r"view\((\d+)\)", li)
-            name = re.search(r'(?s)class="name"[^>]*>(.*?)</div>', li)
-            if not gid or not name:
-                continue
-            bar = re.search(r"/product/(\d{8,14})\.", li)
-            price = re.search(r"<strong>([\d,]+)</strong>", li)
-            url = f"https://cu.bgfretail.com/product/view.do?category=product&gdIdx={gid[1]}"
-            img = re.search(r'<img src="(//[^"]+/product/[^"]+)"', li)
-            out.append(item("CU", gid[1], name[1], url, kind=kind, store="CU",
-                            price=won(price[1]) if price else None, barcode=bar[1] if bar else None,
-                            image="https:" + img[1] if img else None))
+    for code, kind in CU_KINDS:
+        out += cu_page(code, kind, new=True)
         time.sleep(1)
     def detail(it):
         try:
@@ -106,14 +115,59 @@ def cu(seen):
     return out
 
 
-def seven(seen):
+def seven_page(tab, page=1, size=80):
     s = get("https://www.7-eleven.co.kr/product/listMoreAjax.asp",
-            {"intPageSize": 80, "intCurrPage": 1, "cateCd1": "", "cateCd2": "", "cateCd3": "", "pTab": 8})
-    return [item("세븐일레븐", m[3], m[1], f"https://www.7-eleven.co.kr/product/presentView.asp?pCd={m[3]}",
-                 store="세븐일레븐", price=won(text(m[2])),
-                 image=(lambda i: "https://www.7-eleven.co.kr" + i[-1] if i else None)(
-                     re.findall(r'src="(/upload/product/[^"]+)"', m[0])))
-            for m in re.finditer(r"""(?s)class="pic_product">(?:(?!class="tit_product").)*class="tit_product">(.*?)</span>.*?class="price_list">(.*?)</dd>.*?fncGoView\('(\d+)'\)""", s)]
+            {"intPageSize": size, "intCurrPage": page, "cateCd1": "", "cateCd2": "", "cateCd3": "", "pTab": tab})
+    out = []
+    for m in re.finditer(r"""(?s)class="pic_product">((?:(?!class="tit_product").)*)class="tit_product">(.*?)</span>.*?class="price_list">(.*?)</dd>.*?fncGoView\('(\d+)'\)""", s):
+        img = re.findall(r'src="(/upload/product/[^"]+)"', m[1])
+        # 사진 주소 /upload/product/8801155/731632.1.jpg 의 두 숫자를 이으면 바코드다
+        bar = re.search(r"/upload/product/(\d+)/(\d+)\.", img[-1]) if img else None
+        out.append(item("세븐일레븐", m[4], m[2], f"https://www.7-eleven.co.kr/product/presentView.asp?pCd={m[4]}",
+                        store="세븐일레븐", price=won(text(m[3])), barcode=bar[1] + bar[2] if bar else None,
+                        image="https://www.7-eleven.co.kr" + img[-1] if img else None))
+    return out
+
+
+def seven(seen):
+    return seven_page(8)
+
+
+# 아래 세 가지는 신상이 아니라 지금 파는 상품 목록이다. match.py 가 다른 편의점에서도 파는지 볼 때 쓴다
+def pages(read, last):
+    """빈 쪽이 나올 때까지 네 쪽씩 읽는다."""
+    out = {}
+    with cf.ThreadPoolExecutor(4) as ex:
+        for n in range(1, last, 4):
+            for got in ex.map(read, range(n, n + 4)):
+                if not got:
+                    return list(out.values())
+                out |= {i["key"]: i for i in got}
+    return list(out.values())
+
+
+def cu_all(seen):
+    return [i for code, kind in CU_KINDS for i in pages(lambda n: cu_page(code, kind, n), 60)]
+
+
+def seven_all(seen):
+    """1+1, 2+1, 자체 상품, 신상품. 이 밖의 상품은 홈페이지에 없다."""
+    return list({i["key"]: i for tab in (1, 2, 5, 8) for i in pages(lambda n: seven_page(tab, n, 100), 20)}.values())
+
+
+def emart24_page(kind, page):
+    s = get(f"https://emart24.co.kr/goods/event?search=&page={page}&category_seq=&base_category_seq={kind}&align=")
+    out = []
+    for m in re.finditer(r'(?s)/plu_image/500x500/(\d+)\.\w+"((?:(?!class="itemWrap").)*?)class="itemtitle">(.*?)</p>(.*?)class="price">(.*?)</a>', s):
+        name = text(m[3])
+        out.append(item("이마트24", m[1], name, "https://emart24.co.kr/goods/event?search=" + urllib.parse.quote(name),
+                        store="이마트24", price=won(m[5]), barcode=m[1]))
+    return out
+
+
+def emart24_all(seen):
+    """행사 상품 가운데 과자와 간편식사(디저트가 들어 있다). 행사가 아닌 상품은 홈페이지에 없다."""
+    return list({i["key"]: i for kind in (2, 1) for i in pages(lambda n: emart24_page(kind, n), 80)}.values())
 
 
 def gs25(seen):
@@ -240,19 +294,21 @@ def cocofun(seen):
 
 SOURCES = {"CU": cu, "세븐일레븐": seven, "GS25": gs25, "크라운": crown, "롯데웰푸드": lotte,
            "오리온": orion, "빙그레": binggrae, "퍅미": pyakmi, "코코펀": cocofun}
+SHELVES = {"CU": cu_all, "세븐일레븐": seven_all, "이마트24": emart24_all}
 
 
 def seoul(store):
     """GitHub 서버에서 열리지 않는 곳은 Vercel 서울 서버(api/posts.py)가 읽은 목록을 받는다."""
     def fn(seen):
         url = f"{os.environ['SEOUL_API']}/api/posts?store={store}"
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=290 if "all=1" in store else 90) as r:
             return json.load(r)
     return fn
 
 
 if os.environ.get("SEOUL_API"):
     SOURCES |= {"CU": seoul("cu"), "세븐일레븐": seoul("seven")}
+    SHELVES = {"CU": seoul("cu&all=1"), "세븐일레븐": seoul("seven&all=1"), "이마트24": seoul("emart24&all=1")}
 
 
 def load(name, default):
