@@ -130,7 +130,8 @@ def seven_page(tab, page=1, size=80):
 
 
 def seven(seen):
-    return seven_page(8)
+    """신상품 전체. 첫 쪽은 몇 개를 달라고 해도 13개만 주므로 끝까지 넘겨 가며 읽는다."""
+    return pages(lambda n: seven_page(8, n), 20)
 
 
 # 아래 세 가지는 신상이 아니라 지금 파는 상품 목록이다. match.py 가 다른 편의점에서도 파는지 볼 때 쓴다

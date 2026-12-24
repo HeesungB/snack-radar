@@ -50,6 +50,11 @@ class Match(unittest.TestCase):
         self.assertEqual(no["stores"], ["세븐일레븐"])
         match([no], shelf, seen, never)  # 아니라고 한 짝은 다시 묻지 않는다
 
+    def test_yes_must_be_said_twice(self):
+        p, seen, said = product(), {}, iter([True, False])
+        match([p], {"CU": [goods("빙그레)말차붕어싸만코")]}, seen, lambda *a: says(next(said))(*a))
+        self.assertEqual((p["stores"], len(seen)), (["세븐일레븐"], 1))
+
     def test_missing_or_failed_answer_is_asked_again(self):
         def broken(parts, schema):
             raise RuntimeError("붐빔")
@@ -73,6 +78,9 @@ class Match(unittest.TestCase):
         self.assertTrue(close("찰떡아이스쿠키앤크림", "찰떡아이스쿠앤크"))
         self.assertFalse(close("고구마", "고구마빵") or close("죠리퐁흑당밀크", "허쉬딥초코파운드"))
 
+    def test_right_flavor_is_a_candidate(self):
+        self.assertTrue(close("신당동짜장떡볶이×우리할매떡볶이", "신당동x우할매짜장맛"))
+
     def test_empty_shelf(self):
         self.assertEqual(pairs([product()], [], {}), ([], []))
 
@@ -82,6 +90,11 @@ class Pages(unittest.TestCase):
         book = {1: "ab", 2: "ab", 3: "c", 4: "d", 5: "e"}
         got = collect.pages(lambda n: [{"key": k} for k in book.get(n, "")], 60)
         self.assertEqual([i["key"] for i in got], list("abcde"))
+
+    def test_seven_reads_past_the_short_first_page(self):
+        book = {1: 13, 2: 63}
+        with mock.patch.object(collect, "seven_page", side_effect=lambda tab, n: [{"key": f"{tab}-{n}-{i}"} for i in range(book.get(n, 0))]):
+            self.assertEqual(len(collect.seven({})), 76)
 
     def test_seven_barcode_from_photo_address(self):
         row = ('<div class="pic_product"><img src="/upload/product/8801155/731632.1.jpg"/></div>'
