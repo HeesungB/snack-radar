@@ -4226,18 +4226,23 @@
    "세븐일레븐"
   ],
   "exclusive": true,
-  "date": "2026-12-24",
+  "date": "2026-12-23",
   "date_type": "소개",
   "sources": [
    {
+    "name": "세븐일레븐 인스타그램",
+    "url": "https://www.instagram.com/p/Dg__nN4tfzx/"
+   },
+   {
     "name": "골목대장 인스타그램",
-    "url": "https://www.instagram.com/golmoks_daejang"
+    "url": "https://www.instagram.com/p/DhUOzFgiM5z/"
    }
   ],
   "barcodes": [],
   "images": [],
   "aliases": [],
   "id": "p0142",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "price": 2000
  }
 ]
