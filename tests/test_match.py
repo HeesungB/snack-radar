@@ -50,6 +50,11 @@ class Match(unittest.TestCase):
         self.assertEqual(no["stores"], ["세븐일레븐"])
         match([no], shelf, seen, never)  # 아니라고 한 짝은 다시 묻지 않는다
 
+    def test_yes_must_be_said_twice(self):
+        p, seen, said = product(), {}, iter([True, False])
+        match([p], {"CU": [goods("빙그레)말차붕어싸만코")]}, seen, lambda *a: says(next(said))(*a))
+        self.assertEqual((p["stores"], len(seen)), (["세븐일레븐"], 1))
+
     def test_missing_or_failed_answer_is_asked_again(self):
         def broken(parts, schema):
             raise RuntimeError("붐빔")
