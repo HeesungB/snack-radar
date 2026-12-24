@@ -68,6 +68,8 @@ select.on{border-color:var(--ink);font-weight:650}
 .shop{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:100%}
 .stock{font-size:13px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 @media (hover:hover){.stock:hover{background:var(--soft)}}
+.more{flex:0 0 100%;text-align:left;border:0;background:none;padding:0;height:30px;font-size:13px;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.else{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .date,.price{font-size:15px}
 .price{font-variant-numeric:tabular-nums;white-space:nowrap}
 .none{color:var(--sub)}
@@ -138,7 +140,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  select,.range input,.reset{height:40px}
  .tabs{gap:22px;margin-top:14px}.tabs button{height:46px}
  .marks>button{height:40px;padding:0 13px}
- .said button,.stock{height:40px}
+ .said button,.stock,.more{height:40px}
  .opts button{height:40px}
  .view button{height:38px;padding:0 11px}
  .view span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -189,7 +191,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <ul class="items list" id="rows"></ul>
 <p class="empty" id="empty" hidden></p>
 <div class="toast" id="toast" role="status" hidden><span></span></div>
-<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있습니다. 재고 찾기는 각 편의점 앱을 여는 버튼이며, 이 페이지가 재고를 확인하지는 않습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음, 관심 없음, 먹어봄, 후기는 이 페이지를 여는 모든 사람이 함께 봅니다. 상품 번호와 표시, 후기, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
+<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있고, 적혀 있지 않은 편의점에서도 팔 수 있습니다. 재고 찾기는 각 편의점 앱을 여는 버튼이며, 이 페이지가 재고를 확인하지는 않습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음, 관심 없음, 먹어봄, 후기는 이 페이지를 여는 모든 사람이 함께 봅니다. 상품 번호와 표시, 후기, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
 </main>
 <dialog class="box" id="box" aria-labelledby="which"><form id="form">
  <h2 id="which"></h2>
@@ -290,6 +292,10 @@ function card(p){
  const s=el('div','store chips');for(const v of p.stores){const x=el('span','shop');x.append(el('span','chip '+brand[v],label(v)+(p.exclusive?' 단독':'')));
   if(p.stock[v]){const b=el('button','stock','재고 찾기');b.type='button';b.setAttribute('aria-label',p.name+', '+v+' 앱에서 재고 찾기');b.onclick=()=>stock(v,p.stock[v]);x.append(b)}s.append(x)}
  if(!p.stores.length)s.append(el('span','chip b-none','파는 곳 확인 필요'));
+ const rest=p.exclusive?[]:Object.keys(apps).filter(v=>!p.stores.includes(v)); // 적혀 있지 않은 편의점에서도 팔 수 있어 앱에서 직접 찾아보게 한다
+ if(rest.length){const box=el('div','else'),b=el('button','more',p.stores.length?'다른 편의점에서도 찾기':'편의점 앱에서 찾기');b.type='button';b.setAttribute('aria-expanded','false');
+  const list=rest.map(v=>{const x=el('button','stock',v);x.type='button';x.hidden=true;x.setAttribute('aria-label',p.name+', '+v+' 앱에서 재고 찾기');x.onclick=()=>stock(v,p.stock[v]);return x});
+  b.onclick=()=>{const open=list[0].hidden;for(const x of list)x.hidden=!open;b.setAttribute('aria-expanded',open)};box.append(b,...list);s.append(box)}
  const d=el('div','date',day(p.date)+' '+p.date_type),c=el('div','price'+(p.price?'':' none'),p.price?p.price.toLocaleString('ko-KR')+'원':'가격 미확인');
  const o=el('div','src');for(const x of p.sources){const a=el('a','',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';o.append(a)}
  const m=el('div','marks');for(const[v,t]of tabs.slice(2)){const b=el('button',{yes:'like',ate:'ate'}[v]||'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
