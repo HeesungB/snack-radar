@@ -3,7 +3,7 @@
 편의점과 과자 회사의 신상 과자, 디저트, 아이스크림을 매일 아침 모아 한 페이지로 보여 줍니다.
 페이지 주소는 https://heesungb.github.io/snack-radar/ 입니다.
 
-매일 아침 7시 40분쯤 GitHub Actions(`.github/workflows/daily.yml`)가 아래 순서로 돌립니다.
+매일 아침 GitHub Actions(`.github/workflows/daily.yml`)가 아래 순서로 돌립니다. 예약 실행은 늦어지거나 빠질 수 있어 6시 17분, 7시 47분, 9시 23분, 12시 37분에 걸어 두었고, 그날 이미 끝났으면 건너뜁니다.
 
 - `collect.py` 새 글 모으기. CU와 세븐일레븐은 GitHub 서버에서 열리지 않아 Vercel 서울 서버(`api/posts.py`)가 읽습니다.
 - `judge.py` Gemini가 새 글을 판단해 상품 목록에 반영하기. 판단 기준은 `TASK.md`에 있습니다.
