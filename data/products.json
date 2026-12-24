@@ -4216,5 +4216,28 @@
   "id": "p0141",
   "first_seen": "2026-12-24",
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895790933.jpg"
+ },
+ {
+  "name": "생생감자칩 시오콘부맛",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "짭짤한 일본식 다시마 조림 시오콘부의 감칠맛을 더한 감자칩",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "exclusive": true,
+  "date": "2026-12-24",
+  "date_type": "소개",
+  "sources": [
+   {
+    "name": "골목대장 인스타그램",
+    "url": "https://www.instagram.com/golmoks_daejang"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [],
+  "id": "p0142",
+  "first_seen": "2026-12-24"
  }
 ]
