@@ -213,7 +213,7 @@ def look_at(p, ask=ask):
         return None
     q = (f"상품 이름: {p['name']} ({p.get('maker', '회사 모름')}, {p['category']})\n"
          "이 사진이 이 상품의 사진인지 본다. 포장에 적힌 이름이나 맛이 다르거나, 로고, 광고, 다른 상품이면 "
-         "same 은 false 다. 사람 얼굴이나 몸이 나오면 person 은 true 다. reason 은 한국어로 짧게 적는다.")
+         "same 은 false 다. 실제 사람이 상품을 들거나 곁에 있으면 person 은 true 다. 포장지에 인쇄된 모델이나 캐릭터는 사람으로 보지 않는다. reason 은 한국어로 짧게 적는다.")
     return ask([{"type": "text", "text": q}, {"type": "image", "data": data, "mime_type": "image/jpeg"}], PHOTO)
 
 

@@ -4047,14 +4047,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://product-image.kurly.com/hdims/resize/%3E1010x/quality/90/src/product/image/d26ecfd9-a2de-4495-8b0e-f874929a53bd.png"
+  ],
   "aliases": [
    "대한)카라무쵸핫칠리감자스틱35g"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0136",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://product-image.kurly.com/hdims/resize/%3E1010x/quality/90/src/product/image/d26ecfd9-a2de-4495-8b0e-f874929a53bd.png"
  },
  {
   "name": "정통 타코호빵",
@@ -4079,7 +4082,9 @@
   "barcodes": [
    "8801068946390"
   ],
-  "images": [],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946390.jpg"
+  ],
   "aliases": [
    "삼립)정통타코호빵(1입)",
    "삼립)정통타코호빵1입"
@@ -4089,9 +4094,7 @@
   "id": "p0137",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "bad_images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946390.jpg"
-  ]
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946390.jpg"
  },
  {
   "name": "김치 타코호빵",
@@ -4116,7 +4119,9 @@
   "barcodes": [
    "8801068946383"
   ],
-  "images": [],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946383.jpg"
+  ],
   "aliases": [
    "삼립)김치타코호빵(1입)",
    "삼립)김치타코호빵1입"
@@ -4126,9 +4131,7 @@
   "id": "p0138",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "bad_images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946383.jpg"
-  ]
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946383.jpg"
  },
  {
   "name": "도라에몽 포켓젤리 새콤달콤",
@@ -4192,16 +4195,26 @@
    {
     "name": "코코펀",
     "url": "https://cocofun.com/new_product.php?id=55"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29076"
    }
   ],
-  "barcodes": [],
-  "images": [],
+  "barcodes": [
+   "8809895790933"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895790933.jpg"
+  ],
   "aliases": [
-   "CU 스스스 두바이샌드 (피스타치오 크림 · 바삭한 카다이프 · 12월 신상 디저트 샌드위치)"
+   "CU 스스스 두바이샌드 (피스타치오 크림 · 바삭한 카다이프 · 12월 신상 디저트 샌드위치)",
+   "샌)스스스두바이샌드"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0141",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895790933.jpg"
  }
 ]
