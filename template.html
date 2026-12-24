@@ -69,6 +69,8 @@ select.on{border-color:var(--ink);font-weight:650}
 @media (hover:hover){.stock:hover{background:var(--soft)}}
 .stocks{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:13px;color:var(--sub)}
 .stocks span{margin-right:3px}
+.stock.sold{position:relative;border-color:var(--sub);font-weight:650}
+.stock.sold::after{content:"";position:absolute;top:-6px;right:-5px;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);background:#0a7d4b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.3l2.4 2.4 4.6-5'/%3E%3C/svg%3E")}
 .date,.price{font-size:15px}
 .price{font-variant-numeric:tabular-nums;white-space:nowrap}
 .none{color:var(--sub)}
@@ -191,7 +193,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
 <ul class="items list" id="rows"></ul>
 <p class="empty" id="empty" hidden></p>
 <div class="toast" id="toast" role="status" hidden><span></span></div>
-<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있고, 적혀 있지 않은 편의점에서도 팔 수 있습니다. 재고 보기는 각 편의점 앱을 여는 버튼이며, 이 페이지가 재고를 확인하지는 않습니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음, 관심 없음, 먹어봄, 후기는 이 페이지를 여는 모든 사람이 함께 봅니다. 상품 번호와 표시, 후기, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
+<footer>출시일을 알 수 없는 상품은 소개된 날이나 처음 확인한 날을 적었습니다. 매장마다 들어오는 상품과 가격이 다를 수 있고, 적혀 있지 않은 편의점에서도 팔 수 있습니다. 재고 보기는 각 편의점 앱을 여는 버튼이며, 이 페이지가 재고를 확인하지는 않습니다. 체크 표시는 그 편의점에서 파는 상품으로 확인됐다는 뜻이고, 지금 재고가 있다는 뜻은 아닙니다. 사진을 찾지 못한 상품은 회사 이름을 대신 보여 줍니다. 상품 사진의 권리는 각 출처에 있습니다. 관심 있음, 관심 없음, 먹어봄, 후기는 이 페이지를 여는 모든 사람이 함께 봅니다. 상품 번호와 표시, 후기, 누른 때를 서버에 저장하며 이름은 받지 않습니다.</footer>
 </main>
 <dialog class="box" id="box" aria-labelledby="which"><form id="form">
  <h2 id="which"></h2>
@@ -294,7 +296,7 @@ function card(p){
  const s=el('div','store chips');for(const v of p.stores)s.append(el('span','chip '+brand[v],label(v)+(p.exclusive?' 단독':'')));
  if(!p.stores.length)s.append(el('span','chip b-none','파는 곳 확인 필요'));
  // 적혀 있지 않은 편의점에서도 팔 수 있어 네 곳의 앱을 언제나 모두 열 수 있게 한다
- const k=el('div','stocks');k.append(el('span','','재고 보기'));for(const v in apps){const b=el('button','stock',v);b.type='button';b.setAttribute('aria-label',p.name+', '+v+' 앱에서 재고 보기');b.onclick=()=>stock(v,p.stock[v]);k.append(b)}
+ const k=el('div','stocks');k.append(el('span','','재고 보기'));for(const v in apps){const sold=p.stores.includes(v),b=el('button','stock'+(sold?' sold':''),v);b.type='button';if(sold)b.title='파는 것이 확인된 곳';b.setAttribute('aria-label',p.name+', '+v+' 앱에서 재고 보기'+(sold?', 파는 것이 확인된 곳':''));b.onclick=()=>stock(v,p.stock[v]);k.append(b)}
  const d=el('div','date',day(p.date)+' '+p.date_type),c=el('div','price'+(p.price?'':' none'),p.price?p.price.toLocaleString('ko-KR')+'원':'가격 미확인');
  const o=el('div','src');for(const x of p.sources){const a=el('a','',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';o.append(a)}
  const m=el('div','marks');for(const[v,t]of tabs.slice(2)){const b=el('button',{yes:'like',ate:'ate'}[v]||'',t);b.type='button';b.dataset.v=v;b.onclick=()=>setMark(p,v);m.append(b)}
