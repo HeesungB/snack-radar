@@ -55,6 +55,11 @@ jobs:
         run: python judge.py --photos
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 인스타그램 새 글 읽기 (Gemini 를 쓰지 않음)
+        run: python insta.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - run: python -m unittest discover -s tests
       - run: python build.py
       - name: 바뀐 내용 올리기
@@ -65,3 +70,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "신상 갱신 $(TZ=Asia/Seoul date +%F)"
           git push
+      - name: 인스타그램 접속 열쇠 확인  # 다른 내용은 이미 올렸고, 실패로 끝내 알림만 보낸다
+        run: python insta.py --check

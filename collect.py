@@ -3,7 +3,7 @@
 
 이미 처리한 글(data/seen.json)은 빼고 새것만 남긴다.
 한 곳이 실패해도 나머지는 계속하고, 결과를 data/status.json 에 남긴다.
-인스타그램과 농심 홈페이지는 자동 수집을 막아 두었으므로 읽지 않는다.
+농심 홈페이지와 인스타그램 웹페이지는 자동 수집을 막아 두었으므로 읽지 않는다. 인스타그램은 공식 기능으로 insta.py 가 읽는다.
 """
 import base64
 import concurrent.futures as cf
@@ -343,7 +343,7 @@ def main():
     save("inbox.json", inbox)
     save("status.json", status)
     print("새 후보", len(inbox))
-    return 0 if any(s["ok"] for s in status.values()) else 1  # 모두 실패하면 뒤 작업을 멈춘다
+    return 0 if any(status[n]["ok"] for n in SOURCES) else 1  # 모두 실패하면 뒤 작업을 멈춘다
 
 
 if __name__ == "__main__":
