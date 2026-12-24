@@ -245,10 +245,11 @@ async function setMark(p,v){let old;
  if(x==='ate')say('먹어봄으로 옮겼습니다.',...gone?[undo]:[],[mark[p.id+'~r']?'내 후기 고치기':'후기 쓰기',()=>talk(p)]);
  else if(gone)say(x==='no'?'관심 없음으로 옮겼습니다.':x==='yes'?'관심 있음으로 옮겼습니다.':'표시를 지웠습니다.',undo)}
 // 재고 찾기. 편의점 앱의 재고 화면을 연다. 공식으로 안내된 주소가 아니라서 앱이 바뀌면 고쳐야 할 수 있다
-const enc=encodeURIComponent,apps={
+const enc=encodeURIComponent,sevenPath=w=>'/stock/product/result?q='+enc(w),apps={
  CU:{to:w=>'bgfcuk://deeplink?viewType=1&viewUrl='+enc('/search/stock/product/main?searchWord='+enc(w)),android:'com.bgfcu.membership',ios:573144133},
  GS25:{to:w=>'woodongs://link?view=productSearch&itemName='+enc(w),android:'com.gsr.gs25',ios:426644449},
- 세븐일레븐:{to:()=>'k7scheme://kork7app?target_url='+enc('https://new.7-elevenapp.co.kr/stock/product'),android:'kr.co.kork7app',ios:1253773772,find:'검색창'}, // 상품 이름을 받지 않아 복사해서 붙여 넣게 한다
+ 세븐일레븐:{to:w=>'k7scheme://kork7app?target_url='+enc(sevenPath(w).slice(1)),android:'kr.co.kork7app',ios:1253773772,
+  androidTo:(w,shop)=>{const page=enc('https://new.7-elevenapp.co.kr'+sevenPath(w));return 'intent://kork7app#Intent;scheme=k7scheme;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=kr.co.kork7app;S.market_referrer='+page+';S.param='+page+';S.browser_fallback_url='+enc(shop)+';end'}}, // 공식 웹 공유 화면의 플랫폼별 주소 형식
  이마트24:{to:()=>'emart24://?type=servicelink&value=/monthGds',android:'kr.co.emart24.everse',ios:1636816705,find:'재고확인'}}; // 재고확인 탭. 앱 파일에서 찾은 주소이며 실제 휴대폰에서 확인하지 못했다
 const phone=/Android/.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'';
 async function stock(v,w){const a=apps[v];
@@ -260,7 +261,8 @@ function launch(v,w){const a=apps[v],url=a.to(w),shop=phone==='ios'?'https://app
  let left=false;const out=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',out);
  setTimeout(()=>{document.removeEventListener('visibilitychange',out);if(!left)say(v+' 앱이 열리지 않으면 앱이 깔려 있는지 확인해 주세요.',['설치 화면 열기',()=>{location.href=shop}])},2500);
  // 안드로이드에서는 앱이 없을 때 설치 화면으로 가도록 적어 보낸다
- location.href=phone==='ios'?url:url.replace(/^\w+/,'intent')+'#Intent;scheme='+url.split(':')[0]+';package='+a.android+';S.browser_fallback_url='+enc(shop)+';end'}
+ if(phone==='ios'){location.href=url;return}
+ location.href=a.androidTo?a.androidTo(w,shop):url.replace(/^\w+/,'intent')+'#Intent;scheme='+url.split(':')[0]+';package='+a.android+';S.browser_fallback_url='+enc(shop)+';end'}
 // 후기. 상품에는 두 개까지 두 줄씩 보여 주고, 창을 열면 모두 보인다
 let now=null;const draft={},tidy=x=>x.trim().replace(/\n{3,}/g,'\n\n');
 function said(p,box,list){const ate=has(p,'ate'),key=JSON.stringify([ate,list]);if(box.dataset.k===key)return;box.dataset.k=key;
