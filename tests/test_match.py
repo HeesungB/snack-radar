@@ -83,6 +83,11 @@ class Pages(unittest.TestCase):
         got = collect.pages(lambda n: [{"key": k} for k in book.get(n, "")], 60)
         self.assertEqual([i["key"] for i in got], list("abcde"))
 
+    def test_seven_reads_past_the_short_first_page(self):
+        book = {1: 13, 2: 63}
+        with mock.patch.object(collect, "seven_page", side_effect=lambda tab, n: [{"key": f"{tab}-{n}-{i}"} for i in range(book.get(n, 0))]):
+            self.assertEqual(len(collect.seven({})), 76)
+
     def test_seven_barcode_from_photo_address(self):
         row = ('<div class="pic_product"><img src="/upload/product/8801155/731632.1.jpg"/></div>'
                '<span class="tit_product">덴마크)딸기우유300ml</span><dd class="price_list"><span>1,900</span></dd>'
