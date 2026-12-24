@@ -10,15 +10,15 @@ from collect import KST, ROOT, load
 PAGE = (ROOT / "template.html").read_text("utf-8").replace("__SYNC__", (ROOT / "sync.js").read_text("utf-8"))
 
 
-APPS = {"CU", "GS25", "세븐일레븐", "이마트24"}  # 재고 찾기를 열 수 있는 앱. 여는 주소는 template.html 의 apps 에 있다
+APPS = ("CU", "GS25", "세븐일레븐", "이마트24")  # 재고 찾기를 열 수 있는 앱. 여는 주소는 template.html 의 apps 에 있다
 
 
 def stock_words(p):
-    """편의점 앱에서 재고를 찾을 때 쓸 이름. CU와 세븐일레븐은 줄여서 등록한 이름이 많아 그 이름을 먼저 쓴다."""
+    """편의점 앱마다 재고를 찾을 때 쓸 이름. 파는 곳으로 적히지 않은 편의점에서도 찾아볼 수 있게 모두 적는다. CU와 세븐일레븐은 줄여서 등록한 이름이 많아 그 이름을 먼저 쓴다."""
     official = next((m[1] for a in p.get("aliases", []) if (m := re.match(r"[^()\s]{1,8}\)(.+)", a))), "")
     # 여러 맛을 묶은 "미니쉘 딸기, 아몬드"는 편의점마다 파는 맛이 달라 첫 낱말만 쓴다
     plain = p["name"].split()[0].rstrip(",") if "," in p["name"] else re.sub(r"\s*\d+종$", "", p["name"])
-    return {s: official or plain if s in ("CU", "세븐일레븐") else plain for s in p["stores"] if s in APPS}
+    return {s: official or plain if s in ("CU", "세븐일레븐") else plain for s in APPS}
 
 
 def main():
