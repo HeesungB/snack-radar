@@ -6,6 +6,7 @@ import json
 import re
 
 from collect import KST, ROOT, load
+from insta import merged
 
 PAGE = (ROOT / "template.html").read_text("utf-8").replace("__SYNC__", (ROOT / "sync.js").read_text("utf-8"))
 
@@ -22,15 +23,16 @@ def stock_words(p):
 
 
 def main():
-    products, status = load("products.json", []), load("status.json", {})
+    status = load("status.json", {})
+    products = merged(load("products.json", []), load("insta.json", {}).get("products", []))
     first = min((p["first_seen"] for p in products), default="")
     # 첫날 한꺼번에 담은 상품 중 출시일을 모르는 것은 뒤로 보낸다
     products.sort(key=lambda p: (not (p["date_type"] == "확인" and p["first_seen"] == first), p["date"], p["id"]),
                   reverse=True)
     keep = ("id", "name", "maker", "category", "feature", "stores", "exclusive", "date", "date_type",
             "price", "first_seen", "maybe_same", "photo")
-    rows = [{**{k: p[k] for k in keep if k in p}, "sources": p["sources"], "find": " ".join(p.get("aliases", [])),
-             "stock": stock_words(p)}
+    rows = [{**{k: p[k] for k in keep if k in p}, "id": p.get("shown_as", p["id"]), "sources": p["sources"],
+             "find": " ".join(p.get("aliases", [])), "stock": stock_words(p)}
             for p in products]
     failed = [n for n, s in status.items() if not s.get("ok")]
     checked = max((s["checked"] for s in status.values()), default=dt.datetime.now(KST).isoformat())
