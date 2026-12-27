@@ -3960,14 +3960,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1795012224_6afdb680cd990.webp"
+  ],
   "aliases": [
    "해태)자가비매운카레맛45g"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0133",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://pyakmi.com/storage/products/1795012224_6afdb680cd990.webp"
  },
  {
   "name": "미각제빵소 제주말차 브라우니",
@@ -4022,14 +4025,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8801037100440.JPG"
+  ],
   "aliases": [
    "동서)오레오마시멜로파티컵25g"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0135",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8801037100440.JPG"
  },
  {
   "name": "카라무쵸 핫칠리 감자스틱",
