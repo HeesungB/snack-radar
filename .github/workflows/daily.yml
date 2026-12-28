@@ -33,6 +33,7 @@ jobs:
     timeout-minutes: 40
     env:
       SEOUL_API: https://snack-radar-seoul.vercel.app
+      SEVEN_IMAGE_BASE: ${{ vars.SEVEN_IMAGE_BASE }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,7 +51,8 @@ jobs:
         run: python match.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - run: python photos.py
+      - name: 상품 사진 주소 확인 및 저장
+        run: python photos.py
       - name: Gemini 가 새 사진 확인
         run: python judge.py --photos
         env:
@@ -62,6 +64,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - run: python -m unittest discover -s tests
       - run: python build.py
+      - name: 상품 사진 주소가 페이지에 반영됐는지 확인
+        run: python tests/check_photo_build.py
       - name: 바뀐 내용 올리기
         run: |
           git config user.name "github-actions[bot]"
