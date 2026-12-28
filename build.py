@@ -30,7 +30,7 @@ def main():
     products.sort(key=lambda p: (not (p["date_type"] == "확인" and p["first_seen"] == first), p["date"], p["id"]),
                   reverse=True)
     keep = ("id", "name", "maker", "category", "feature", "stores", "exclusive", "date", "date_type",
-            "price", "first_seen", "maybe_same", "photo")
+            "price", "first_seen", "maybe_same", "photo", "photo_by")
     rows = [{**{k: p[k] for k in keep if k in p}, "id": p.get("shown_as", p["id"]), "sources": p["sources"],
              "find": " ".join(p.get("aliases", [])), "stock": stock_words(p)}
             for p in products]

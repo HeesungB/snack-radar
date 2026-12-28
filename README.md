@@ -11,6 +11,7 @@
 - `photos.py` 사진 주소를 확인하고, 주소가 없는 사진만 작게 줄여 저장하기
 - `judge.py --photos` Gemini가 새 사진이 맞는지 확인하기
 - `insta.py` 인스타그램 계정 10곳의 새 글에서 과자 고르기. 메타가 공식으로 주는 기능(Business Discovery)을 쓰며, Gemini 없이 정해진 규칙으로만 고릅니다. 결과는 `data/insta.json`에 따로 둡니다.
+- `insta_photos.py` 사진이 없는 상품에 인스타그램 사진 주소 넣기. 여러 장이 있는 글에서는 사진에 적힌 글자를 `tesseract`로 읽어 맞는 장을 고릅니다. 사진 주소는 며칠 뒤 끊기므로 갱신할 때마다 새 주소로 바꿉니다. `insta.py`가 부릅니다.
 - `build.py` 두 목록을 합쳐 페이지(`docs/index.html`) 만들기
 
 관심 있음, 관심 없음, 먹어봄은 상품마다 하나만 고르며, 페이지를 여는 모든 사람이 목록 하나를 함께 씁니다. 후기는 기기마다 상품 하나에 하나씩 남기며, 쓴 기기에서만 고치고 지울 수 있습니다. 모두 기기에 먼저 저장하고 서버와 맞춥니다.
@@ -29,5 +30,5 @@
 
 파이썬 3.9 이상에서 `pip install -r requirements.txt` 를 한 번 실행하면 됩니다.
 인스타그램을 읽으려면 저장소 설정의 Secrets에 `IG_TOKEN`(접속 열쇠)과 `IG_USER_ID`(우리 인스타그램 계정 번호)를 넣습니다. 없으면 인스타그램만 건너뜁니다. 열쇠가 만료되면 그날 갱신은 끝까지 하고 마지막에 실패로 표시해 GitHub가 알림을 보냅니다.
-인스타그램 계정을 빼려면 `insta.py`의 `ACCOUNTS`에서, 글 하나를 빼려면 `data/insta.json`의 `hidden`에 글 주소를 넣습니다. 다음 갱신 때 거기서 나온 내용이 지워집니다. 읽을 계정을 바꾸면 개인정보 안내 페이지(`docs/privacy.html`)도 고칩니다.
+인스타그램 계정을 빼려면 `insta.py`의 `ACCOUNTS`에서, 글 하나를 빼려면 `data/insta.json`의 `hidden`에 글 주소를 넣습니다. 다음 갱신 때 거기서 나온 내용이 지워집니다. 사진만 빼려면 `data/insta.json`의 그 상품에서 `shot`과 `photo`를 지우고 `"no_photo": true`를 적습니다. 읽을 계정을 바꾸면 개인정보 안내 페이지(`docs/privacy.html`)도 고칩니다.
 Gemini 키는 저장소 설정의 Secrets에 `GEMINI_API_KEY` 라는 이름으로 넣습니다. 파일에는 적지 않습니다.

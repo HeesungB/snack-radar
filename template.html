@@ -292,6 +292,7 @@ function card(p){
  if(p.first_seen===latest&&latest!==first)n.append(el('span','new','오늘 추가'));
  if(p.maker)w.append(el('p','maker',p.maker));
  const f=el('div','what');f.append(el('p','feature',p.feature),el('p','kind',p.category));
+ if(p.photo_by)f.append(el('p','kind','사진: '+p.photo_by));
  if(p.maybe_same)f.append(el('p','kind',p.maybe_same+'과 같은 상품일 수 있어 확인이 필요합니다.'));
  const s=el('div','store chips');for(const v of p.stores)s.append(el('span','chip '+brand[v],label(v)+(p.exclusive?' 단독':'')));
  if(!p.stores.length)s.append(el('span','chip b-none','파는 곳 확인 필요'));
