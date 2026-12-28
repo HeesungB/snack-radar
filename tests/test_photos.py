@@ -38,6 +38,9 @@ class Pick(unittest.TestCase):
 
 class StorePhotos(unittest.TestCase):
     def setUp(self):
+        env = mock.patch.dict("os.environ", SEOUL_API="", SEVEN_IMAGE_BASE="")
+        env.start()
+        self.addCleanup(env.stop)
         self.product = {"id": "p1", "name": "로아커 카카오 45g", "stores": ["세븐일레븐"],
                         "aliases": ["삼경)로아커카카오45g"], "images": []}
         self.hit = {"itemCd": "0000080001263", "itemOnm": "삼경)로아커카카오45g"}
@@ -67,12 +70,58 @@ class StorePhotos(unittest.TestCase):
         request.assert_called_once_with(S.SEVEN + "open/product/search/stock?itemCd=0000080001263")
 
     def test_공식_목록에서_이름과_코드를_대조한다(self):
-        row = {"title": self.hit["itemOnm"], "barcode": "80001263", "image": self.url}
+        row = {"title": self.hit["itemOnm"], "key": "세븐일레븐:104686", "barcode": "80001263", "image": self.url}
         with mock.patch.dict("os.environ", SEOUL_API="https://example.org"), \
                 mock.patch.object(S, "catalog", return_value=[row]):
             self.assertEqual(S.catalog_photo(self.product, "세븐일레븐"), self.url)
             self.product["barcodes"] = ["123"]
             self.assertIsNone(S.catalog_photo(self.product, "세븐일레븐"))
+
+    def test_상세_출처가_있으면_검색_없이_공식_사진을_확인한다(self):
+        self.product["sources"] = [{"url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=104686"}]
+        with mock.patch.object(S, "request") as request, mock.patch.object(P, "photo_header", return_value=True):
+            self.assertEqual(P.store_photo(self.product), S.SEVEN_IMAGES + "104686.jpg?w=400&h=400")
+            request.assert_not_called()
+
+    def test_다른_출처와_여러_상품번호는_사용하지_않는다(self):
+        self.product["sources"] = [{"url": "https://example.org/product/presentView.asp?pCd=104686"}]
+        self.assertIsNone(S.seven_source_photo(self.product))
+        self.product["sources"] = [{"url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=123&pCd=456"}]
+        self.assertIsNone(S.seven_source_photo(self.product))
+
+    def test_공식_상품번호의_403은_브라우저에서만_확인한다(self):
+        self.product["sources"] = [{"url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=104686"}]
+        url = S.seven_source_photo(self.product)
+        error = P.urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+        with mock.patch.object(P, "photo_header", side_effect=error), mock.patch("builtins.print"), \
+                mock.patch.object(P, "load", return_value=[self.product]), mock.patch.object(P, "save") as save:
+            P.main(["--stores"])
+            self.assertNotIn("browser_photo", self.product)
+            P.main(["--stores", "--save"])
+            save.assert_called_once()
+            self.assertNotIn("photo", self.product)
+            self.assertEqual(self.product["browser_photo"], url)
+
+    def test_바코드와_사진이_모두_없는_공식_목록(self):
+        row = {"title": self.hit["itemOnm"], "key": "세븐일레븐:104686",
+               "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=104686"}
+        with mock.patch.dict("os.environ", SEOUL_API="https://example.org"), \
+                mock.patch.object(S, "catalog", return_value=[row]):
+            self.assertEqual(S.catalog_photo(self.product, "세븐일레븐"), S.SEVEN_IMAGES + "104686.jpg?w=400&h=400")
+
+    def test_공식_썸네일의_유형이_누락되면_원본_헤더를_확인한다(self):
+        url = S.SEVEN_IMAGES + "104686.jpg"
+        with mock.patch.object(P.urllib.request, "urlopen") as open_url:
+            thumb, original = mock.MagicMock(), mock.MagicMock()
+            for response in (thumb, original):
+                response.__enter__.return_value = response
+                response.status = 200
+                response.headers = {"Content-Length": "12000"}
+            original.headers["Content-Type"] = "image/jpeg"
+            open_url.side_effect = [thumb, original]
+            self.assertTrue(P.photo_header(url + "?w=400&h=400"))
+            self.assertEqual(open_url.call_args.args[0].full_url, url)
+            self.assertTrue(all(call.args[0].get_method() == "HEAD" for call in open_url.call_args_list))
 
     def test_GS25는_오프라인_상품만_사용한다(self):
         row = {"itemName": self.product["name"], "itemCode": "123", "itemImageFilePath": "/item/123.jpg"}

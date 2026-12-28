@@ -25,6 +25,9 @@ def stock_words(p):
 def main():
     status = load("status.json", {})
     products = merged(load("products.json", []), load("insta.json", {}).get("products", []))
+    for p in products:
+        if not p.get("photo") and p.get("browser_photo") and p["browser_photo"] not in p.get("bad_images", []):
+            p["photo"] = p["browser_photo"]  # 이미지가 열리지 않으면 화면이 회사명으로 대체한다.
     first = min((p["first_seen"] for p in products), default="")
     # 첫날 한꺼번에 담은 상품 중 출시일을 모르는 것은 뒤로 보낸다
     products.sort(key=lambda p: (not (p["date_type"] == "확인" and p["first_seen"] == first), p["date"], p["id"]),

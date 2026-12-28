@@ -27,13 +27,13 @@ import urllib.robotparser
 
 from apply import names, norm
 from collect import CACHE, ROOT, TODAY, UA, get, load, save, text
-from store_photos import SEARCH, catalog_photo
+from store_photos import SEARCH, SEVEN_IMAGES, catalog_photo, seven_source_photo
 
 NO_REUSE = re.compile(r"재판매|DB\s*금지|무단\s*(사용|복제)")
 
 IMG = ROOT / "docs" / "img"
 SIZE = 400  # 앨범형에서 200 정도로 보이므로 두 배로 저장한다
-NO_FETCH = ("https://www.7-eleven.co.kr/", "https://www.orionworld.com/")  # 자동으로 받지 않고 주소만 쓴다
+NO_FETCH = ("https://www.7-eleven.co.kr/", "https://www.orionworld.com/", SEVEN_IMAGES)
 PAGE = "https://heesungb.github.io/"  # 외부 이미지에 브라우저가 보내는 출처
 
 
@@ -57,44 +57,67 @@ def usable(url, pid):
     return True
 
 
-def store_photo(p, preview=False):
-    """세븐일레븐과 미리 보기는 HEAD로 확인하고, 나머지는 기존 사진 검사를 쓴다."""
+def photo_header(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": PAGE}, method="HEAD")
+    with urllib.request.urlopen(req, timeout=12) as response:
+        size = int(response.headers.get("Content-Length") or 0)
+        mime = response.headers.get("Content-Type", "")
+        # 세븐일레븐 리사이즈 응답은 Content-Type이 빠지기도 한다.
+        if not mime and url.startswith(SEVEN_IMAGES) and url.endswith(".jpg?w=400&h=400"):
+            return response.status == 200 and size >= 5000 and photo_header(url.split("?")[0])
+        return response.status == 200 and mime.startswith("image/") and size >= 5000
+
+
+def store_candidates(p, store):
+    if store == "세븐일레븐":
+        yield seven_source_photo(p)
+    try:
+        yield from SEARCH[store](p)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        print(p["id"], store, "상품 조회 실패:", str(e)[:100])
+    yield catalog_photo(p, store)
+
+
+def find_store_photo(p, preview=False):
+    """(사진 주소, 브라우저 확인 필요 여부)를 반환한다."""
     if p.get("photo") or "," in p["name"] or p["name"].endswith("종"):
-        return
+        return None, False
     for store in p["stores"]:
         if store not in SEARCH:
             continue
-        try:
-            urls = list(SEARCH[store](p))
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
-            urls = []
-        if not urls:
-            fallback = catalog_photo(p, store)
-            if fallback:
-                urls.append(fallback)
-        try:
-            for url in dict.fromkeys(urls):
-                if url in p.get("bad_images", []):
-                    continue
-                try:
-                    if not preview and store != "세븐일레븐":
-                        if usable(url, p["id"]):
-                            return url
-                        continue
-                    req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": PAGE}, method="HEAD")
-                    with urllib.request.urlopen(req, timeout=12) as r:
-                        size = int(r.headers.get("Content-Length") or 0)
-                        if (r.status == 200 and r.headers.get("Content-Type", "").startswith("image/")
-                                and size >= 5000):
-                            return url
-                except urllib.error.HTTPError as e:
-                    print(p["id"], store, "사진 주소 확인 실패:", e.code)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
+        tried = set(p.get("bad_images", []))
+        for url in store_candidates(p, store):
+            if not url or url in tried:
+                continue
+            tried.add(url)
+            try:
+                if preview or store == "세븐일레븐":
+                    if photo_header(url):
+                        return url, False
+                elif usable(url, p["id"]):
+                    return url, False
+                print(p["id"], store, "사진 형식 또는 크기 확인 실패")
+            except (OSError, ValueError) as e:
+                if (getattr(e, "code", None) == 403 and store == "세븐일레븐"
+                        and url.startswith(SEVEN_IMAGES) and url == seven_source_photo(p)):
+                    print(p["id"], "공식 상품번호로 주소 생성, 서버 403으로 브라우저 확인 필요")
+                    return url, True
+                print(p["id"], store, "사진 주소 확인 실패:", str(e)[:100])
+    return None, False
+
+
+def store_photo(p, preview=False):
+    """서버에서 확인한 주소만 대표 사진으로 쓰고, 나머지는 화면에서 시도한다."""
+    url, browser_only = find_store_photo(p, preview)
+    p.pop("browser_photo", None)
+    if browser_only:
+        p["browser_photo"] = url
+        return None
+    return url
 
 
 def add_store_photo(p, url):
+    p.pop("browser_photo", None)
     p["images"] = [url, *[u for u in p.get("images", []) if u != url]]
     p["photo"] = url
 
@@ -230,21 +253,29 @@ def main(args):
         products = load("products.json", [])
         ids = set(args[1:]) - {"--save"}
         count = 0
+        browser_count = 0
+        changed = False
         preview = "--save" not in args
         if not preview:
             CACHE.mkdir(exist_ok=True)
         for p in products:
             if p.get("photo") or (ids and p["id"] not in ids):
                 continue
-            url = store_photo(p, preview)
-            print(p["id"], p["name"], url or "확인된 주소 없음")
+            before = p.get("browser_photo")
+            item = p.copy() if preview else p
+            url = store_photo(item, preview)
+            print(p["id"], p["name"], url or item.get("browser_photo") or "확인된 주소 없음")
+            changed |= before != item.get("browser_photo")
+            if item.get("browser_photo"):
+                browser_count += 1
+                continue
             if url:
                 if not preview:
                     add_store_photo(p, url)
                 count += 1
-        if count and not preview:
+        if (count or changed) and not preview:
             save("products.json", products)
-        print("미리 보기" if preview else "저장", count, "건")
+        print("미리 보기" if preview else "저장", count, "건, 브라우저 확인 대상", browser_count, "건")
         return
     CACHE.mkdir(exist_ok=True)
     IMG.mkdir(parents=True, exist_ok=True)
@@ -252,7 +283,7 @@ def main(args):
     if args[:1] == ["--drop"]:
         for p in products:
             if p["id"] in args[1:]:
-                old = p.pop("photo", "")
+                old = p.pop("photo", "") or p.pop("browser_photo", "")
                 if old.startswith("img/"):
                     (ROOT / "docs" / old).unlink(missing_ok=True)
                     p["images"] = [u for u in p["images"] if not u.startswith("cache:")]

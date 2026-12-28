@@ -67,6 +67,29 @@ def image_url(value, domains, base=""):
         return value
 
 
+def seven_source_photo(p):
+    """공식 상세 페이지의 pCd는 대표 사진 파일명에 쓰는 상품번호다."""
+    codes = set()
+    for source in p.get("sources", []):
+        parts = urllib.parse.urlsplit(source.get("url", ""))
+        if parts.netloc != "www.7-eleven.co.kr" or parts.path != "/product/presentView.asp":
+            continue
+        for code in urllib.parse.parse_qs(parts.query).get("pCd", []):
+            if re.fullmatch(r"[0-9]+", code):
+                codes.add(code)
+    if len(codes) == 1:
+        return seven_image(codes.pop() + ".jpg")
+
+
+def seven_image(filename):
+    base = os.getenv("SEVEN_IMAGE_BASE") or SEVEN_IMAGES
+    url = image_url(filename, ("static.7-elevenapp.co.kr", "new.7-elevenapp.co.kr",
+                               "www.7-eleven.co.kr", "webimage.ldcc.co.kr"), base)
+    if url and base == SEVEN_IMAGES:
+        return url + "?w=400&h=400"
+    return url
+
+
 def seven(p):
     # 앱 상품코드를 이미 보유했다면 검색을 생략하고 상품 확인 API부터 사용한다.
     codes = [code for code in p.get("barcodes", []) if re.fullmatch(r"\d{13}", code)]
@@ -99,10 +122,7 @@ def seven_detail(p, code, hit=None):
             value = row.get(field)
             if field == "productImageFileNm" and isinstance(value, str) and re.fullmatch(
                     r"[\w-]+\.(?:jpe?g|png|webp)", value, re.I):
-                base = os.getenv("SEVEN_IMAGE_BASE") or SEVEN_IMAGES
-                url = image_url(value, domains, base)
-                if url and base == SEVEN_IMAGES:
-                    url += "?w=400&h=400"
+                url = seven_image(value)
             else:
                 url = image_url(value, domains)
             if url:
@@ -155,6 +175,11 @@ def catalog(store):
 
 def catalog_photo(p, store):
     if store not in ("CU", "세븐일레븐") or not os.getenv("SEOUL_API"):
+        return
+    if store == "세븐일레븐" and not p.get("barcodes"):
+        hit = match(p, catalog(store), "key", "title")
+        if hit:
+            return seven_source_photo({"sources": [hit]}) or hit.get("image")
         return
     rows = [row for row in catalog(store) if row.get("image") and row.get("barcode")]
     hit = match(p, rows, "barcode", "title")
