@@ -27,13 +27,13 @@ import urllib.robotparser
 
 from apply import names, norm
 from collect import CACHE, ROOT, TODAY, UA, get, load, save, text
-from store_photos import SEARCH, catalog_photo
+from store_photos import SEARCH, SEVEN_IMAGES, catalog_photo, seven_source_photo
 
 NO_REUSE = re.compile(r"재판매|DB\s*금지|무단\s*(사용|복제)")
 
 IMG = ROOT / "docs" / "img"
 SIZE = 400  # 앨범형에서 200 정도로 보이므로 두 배로 저장한다
-NO_FETCH = ("https://www.7-eleven.co.kr/", "https://www.orionworld.com/")  # 자동으로 받지 않고 주소만 쓴다
+NO_FETCH = ("https://www.7-eleven.co.kr/", "https://www.orionworld.com/", SEVEN_IMAGES)
 PAGE = "https://heesungb.github.io/"  # 외부 이미지에 브라우저가 보내는 출처
 
 
@@ -57,41 +57,48 @@ def usable(url, pid):
     return True
 
 
+def photo_header(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": PAGE}, method="HEAD")
+    with urllib.request.urlopen(req, timeout=12) as response:
+        size = int(response.headers.get("Content-Length") or 0)
+        mime = response.headers.get("Content-Type", "")
+        # 세븐일레븐 리사이즈 응답은 Content-Type이 빠지기도 한다.
+        if not mime and url.startswith(SEVEN_IMAGES) and url.endswith(".jpg?w=400&h=400"):
+            return response.status == 200 and size >= 5000 and photo_header(url.split("?")[0])
+        return response.status == 200 and mime.startswith("image/") and size >= 5000
+
+
+def store_candidates(p, store):
+    if store == "세븐일레븐":
+        yield seven_source_photo(p)
+    try:
+        yield from SEARCH[store](p)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        print(p["id"], store, "상품 조회 실패:", str(e)[:100])
+    yield catalog_photo(p, store)
+
+
 def store_photo(p, preview=False):
-    """세븐일레븐과 미리 보기는 HEAD로 확인하고, 나머지는 기존 사진 검사를 쓴다."""
+    """주소를 하나씩 확인하고 첫 성공에서 멈춘다."""
     if p.get("photo") or "," in p["name"] or p["name"].endswith("종"):
         return
     for store in p["stores"]:
         if store not in SEARCH:
             continue
-        try:
-            urls = list(SEARCH[store](p))
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
-            urls = []
-        if not urls:
-            fallback = catalog_photo(p, store)
-            if fallback:
-                urls.append(fallback)
-        try:
-            for url in dict.fromkeys(urls):
-                if url in p.get("bad_images", []):
-                    continue
-                try:
-                    if not preview and store != "세븐일레븐":
-                        if usable(url, p["id"]):
-                            return url
-                        continue
-                    req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": PAGE}, method="HEAD")
-                    with urllib.request.urlopen(req, timeout=12) as r:
-                        size = int(r.headers.get("Content-Length") or 0)
-                        if (r.status == 200 and r.headers.get("Content-Type", "").startswith("image/")
-                                and size >= 5000):
-                            return url
-                except urllib.error.HTTPError as e:
-                    print(p["id"], store, "사진 주소 확인 실패:", e.code)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
+        tried = set(p.get("bad_images", []))
+        for url in store_candidates(p, store):
+            if not url or url in tried:
+                continue
+            tried.add(url)
+            try:
+                if preview or store == "세븐일레븐":
+                    if photo_header(url):
+                        return url
+                elif usable(url, p["id"]):
+                    return url
+                print(p["id"], store, "사진 형식 또는 크기 확인 실패")
+            except (OSError, ValueError) as e:
+                print(p["id"], store, "사진 주소 확인 실패:", str(e)[:100])
 
 
 def add_store_photo(p, url):
