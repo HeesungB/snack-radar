@@ -1,0 +1,74 @@
+name: 상품 사진 확인
+on:
+  pull_request:
+    paths:
+      - photos.py
+      - store_photos.py
+      - judge.py
+      - tests/test_photos.py
+      - tests/check_store_photos.py
+      - tests/check_photo_build.py
+      - .github/workflows/daily.yml
+      - .github/workflows/photos.yml
+  workflow_dispatch:
+    inputs:
+      save:
+        description: 확인한 사진을 저장하고 페이지 갱신
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SEOUL_API: https://snack-radar-seoul.vercel.app
+      SEVEN_IMAGE_BASE: ${{ vars.SEVEN_IMAGE_BASE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python build.py
+      - run: python tests/check_photo_build.py
+      - name: 실제 상품 검색 및 이미지 응답 확인
+        if: github.event_name == 'workflow_dispatch'
+        run: python tests/check_store_photos.py
+  save:
+    needs: photos
+    if: github.event_name == 'workflow_dispatch' && inputs.save && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: daily
+    timeout-minutes: 10
+    env:
+      SEOUL_API: https://snack-radar-seoul.vercel.app
+      SEVEN_IMAGE_BASE: ${{ vars.SEVEN_IMAGE_BASE }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - run: python photos.py --stores --save
+      - name: 새로 받은 사진 검증
+        if: hashFiles('.cache/*.jpg') != ''
+        run: python judge.py --photos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 사진 주소 반영
+        run: |
+          git diff --quiet -- data/products.json && exit 0
+          python build.py
+          python tests/check_photo_build.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/products.json docs/index.html
+          git commit -m "편의점 상품 사진 보충"
+          git push

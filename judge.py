@@ -221,7 +221,9 @@ def check_photos(ask=ask):
     for _ in range(3):  # 틀린 사진을 빼면 다음 후보가 들어오므로 다시 본다
         drop = []
         for p in load("products.json", []):
-            if p["first_seen"] != TODAY.isoformat() or not p.get("photo") or p["id"] in CHECKED:
+            if not p.get("photo") or p["id"] in CHECKED:
+                continue
+            if p["first_seen"] != TODAY.isoformat() and not (CACHE / f"{p['id']}.jpg").exists():
                 continue
             got = look_at(p, ask)
             if not got:

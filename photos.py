@@ -7,6 +7,8 @@
 밖에서 불러오는 것을 막아 둔 사진은 복사하지 않는다.
 
   python3 photos.py                      새 상품 처리
+  python3 photos.py --stores [상품id ...]  편의점 검색 결과에서 사진 주소 미리 보기
+  python3 photos.py --stores --save [상품id ...]  확인한 주소 저장
   python3 photos.py --drop p0012         상품과 다른 사진 빼기 (다시 쓰지 않음)
   python3 photos.py --look p0012 페이지주소 [페이지주소...]
                                          제품명으로 검색해 찾은 페이지에서 사진 후보 뽑기
@@ -24,14 +26,15 @@ import urllib.request
 import urllib.robotparser
 
 from apply import names, norm
-from collect import CACHE, ROOT, UA, get, load, save, text
+from collect import CACHE, ROOT, TODAY, UA, get, load, save, text
+from store_photos import SEARCH, catalog_photo
 
 NO_REUSE = re.compile(r"재판매|DB\s*금지|무단\s*(사용|복제)")
 
 IMG = ROOT / "docs" / "img"
 SIZE = 400  # 앨범형에서 200 정도로 보이므로 두 배로 저장한다
 NO_FETCH = ("https://www.7-eleven.co.kr/", "https://www.orionworld.com/")  # 자동으로 받지 않고 주소만 쓴다
-PAGE = "https://example.github.io/"  # 다른 사이트의 페이지에서 부르는 상황을 흉내 낸다
+PAGE = "https://heesungb.github.io/"  # 외부 이미지에 브라우저가 보내는 출처
 
 
 NOT_PRODUCT = re.compile(r"logo|banner|/ico|icon|reporter|/member/|/btn/|\.svg|\.gif", re.I)
@@ -45,8 +48,55 @@ def usable(url, pid):
         raw = r.read(15_000_000)
         if not r.headers.get("Content-Type", "").startswith("image/") or len(raw) < 5000:
             return False  # 5KB 가 안 되면 상품 사진이 아니라 아이콘일 때가 많다
+    from PIL import Image
+    with Image.open(io.BytesIO(raw)) as im:
+        im.load()
+        if min(im.size) < 200:
+            return False
     (CACHE / f"{pid}.jpg").write_bytes(raw)
     return True
+
+
+def store_photo(p, preview=False):
+    """세븐일레븐과 미리 보기는 HEAD로 확인하고, 나머지는 기존 사진 검사를 쓴다."""
+    if p.get("photo") or "," in p["name"] or p["name"].endswith("종"):
+        return
+    for store in p["stores"]:
+        if store not in SEARCH:
+            continue
+        try:
+            urls = list(SEARCH[store](p))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
+            urls = []
+        if not urls:
+            fallback = catalog_photo(p, store)
+            if fallback:
+                urls.append(fallback)
+        try:
+            for url in dict.fromkeys(urls):
+                if url in p.get("bad_images", []):
+                    continue
+                try:
+                    if not preview and store != "세븐일레븐":
+                        if usable(url, p["id"]):
+                            return url
+                        continue
+                    req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": PAGE}, method="HEAD")
+                    with urllib.request.urlopen(req, timeout=12) as r:
+                        size = int(r.headers.get("Content-Length") or 0)
+                        if (r.status == 200 and r.headers.get("Content-Type", "").startswith("image/")
+                                and size >= 5000):
+                            return url
+                except urllib.error.HTTPError as e:
+                    print(p["id"], store, "사진 주소 확인 실패:", e.code)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
+
+
+def add_store_photo(p, url):
+    p["images"] = [url, *[u for u in p.get("images", []) if u != url]]
+    p["photo"] = url
 
 
 def shrink(raw):
@@ -169,9 +219,33 @@ def pick(p):
             (IMG / f"{p['id']}.webp").write_bytes(shrink(f.read_bytes()))
             p["photo"] = f"img/{p['id']}.webp"
             return
+    if TODAY.weekday() == 0 or p.get("first_seen") == TODAY.isoformat():
+        url = store_photo(p)
+        if url:
+            add_store_photo(p, url)
 
 
 def main(args):
+    if args[:1] == ["--stores"]:
+        products = load("products.json", [])
+        ids = set(args[1:]) - {"--save"}
+        count = 0
+        preview = "--save" not in args
+        if not preview:
+            CACHE.mkdir(exist_ok=True)
+        for p in products:
+            if p.get("photo") or (ids and p["id"] not in ids):
+                continue
+            url = store_photo(p, preview)
+            print(p["id"], p["name"], url or "확인된 주소 없음")
+            if url:
+                if not preview:
+                    add_store_photo(p, url)
+                count += 1
+        if count and not preview:
+            save("products.json", products)
+        print("미리 보기" if preview else "저장", count, "건")
+        return
     CACHE.mkdir(exist_ok=True)
     IMG.mkdir(parents=True, exist_ok=True)
     products = load("products.json", [])
