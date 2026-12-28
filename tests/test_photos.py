@@ -60,6 +60,20 @@ class StorePhotos(unittest.TestCase):
         rows = [self.hit, dict(self.hit, itemCd="123")]
         self.assertIsNone(S.match(self.product, rows, "itemCd", "itemOnm"))
 
+    def test_바코드가_있으면_상품_정보를_직접_확인(self):
+        self.product["barcodes"] = [self.hit["itemCd"]]
+        with mock.patch.object(S, "request", return_value=dict(self.hit, productImageFileNm="104686.jpg")) as request:
+            self.assertIn(self.url, list(S.seven(self.product)))
+        request.assert_called_once_with(S.SEVEN + "open/product/search/stock?itemCd=0000080001263")
+
+    def test_공식_목록에서_이름과_코드를_대조한다(self):
+        row = {"title": self.hit["itemOnm"], "barcode": "80001263", "image": self.url}
+        with mock.patch.dict("os.environ", SEOUL_API="https://example.org"), \
+                mock.patch.object(S, "catalog", return_value=[row]):
+            self.assertEqual(S.catalog_photo(self.product, "세븐일레븐"), self.url)
+            self.product["barcodes"] = ["123"]
+            self.assertIsNone(S.catalog_photo(self.product, "세븐일레븐"))
+
     def test_GS25는_오프라인_상품만_사용한다(self):
         row = {"itemName": self.product["name"], "itemCode": "123", "itemImageFilePath": "/item/123.jpg"}
         groups = [{"Collection": name, "Documentset": {"Document": [{"field": dict(row, itemCode=code)}]}}
