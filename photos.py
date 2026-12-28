@@ -27,7 +27,7 @@ import urllib.robotparser
 
 from apply import names, norm
 from collect import CACHE, ROOT, TODAY, UA, get, load, save, text
-from store_photos import SEARCH
+from store_photos import SEARCH, catalog_photo
 
 NO_REUSE = re.compile(r"재판매|DB\s*금지|무단\s*(사용|복제)")
 
@@ -65,7 +65,16 @@ def store_photo(p, preview=False):
         if store not in SEARCH:
             continue
         try:
-            for url in dict.fromkeys(SEARCH[store](p)):
+            urls = list(SEARCH[store](p))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            print(p["id"], store, "사진 확인 실패:", str(e)[:100])
+            urls = []
+        if not urls:
+            fallback = catalog_photo(p, store)
+            if fallback:
+                urls.append(fallback)
+        try:
+            for url in dict.fromkeys(urls):
                 if url in p.get("bad_images", []):
                     continue
                 try:

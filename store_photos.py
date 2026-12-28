@@ -4,8 +4,9 @@ import os
 import re
 import urllib.parse
 import urllib.request
+from functools import lru_cache
 
-from collect import UA
+from collect import SHELVES, UA
 
 SEVEN = "https://new.7-elevenapp.co.kr/api/v1/"
 SEVEN_IMAGES = "https://static.7-elevenapp.co.kr/products/images/"
@@ -67,6 +68,11 @@ def image_url(value, domains, base=""):
 
 
 def seven(p):
+    # 앱 상품코드를 이미 보유했다면 검색을 생략하고 상품 확인 API부터 사용한다.
+    codes = [code for code in p.get("barcodes", []) if re.fullmatch(r"\d{13}", code)]
+    if len(codes) == 1:
+        yield from seven_detail(p, codes[0])
+        return
     word = search_word(p)
     plain = key(p["name"])
     for query in dict.fromkeys((word, plain)):
@@ -78,12 +84,17 @@ def seven(p):
             break
     if not hit:
         return
-    code = hit["itemCd"]
+    yield from seven_detail(p, hit["itemCd"], hit)
+
+
+def seven_detail(p, code, hit=None):
     detail = request(SEVEN + "open/product/search/stock?" + urllib.parse.urlencode({"itemCd": code}))
-    if detail.get("itemCd") != code or key(detail.get("itemOnm") or "") != key(hit["itemOnm"]):
+    if detail.get("itemCd") != code or not match(p, [detail], "itemCd", "itemOnm"):
+        return
+    if hit and key(detail.get("itemOnm") or "") != key(hit["itemOnm"]):
         return
     domains = ("static.7-elevenapp.co.kr", "new.7-elevenapp.co.kr", "www.7-eleven.co.kr", "webimage.ldcc.co.kr")
-    for row in (detail, hit):
+    for row in (detail, hit or {}):
         for field in ("productImageUrl", "productImageFileNm"):
             value = row.get(field)
             if field == "productImageFileNm" and isinstance(value, str) and re.fullmatch(
@@ -106,7 +117,8 @@ def seven(p):
 
 def gs25(p):
     result = request(GS, {"query": search_word(p)})
-    hit = match(p, documents(result, "offlineItem"), "itemCode", "itemName")
+    rows = list(documents(result, "offlineItem"))
+    hit = match(p, rows, "itemCode", "itemName") or match(p, rows, "itemCode", "itemNm")
     if hit:
         for field in ("itemImageUrl", "itemImageFilePath", "itemImgUrl"):
             url = image_url(hit.get(field), ("image.woodongs.com",), "https://image.woodongs.com/")
@@ -129,3 +141,22 @@ def cu(p):
 
 
 SEARCH = {"세븐일레븐": seven, "GS25": gs25, "CU": cu}
+
+
+@lru_cache(maxsize=2)
+def catalog(store):
+    """이미 운영 중인 공식 홈페이지 목록을 한 실행에서 한 번만 조회한다."""
+    try:
+        return SHELVES[store]({})
+    except (OSError, ValueError) as e:
+        print(store, "공식 상품 목록 확인 실패:", str(e)[:100])
+        return []
+
+
+def catalog_photo(p, store):
+    if store not in ("CU", "세븐일레븐") or not os.getenv("SEOUL_API"):
+        return
+    rows = [row for row in catalog(store) if row.get("image") and row.get("barcode")]
+    hit = match(p, rows, "barcode", "title")
+    if hit:
+        return hit["image"]
