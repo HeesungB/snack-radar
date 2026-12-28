@@ -57,6 +57,9 @@ jobs:
         run: python judge.py --photos
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 사진 속 글자를 읽는 프로그램 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor
+        continue-on-error: true  # 없으면 인스타그램 사진만 고르지 못한다
       - name: 인스타그램 새 글 읽기 (Gemini 를 쓰지 않음)
         run: python insta.py
         env:

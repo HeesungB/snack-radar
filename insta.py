@@ -4,7 +4,8 @@
 인스타그램 웹페이지는 읽지 않는다. 메타가 공식으로 주는 기능(Business Discovery)으로 공개된 글의 내용만 읽는다.
 인스타그램에서 얻은 것은 메타 약관에 따라 다른 회사에 넘기지 않는다. 그래서 Gemini 를 쓰지 않고 아래 규칙으로만 고르며,
 products.json 이나 inbox.json 에 섞지 않는다. 두 목록은 페이지를 만들 때(build.py)만 합친다.
-남기는 것은 상품 이름, 회사, 파는 곳, 가격, 날짜, 글 주소다. 글 내용, 사진, 댓글, 프로필은 저장하지 않는다.
+남기는 것은 상품 이름, 회사, 파는 곳, 가격, 날짜, 글 주소, 상품이 나온 사진의 주소다. 글 내용, 사진 파일, 댓글, 프로필은 저장하지 않는다.
+사진을 고르는 일은 insta_photos.py 가 한다.
 
   python3 insta.py           새 글을 읽어 목록에 반영하기
   python3 insta.py --check   마지막으로 읽는 데 실패했으면 실패로 끝내기 (GitHub 가 알림 메일을 보내게 한다)
@@ -24,10 +25,13 @@ import urllib.request
 
 from apply import STORES, absorb, norm, same, similar
 from collect import KST, TODAY, load, save
+from insta_photos import fill
 from judge import MAKERS
 
 API = "https://graph.facebook.com/v27.0/"
 DAYS, POSTS = 30, 50  # 처음 읽을 때 담는 기간과 계정마다 읽는 글 수
+PAGES = 6  # 사진 주소를 새로 받으려고 지난 글을 찾을 때 넘겨 보는 쪽 수
+MEDIA = "caption,permalink,timestamp,media_type,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}"
 FIRST_ID = 5001  # products.json 의 번호와 겹치지 않게 뒤쪽 번호를 쓴다
 TOO_DEAR = 20000  # 이보다 비싼 것은 선물 세트나 예약 상품이다
 
@@ -322,10 +326,14 @@ def merged(products, items):
     base = list(out)
     for i in copy.deepcopy(items):
         i["sources"] = [{k: s[k] for k in ("name", "url")} for s in i["sources"]]
+        if i.get("photo") and "shot" in i:
+            i["photo_by"] = next(s["name"] for s in i["sources"] if s["url"] == i["shot"]["url"])
         p = next((p for p in base if key(p["name"]) == key(i["name"]) and twin(i, p, True)), None) \
             or next((p for p in base if twin(i, p, True)), None)
         if p:
             absorb(p, i)
+            if i.get("photo") and not p.get("photo"):
+                p |= {k: i[k] for k in ("photo", "photo_by") if k in i}
             continue
         near = next((p["name"] for p in base if similar(i, p)), None)
         if near:
@@ -346,13 +354,15 @@ class Refused(Exception):
     """메타가 접속 열쇠를 받아 주지 않음."""
 
 
-def read(account, user, token):
-    """계정 하나의 최근 글. 오류에 주소나 열쇠가 섞이지 않게 번호만 옮긴다."""
+def page(account, user, token, after=None):
+    """계정 하나의 글 한 쪽과 다음 쪽 표시. 오류에 주소나 열쇠가 섞이지 않게 번호만 옮긴다."""
+    skip = f".after({after})" if after else ""
     q = urllib.parse.urlencode({"fields": f"business_discovery.username({account})"
-                                          f"{{media.limit({POSTS}){{caption,permalink,timestamp}}}}", "access_token": token})
+                                          f"{{media{skip}.limit({POSTS}){{{MEDIA}}}}}", "access_token": token})
     try:
         with urllib.request.urlopen(f"{API}{user}?{q}", timeout=30) as r:
-            return json.load(r)["business_discovery"].get("media", {}).get("data", [])
+            media = json.load(r)["business_discovery"].get("media", {})
+            return media.get("data", []), media.get("paging", {}).get("cursors", {}).get("after")
     except urllib.error.HTTPError as e:
         try:
             code = json.loads(e.read(4000))["error"]["code"]
@@ -363,6 +373,40 @@ def read(account, user, token):
         raise RuntimeError(f"HTTP {e.code}, 메타 오류 번호 {code}") from None
     except (OSError, ValueError, KeyError) as e:
         raise RuntimeError(type(e).__name__) from None
+
+
+def read(account, user, token):
+    """계정 하나의 최근 글."""
+    return page(account, user, token)[0]
+
+
+def older(links, accounts, user, token):
+    """최근 글에 없는 글을 몇 쪽 더 넘겨 찾는다. 사진 주소를 새로 받을 때만 쓴다."""
+    out = {}
+    for a, want in accounts.items():
+        want, after = want & links, None
+        try:
+            for n in range(PAGES):
+                if not want - set(out):
+                    break
+                got, after = page(a, user, token, after)
+                out |= {p["permalink"]: p for p in got if p["permalink"] in want}
+                if not after:
+                    break
+        except (Refused, RuntimeError) as e:
+            print(f"{a} 의 지난 글을 읽지 못함: {type(e).__name__}")
+    return out
+
+
+def add_photos(items, products, posts, user, token):
+    """상품에 인스타그램 사진 주소를 적는다."""
+    label = {v[0]: a for a, v in ACCOUNTS.items()}
+    owner_of = {s["url"]: label[s["name"]] for p in items for s in p["sources"] if s["name"] in label}
+    mine = {a: {u for u, o in owner_of.items() if o == a} for a in posts}
+    return fill(items, {p["permalink"]: p for got in posts.values() for p in got},
+                {u: ACCOUNTS[a][1] for u, a in owner_of.items()},
+                lambda i: any(p.get("photo") and twin(i, p, True) for p in products),
+                lambda links: older(links, mine, user, token))
 
 
 def main():
@@ -392,10 +436,11 @@ def main():
         before = box["next"]
         update(box, posts)
         keep_marks(products, box["products"])
+        shots = add_photos(box["products"], products, posts, user, token)
         save("insta.json", box)
         save("products.json", products)
         status["인스타그램"] = {"ok": True, "checked": now, "last_ok": now, "found": len(box["products"]), "new": box["next"] - before}
-        print(f"인스타그램 계정 {len(posts)}곳, 새 상품 {box['next'] - before}, 전체 {len(box['products'])}")
+        print(f"인스타그램 계정 {len(posts)}곳, 새 상품 {box['next'] - before}, 전체 {len(box['products'])}, 새로 찾은 사진 {shots}")
     save("status.json", status)
     return 0
 
