@@ -3910,14 +3910,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://www.napajapan.com/cdn/shop/files/Black-Thunder-Chocolate-Hawaiian-Coconut-Mini_1024x1024.jpg?v=1779366773"
+  ],
   "aliases": [
    "엔제이)블랙썬더코코넛하와이안2"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0131",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://www.napajapan.com/cdn/shop/files/Black-Thunder-Chocolate-Hawaiian-Coconut-Mini_1024x1024.jpg?v=1779366773"
  },
  {
   "name": "바닐라빈 생크림빵",

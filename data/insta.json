@@ -85,7 +85,9 @@
     "롤리폴리 밀크파르페"
    ],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
+   ],
    "name": "롤리폴리 밀크파르페맛",
    "category": "과자",
    "stores": [
@@ -114,7 +116,8 @@
      "posted": "2026-12-11"
     }
    ],
-   "exclusive": false
+   "exclusive": false,
+   "photo": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
   },
   {
    "id": "p5005",
@@ -389,7 +392,9 @@
     "사브레 뱅쇼"
    ],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
+   ],
    "name": "사브레 뱅쇼맛",
    "category": "과자",
    "stores": [
@@ -418,7 +423,8 @@
      "posted": "2026-12-11"
     }
    ],
-   "exclusive": false
+   "exclusive": false,
+   "photo": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
   },
   {
    "id": "p5015",
@@ -1276,7 +1282,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208641"
+   ],
    "name": "로슈 저당 한입 연양갱",
    "category": "과자",
    "stores": [],
@@ -1290,7 +1298,8 @@
      "url": "https://www.instagram.com/p/Dg6z2PBGnwo/",
      "posted": "2026-12-14"
     }
-   ]
+   ],
+   "photo": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208641"
   },
   {
    "id": "p5051",
@@ -2065,7 +2074,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
+   ],
    "name": "요거딸기쫀득쿠키",
    "category": "과자",
    "stores": [
@@ -2081,14 +2092,17 @@
      "url": "https://www.instagram.com/p/DhEam06qn06/",
      "posted": "2026-12-18"
     }
-   ]
+   ],
+   "photo": "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
   },
   {
    "id": "p5080",
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
+   ],
    "name": "딸기솔티밀크콘",
    "category": "아이스크림",
    "stores": [
@@ -2104,7 +2118,8 @@
      "url": "https://www.instagram.com/p/DhEam06qn06/",
      "posted": "2026-12-18"
     }
-   ]
+   ],
+   "photo": "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
   },
   {
    "id": "p5081",
@@ -3011,7 +3026,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://img.etoday.co.kr/pto_db/2026/11/20261124090729_2422466_1199_804.jpg"
+   ],
    "name": "불오징어집 오징어볶음맛",
    "category": "과자",
    "stores": [
@@ -3028,7 +3045,8 @@
      "url": "https://www.instagram.com/p/DhSxR8Sk9DC/",
      "posted": "2026-12-23"
     }
-   ]
+   ],
+   "photo": "https://img.etoday.co.kr/pto_db/2026/11/20261124090729_2422466_1199_804.jpg"
   },
   {
    "id": "p5118",
@@ -3162,7 +3180,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://images.khan.co.kr/article/2026/12/23/news-p.v1.20261223.a0e1bc5597b64c6db3d0d383e2feea52_P1.jpg"
+   ],
    "name": "아이스딸기찹쌀떡",
    "category": "디저트",
    "stores": [
@@ -3178,7 +3198,8 @@
      "url": "https://www.instagram.com/p/DhUrDyUn6CC/",
      "posted": "2026-12-24"
     }
-   ]
+   ],
+   "photo": "https://images.khan.co.kr/article/2026/12/23/news-p.v1.20261223.a0e1bc5597b64c6db3d0d383e2feea52_P1.jpg"
   },
   {
    "id": "p5124",
