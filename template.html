@@ -58,7 +58,15 @@ select.on{border-color:var(--ink);font-weight:650}
 .pic img{display:block;width:100%;height:100%;object-fit:contain}
 .pic.no{background:var(--soft);color:var(--sub);font-size:13px;font-weight:600;text-align:center;padding:8px}
 .album .pic.no{font-size:17px}
+.pic button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pic button:focus-visible{outline-offset:-3px}
 @media (prefers-color-scheme:dark){.pic img{filter:brightness(.93)}}
+.zoom{width:min(640px,calc(100vw - 32px));max-width:none;max-height:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--bg);color:var(--ink);cursor:zoom-out}
+.zoom::backdrop{background:rgba(0,0,0,.72)}
+.zoom img{display:block;width:100%;height:min(640px,calc(100vw - 32px),calc(100vh - 150px));object-fit:contain;background:#fff}
+.zoom div{display:flex;gap:12px;align-items:center;padding:12px 12px 12px 18px}
+.zoom p{flex:1;margin:0;font-weight:650;line-height:1.4}.zoom small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.zoom button{flex:none;height:44px;padding:0 18px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
 .name{font-size:16px;font-weight:650;line-height:1.4;margin:0}
 .new{color:var(--accent);font-size:13px;margin-left:6px;white-space:nowrap}
 .maker,.kind{color:var(--sub);font-size:13px;margin:0}
@@ -203,6 +211,7 @@ footer{margin-top:40px;color:var(--sub);font-size:14px;max-width:46em}
  <p class="tip">이 페이지를 여는 모든 사람에게 보입니다. 이름이나 연락처는 적지 마세요. 고치거나 지우는 것은 지금 쓰는 기기에서만 할 수 있습니다.</p>
  <div class="acts"><button type="button" id="erase">내 후기 지우기</button><button type="button" id="shut">닫기</button><button type="submit" id="save">저장</button></div>
 </form></dialog>
+<dialog class="zoom" id="zoom" aria-labelledby="zoomed"><img id="large" alt=""><div><p id="zoomed"></p><button type="button">닫기</button></div></dialog>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 __SYNC__const all=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
@@ -282,12 +291,16 @@ $('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 $('form').onsubmit=async e=>{e.preventDefault();const p=now,x=p&&tidy($('text').value);if(!x)return;delete draft[p.id];$('box').close();
  await put(m=>({[p.id+'~r']:x,...stage(m,p.id)!=='ate'&&move(m,p.id,'ate')}))};
 $('erase').onclick=async()=>{const p=now,id=p.id+'~r',my=mark[id];delete draft[p.id];$('box').close();await put(()=>({[id]:''}));say('내 후기를 지웠습니다.',['되돌리기',()=>put(()=>({[id]:my}))])};
+// 사진을 누르면 크게 보여 준다. 사진이나 바깥, 닫기 가운데 어디를 눌러도 닫힌다
+function zoom(p){$('large').src=p.photo;$('large').alt=p.name;$('zoomed').textContent=p.name;if(p.photo_by)$('zoomed').append(el('small','','사진: '+p.photo_by));$('zoom').showModal()}
+$('zoom').onclick=()=>$('zoom').close();$('zoom').onclose=()=>$('large').removeAttribute('src');
 $('q').oninput=e=>{S.q=flat(e.target.value);draw()};
 function toTop(){const bar=document.querySelector('.bar'),y=$('count').getBoundingClientRect().top+scrollY-bar.offsetHeight-14;if(scrollY>y)scrollTo(0,y)}
 const nodes=new Map(all.map(p=>[p,card(p)]));
 function card(p){
  const r=el('li'),i=el('div','pic'),none=()=>{i.classList.add('no');i.textContent=p.maker||p.category};
- if(p.photo){const g=el('img');g.width=g.height=196;g.loading='lazy';g.decoding='async';g.alt='';g.onerror=none;g.src=p.photo;i.append(g)}else none();
+ if(p.photo){const g=el('img');g.width=g.height=196;g.loading='lazy';g.decoding='async';g.alt='';g.onerror=none;g.src=p.photo;
+  const b=el('button');b.type='button';b.setAttribute('aria-label',p.name+' 사진 크게 보기');b.onclick=()=>zoom(p);b.append(g);i.append(b)}else none();
  const w=el('div','who'),n=el('h2','name',p.name);w.append(n);
  if(p.first_seen===latest&&latest!==first)n.append(el('span','new','오늘 추가'));
  if(p.maker)w.append(el('p','maker',p.maker));
