@@ -85,7 +85,9 @@
     "롤리폴리 밀크파르페"
    ],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
+   ],
    "name": "롤리폴리 밀크파르페맛",
    "category": "과자",
    "stores": [
@@ -114,7 +116,8 @@
      "posted": "2026-12-11"
     }
    ],
-   "exclusive": false
+   "exclusive": false,
+   "photo": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
   },
   {
    "id": "p5005",
@@ -389,7 +392,9 @@
     "사브레 뱅쇼"
    ],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
+   ],
    "name": "사브레 뱅쇼맛",
    "category": "과자",
    "stores": [
@@ -418,7 +423,8 @@
      "posted": "2026-12-11"
     }
    ],
-   "exclusive": false
+   "exclusive": false,
+   "photo": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208685"
   },
   {
    "id": "p5015",
@@ -690,7 +696,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://pyakmi.com/storage/products/1796653803_6b16c2eb21d31.webp"
+   ],
    "name": "바밤바샌드",
    "category": "아이스크림",
    "stores": [
@@ -705,14 +713,17 @@
      "url": "https://www.instagram.com/p/Dgg_kO9PXWQ/",
      "posted": "2026-12-04"
     }
-   ]
+   ],
+   "photo": "https://pyakmi.com/storage/products/1796653803_6b16c2eb21d31.webp"
   },
   {
    "id": "p5026",
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://pyakmi.com/storage/products/1796653803_6b16c2eb21d31.webp"
+   ],
    "name": "빵또아팥인절미",
    "category": "아이스크림",
    "stores": [
@@ -727,7 +738,8 @@
      "url": "https://www.instagram.com/p/Dgg_kO9PXWQ/",
      "posted": "2026-12-04"
     }
-   ]
+   ],
+   "photo": "https://pyakmi.com/storage/products/1796653803_6b16c2eb21d31.webp"
   },
   {
    "id": "p5027",
@@ -853,7 +865,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://img.insight.co.kr/static/2026/08/25/1200/img_20260825101715_4p7d0jo2.webp"
+   ],
    "name": "닭다리너겟 양념치킨맛",
    "category": "과자",
    "stores": [],
@@ -867,7 +881,8 @@
      "url": "https://www.instagram.com/p/DgoMkRtCDF9/",
      "posted": "2026-12-07"
     }
-   ]
+   ],
+   "photo": "https://img.insight.co.kr/static/2026/08/25/1200/img_20260825101715_4p7d0jo2.webp"
   },
   {
    "id": "p5033",
@@ -923,7 +938,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://cdn.eroun.net/news/photo/202612/97032_155049_1526.jpg"
+   ],
    "name": "칙키피프로틴팝콩",
    "category": "과자",
    "stores": [
@@ -939,7 +956,8 @@
      "url": "https://www.instagram.com/reel/DgpM6EJB87r/",
      "posted": "2026-12-07"
     }
-   ]
+   ],
+   "photo": "https://cdn.eroun.net/news/photo/202612/97032_155049_1526.jpg"
   },
   {
    "id": "p5036",
@@ -998,7 +1016,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://cdn.gukjenews.com/news/photo/202611/3744544_3925211_5054.jpg"
+   ],
    "name": "누네띠네 티라미수초코",
    "category": "과자",
    "stores": [
@@ -1015,7 +1035,8 @@
      "url": "https://www.instagram.com/p/DgutzWwE3_o/",
      "posted": "2026-12-09"
     }
-   ]
+   ],
+   "photo": "https://cdn.gukjenews.com/news/photo/202611/3744544_3925211_5054.jpg"
   },
   {
    "id": "p5039",
@@ -1276,7 +1297,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208641"
+   ],
    "name": "로슈 저당 한입 연양갱",
    "category": "과자",
    "stores": [],
@@ -1290,7 +1313,8 @@
      "url": "https://www.instagram.com/p/Dg6z2PBGnwo/",
      "posted": "2026-12-14"
     }
-   ]
+   ],
+   "photo": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=208641"
   },
   {
    "id": "p5051",
@@ -2065,7 +2089,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
+   ],
    "name": "요거딸기쫀득쿠키",
    "category": "과자",
    "stores": [
@@ -2081,14 +2107,17 @@
      "url": "https://www.instagram.com/p/DhEam06qn06/",
      "posted": "2026-12-18"
     }
-   ]
+   ],
+   "photo": "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
   },
   {
    "id": "p5080",
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
+   ],
    "name": "딸기솔티밀크콘",
    "category": "아이스크림",
    "stores": [
@@ -2104,7 +2133,8 @@
      "url": "https://www.instagram.com/p/DhEam06qn06/",
      "posted": "2026-12-18"
     }
-   ]
+   ],
+   "photo": "https://thevaluenews.co.kr/data/cheditor4/2612/2014e114a1f22b978a856cdb0eae60a510337283.jpg"
   },
   {
    "id": "p5081",
@@ -2329,7 +2359,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://pyakmi.com/storage/products/1796653849_6b16c3190ea7c.webp"
+   ],
    "name": "딸기 요거트 카스테라",
    "category": "디저트",
    "stores": [
@@ -2345,7 +2377,8 @@
      "url": "https://www.instagram.com/reel/DhEtLNkJsb1/",
      "posted": "2026-12-18"
     }
-   ]
+   ],
+   "photo": "https://pyakmi.com/storage/products/1796653849_6b16c3190ea7c.webp"
   },
   {
    "id": "p5091",
@@ -3011,7 +3044,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://img.etoday.co.kr/pto_db/2026/11/20261124090729_2422466_1199_804.jpg"
+   ],
    "name": "불오징어집 오징어볶음맛",
    "category": "과자",
    "stores": [
@@ -3028,7 +3063,8 @@
      "url": "https://www.instagram.com/p/DhSxR8Sk9DC/",
      "posted": "2026-12-23"
     }
-   ]
+   ],
+   "photo": "https://img.etoday.co.kr/pto_db/2026/11/20261124090729_2422466_1199_804.jpg"
   },
   {
    "id": "p5118",
@@ -3095,7 +3131,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://news.nissyoku.co.jp/wp-content/uploads/2026/11/261019-10.jpg"
+   ],
    "name": "치로루초코딸기모찌",
    "category": "디저트",
    "stores": [
@@ -3111,7 +3149,8 @@
      "url": "https://www.instagram.com/p/DhRzOI3tQZz/",
      "posted": "2026-12-24"
     }
-   ]
+   ],
+   "photo": "https://news.nissyoku.co.jp/wp-content/uploads/2026/11/261019-10.jpg"
   },
   {
    "id": "p5121",
@@ -3162,7 +3201,9 @@
    "first_seen": "2026-12-27",
    "aliases": [],
    "barcodes": [],
-   "images": [],
+   "images": [
+    "https://images.khan.co.kr/article/2026/12/23/news-p.v1.20261223.a0e1bc5597b64c6db3d0d383e2feea52_P1.jpg"
+   ],
    "name": "아이스딸기찹쌀떡",
    "category": "디저트",
    "stores": [
@@ -3178,7 +3219,8 @@
      "url": "https://www.instagram.com/p/DhUrDyUn6CC/",
      "posted": "2026-12-24"
     }
-   ]
+   ],
+   "photo": "https://images.khan.co.kr/article/2026/12/23/news-p.v1.20261223.a0e1bc5597b64c6db3d0d383e2feea52_P1.jpg"
   },
   {
    "id": "p5124",

@@ -3756,14 +3756,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1793197825_6ae20701cd3f4.webp"
+  ],
   "aliases": [
    "청우)유러피안치즈스틱85g"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0126",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://pyakmi.com/storage/products/1793197825_6ae20701cd3f4.webp"
  },
  {
   "name": "매콤김치호빵",
@@ -3910,14 +3913,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://www.napajapan.com/cdn/shop/files/Black-Thunder-Chocolate-Hawaiian-Coconut-Mini_1024x1024.jpg?v=1779366773"
+  ],
   "aliases": [
    "엔제이)블랙썬더코코넛하와이안2"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0131",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://www.napajapan.com/cdn/shop/files/Black-Thunder-Chocolate-Hawaiian-Coconut-Mini_1024x1024.jpg?v=1779366773"
  },
  {
   "name": "바닐라빈 생크림빵",
@@ -3935,14 +3941,17 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1795617038_6b06f10e5c2d0.webp"
+  ],
   "aliases": [
    "소화가잘되는우유)바닐라빈생크"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
   "id": "p0132",
-  "first_seen": "2026-12-24"
+  "first_seen": "2026-12-24",
+  "photo": "https://pyakmi.com/storage/products/1795617038_6b06f10e5c2d0.webp"
  },
  {
   "name": "자가비 매운카레맛",
