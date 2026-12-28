@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      SEOUL_API: https://snack-radar-seoul.vercel.app
       SEVEN_IMAGE_BASE: ${{ vars.SEVEN_IMAGE_BASE }}
     steps:
       - uses: actions/checkout@v7
@@ -45,6 +46,7 @@ jobs:
     concurrency: daily
     timeout-minutes: 10
     env:
+      SEOUL_API: https://snack-radar-seoul.vercel.app
       SEVEN_IMAGE_BASE: ${{ vars.SEVEN_IMAGE_BASE }}
     steps:
       - uses: actions/checkout@v7
