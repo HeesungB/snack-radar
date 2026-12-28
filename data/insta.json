@@ -957,7 +957,8 @@
      "posted": "2026-12-07"
     }
    ],
-   "photo": "https://cdn.eroun.net/news/photo/202612/97032_155049_1526.jpg"
+   "photo": "https://cdn.eroun.net/news/photo/202612/97032_155049_1526.jpg",
+   "exclusive": false
   },
   {
    "id": "p5036",
@@ -1658,7 +1659,9 @@
   {
    "id": "p5063",
    "first_seen": "2026-12-27",
-   "aliases": [],
+   "aliases": [
+    "홋카이도스노우모찌 밀크크림"
+   ],
    "barcodes": [],
    "images": [],
    "name": "홋카이도 스노우모찌 밀크크림",
@@ -1686,7 +1689,9 @@
   {
    "id": "p5064",
    "first_seen": "2026-12-27",
-   "aliases": [],
+   "aliases": [
+    "리얼설향딸기연유쫀득바"
+   ],
    "barcodes": [],
    "images": [],
    "name": "설향딸기 연유 쫀득바",
@@ -3307,6 +3312,7 @@
    "name": "구운감자 블랙",
    "category": "과자",
    "stores": [
+    "CU",
     "GS25"
    ],
    "date": "2026-12-24",
@@ -3318,8 +3324,15 @@
      "name": "GS25 인스타그램",
      "url": "https://www.instagram.com/p/DhUrDyUn6CC/",
      "posted": "2026-12-24"
+    },
+    {
+     "name": "욤찌 인스타그램",
+     "url": "https://www.instagram.com/p/DhdI6gtjyuz/",
+     "posted": "2026-12-27"
     }
-   ]
+   ],
+   "price": 1400,
+   "exclusive": false
   },
   {
    "id": "p5128",
