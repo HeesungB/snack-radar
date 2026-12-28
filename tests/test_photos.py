@@ -89,6 +89,19 @@ class StorePhotos(unittest.TestCase):
         self.product["sources"] = [{"url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=123&pCd=456"}]
         self.assertIsNone(S.seven_source_photo(self.product))
 
+    def test_공식_상품번호의_403은_브라우저에서만_확인한다(self):
+        self.product["sources"] = [{"url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=104686"}]
+        url = S.seven_source_photo(self.product)
+        error = P.urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+        with mock.patch.object(P, "photo_header", side_effect=error), mock.patch("builtins.print"), \
+                mock.patch.object(P, "load", return_value=[self.product]), mock.patch.object(P, "save") as save:
+            P.main(["--stores"])
+            self.assertNotIn("browser_photo", self.product)
+            P.main(["--stores", "--save"])
+            save.assert_called_once()
+            self.assertNotIn("photo", self.product)
+            self.assertEqual(self.product["browser_photo"], url)
+
     def test_바코드와_사진이_모두_없는_공식_목록(self):
         row = {"title": self.hit["itemOnm"], "key": "세븐일레븐:104686",
                "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=104686"}

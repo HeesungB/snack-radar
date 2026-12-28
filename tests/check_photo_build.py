@@ -13,7 +13,9 @@ def main():
     rows = {p["id"]: p for p in json.loads(data)}
     count = 0
     for product in load("products.json", []):
-        url = product.get("photo")
+        url = product.get("photo") or product.get("browser_photo")
+        if url in product.get("bad_images", []):
+            raise SystemExit(f"{product['id']} 제외한 사진이 다시 지정됐습니다.")
         if not url:
             continue
         pid = product.get("shown_as", product["id"])
