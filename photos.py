@@ -78,10 +78,10 @@ def store_candidates(p, store):
     yield catalog_photo(p, store)
 
 
-def store_photo(p, preview=False):
-    """주소를 하나씩 확인하고 첫 성공에서 멈춘다."""
+def find_store_photo(p, preview=False):
+    """(사진 주소, 브라우저 확인 필요 여부)를 반환한다."""
     if p.get("photo") or "," in p["name"] or p["name"].endswith("종"):
-        return
+        return None, False
     for store in p["stores"]:
         if store not in SEARCH:
             continue
@@ -93,15 +93,31 @@ def store_photo(p, preview=False):
             try:
                 if preview or store == "세븐일레븐":
                     if photo_header(url):
-                        return url
+                        return url, False
                 elif usable(url, p["id"]):
-                    return url
+                    return url, False
                 print(p["id"], store, "사진 형식 또는 크기 확인 실패")
             except (OSError, ValueError) as e:
+                if (getattr(e, "code", None) == 403 and store == "세븐일레븐"
+                        and url.startswith(SEVEN_IMAGES) and url == seven_source_photo(p)):
+                    print(p["id"], "공식 상품번호로 주소 생성, 서버 403으로 브라우저 확인 필요")
+                    return url, True
                 print(p["id"], store, "사진 주소 확인 실패:", str(e)[:100])
+    return None, False
+
+
+def store_photo(p, preview=False):
+    """서버에서 확인한 주소만 대표 사진으로 쓰고, 나머지는 화면에서 시도한다."""
+    url, browser_only = find_store_photo(p, preview)
+    p.pop("browser_photo", None)
+    if browser_only:
+        p["browser_photo"] = url
+        return None
+    return url
 
 
 def add_store_photo(p, url):
+    p.pop("browser_photo", None)
     p["images"] = [url, *[u for u in p.get("images", []) if u != url]]
     p["photo"] = url
 
@@ -237,21 +253,29 @@ def main(args):
         products = load("products.json", [])
         ids = set(args[1:]) - {"--save"}
         count = 0
+        browser_count = 0
+        changed = False
         preview = "--save" not in args
         if not preview:
             CACHE.mkdir(exist_ok=True)
         for p in products:
             if p.get("photo") or (ids and p["id"] not in ids):
                 continue
-            url = store_photo(p, preview)
-            print(p["id"], p["name"], url or "확인된 주소 없음")
+            before = p.get("browser_photo")
+            item = p.copy() if preview else p
+            url = store_photo(item, preview)
+            print(p["id"], p["name"], url or item.get("browser_photo") or "확인된 주소 없음")
+            changed |= before != item.get("browser_photo")
+            if item.get("browser_photo"):
+                browser_count += 1
+                continue
             if url:
                 if not preview:
                     add_store_photo(p, url)
                 count += 1
-        if count and not preview:
+        if (count or changed) and not preview:
             save("products.json", products)
-        print("미리 보기" if preview else "저장", count, "건")
+        print("미리 보기" if preview else "저장", count, "건, 브라우저 확인 대상", browser_count, "건")
         return
     CACHE.mkdir(exist_ok=True)
     IMG.mkdir(parents=True, exist_ok=True)
@@ -259,7 +283,7 @@ def main(args):
     if args[:1] == ["--drop"]:
         for p in products:
             if p["id"] in args[1:]:
-                old = p.pop("photo", "")
+                old = p.pop("photo", "") or p.pop("browser_photo", "")
                 if old.startswith("img/"):
                     (ROOT / "docs" / old).unlink(missing_ok=True)
                     p["images"] = [u for u in p["images"] if not u.startswith("cache:")]
