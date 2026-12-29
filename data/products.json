@@ -4290,5 +4290,336 @@
   "first_seen": "2026-12-24",
   "price": 2000,
   "photo": "https://pyeondogam.com/img/p/2014.webp"
+ },
+ {
+  "name": "트러플 프레첼",
+  "maker": "라라스윗",
+  "category": "과자",
+  "feature": "블랙트러플의 깊은 향과 짭짤한 하몽의 감칠맛을 살린 프레첼 과자",
+  "stores": [
+   "CU"
+  ],
+  "price": 1900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29119"
+   }
+  ],
+  "barcodes": [
+   "8809599362191"
+  ],
+  "images": [],
+  "aliases": [
+   "라라스윗)트러플프레첼"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0143",
+  "first_seen": "2026-12-29",
+  "bad_images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362191.jpg"
+  ]
+ },
+ {
+  "name": "허쉬 멜론 쿠키",
+  "maker": "미성",
+  "category": "과자",
+  "feature": "화이트초콜릿칩과 달콤한 멜론 맛이 조화로운 쿠키",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29118"
+   }
+  ],
+  "barcodes": [
+   "8809827252751"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809827252751.jpg"
+  ],
+  "aliases": [
+   "미성)허쉬멜론쿠키"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0144",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809827252751.jpg"
+ },
+ {
+  "name": "레드벨벳 롤케익",
+  "maker": "연세우유",
+  "category": "디저트",
+  "feature": "선명한 붉은 시트에 부드러운 크림치즈를 채운 롤케이크 디저트",
+  "stores": [
+   "CU"
+  ],
+  "price": 4000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29110"
+   }
+  ],
+  "barcodes": [
+   "8801753118552"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg"
+  ],
+  "aliases": [
+   "연세)레드벨벳롤케익"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0145",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg"
+ },
+ {
+  "name": "원이메이의 달구마 호빵",
+  "maker": "405",
+  "category": "디저트",
+  "feature": "단팥 앙금 속에 고구마 다이스를 콕콕 넣은 달콤한 호빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29103"
+   }
+  ],
+  "barcodes": [
+   "8801068947533"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg"
+  ],
+  "aliases": [
+   "405)원이메이의달구마호빵"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0146",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg"
+ },
+ {
+  "name": "황치즈 호빵",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "노란 호빵 피 속에 풍미 진한 황치즈 커스터드를 가득 담은 호빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 1900,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29102"
+   }
+  ],
+  "barcodes": [
+   "8801068947526"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947526.jpg"
+  ],
+  "aliases": [
+   "삼립)황치즈호빵1입"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0147",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947526.jpg",
+  "shown_as": "p5119"
+ },
+ {
+  "name": "주종 단팥 크림 소보로",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "주종발효 빵에 통단팥과 화이트크림을 넣고 소보루를 얹은 간식빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29100"
+   }
+  ],
+  "barcodes": [
+   "8801068947168"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947168.jpg"
+  ],
+  "aliases": [
+   "삼립)주종단팥크림소보로"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0148",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947168.jpg"
+ },
+ {
+  "name": "미각 모카 브리오슈",
+  "maker": "삼립",
+  "category": "디저트",
+  "feature": "초코빵 속에 진하고 달콤한 모카크림을 가득 채운 브리오슈번",
+  "stores": [
+   "CU"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29099"
+   }
+  ],
+  "barcodes": [
+   "8801068944549"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068944549.jpg"
+  ],
+  "aliases": [
+   "삼립)미각모카브리오슈"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0149",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068944549.jpg"
+ },
+ {
+  "name": "산리오 딥초코 쿠키",
+  "maker": "기프트",
+  "category": "과자",
+  "feature": "진한 초코 쿠키 반죽에 초코칩을 듬뿍 넣은 달콤한 쿠키",
+  "stores": [
+   "CU"
+  ],
+  "price": 2100,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29097"
+   }
+  ],
+  "barcodes": [
+   "8800361442172"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442172.jpg"
+  ],
+  "aliases": [
+   "기프트)산리오딥초코쿠키"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0150",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442172.jpg"
+ },
+ {
+  "name": "고구마 크림 큐브빵",
+  "maker": "405",
+  "category": "디저트",
+  "feature": "붉은빛 홍국쌀 큐브빵에 부드럽고 달콤한 군고구마맛 크림을 채운 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 3300,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29094"
+   }
+  ],
+  "barcodes": [
+   "8800348946761"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg"
+  ],
+  "aliases": [
+   "405)고구마크림큐브빵"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0151",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg"
+ },
+ {
+  "name": "카푸치노 커피 캔디",
+  "maker": "대경",
+  "category": "과자",
+  "feature": "풍부한 카푸치노 향에 자일리톨의 깔끔함을 더한 커피맛 사탕",
+  "stores": [
+   "CU"
+  ],
+  "price": 3800,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29093"
+   }
+  ],
+  "barcodes": [
+   "8800314660301"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800314660301.jpg"
+  ],
+  "aliases": [
+   "대경)카푸치노커피캔디"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0152",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800314660301.jpg"
+ },
+ {
+  "name": "레드벨벳 소금빵",
+  "maker": "405",
+  "category": "디저트",
+  "feature": "쫀득한 소금빵에 짭조름한 치즈와 달콤한 크림을 어우른 빵",
+  "stores": [
+   "CU"
+  ],
+  "price": 3400,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29088"
+   }
+  ],
+  "barcodes": [
+   "8809893310881"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg"
+  ],
+  "aliases": [
+   "405)레드벨벳소금빵"
+  ],
+  "date": "2026-12-29",
+  "date_type": "확인",
+  "id": "p0153",
+  "first_seen": "2026-12-29",
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg"
  }
 ]
