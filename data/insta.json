@@ -719,7 +719,14 @@
      "posted": "2026-12-04"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259036685.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259036685.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "롯데)가나쇼콜라큐브",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28917"
+    }
+   ]
   },
   {
    "id": "p5025",
@@ -817,7 +824,14 @@
      "posted": "2026-12-04"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8691216116948.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8691216116948.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "삼경)하리보초코소프트",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28913"
+    }
+   ]
   },
   {
    "id": "p5029",
@@ -1027,7 +1041,14 @@
      "posted": "2026-12-08"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321078.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321078.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "해태)오예스메도빅280g",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28946"
+    }
+   ]
   },
   {
    "id": "p5037",
@@ -1180,6 +1201,13 @@
      "url": "https://www.instagram.com/p/DgzGqHTPRM5/",
      "posted": "2026-12-11"
     }
+   ],
+   "sold": [
+    {
+     "store": "세븐일레븐",
+     "title": "삼립)매콤김치호빵95g(1입)",
+     "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=138676"
+    }
    ]
   },
   {
@@ -1202,6 +1230,13 @@
      "name": "이마트24 인스타그램",
      "url": "https://www.instagram.com/p/DgzGqHTPRM5/",
      "posted": "2026-12-11"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "롯데)칸쵸초코호빵1입",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28956"
     }
    ]
   },
@@ -1438,7 +1473,14 @@
      "posted": "2026-12-17"
     }
    ],
-   "exclusive": false
+   "exclusive": false,
+   "sold": [
+    {
+     "store": "CU",
+     "title": "모리나가)파리파리샌드",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28990"
+    }
+   ]
   },
   {
    "id": "p5053",
@@ -1667,6 +1709,13 @@
      "url": "https://www.instagram.com/reel/DhCs1vJB9wQ/",
      "posted": "2026-12-17"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "레쉬피)겹겹이초코찹쌀떡",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29030"
+    }
    ]
   },
   {
@@ -1690,6 +1739,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/p/DhAR4qWPMvN/",
      "posted": "2026-12-16"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "조이)피스타치오머랭롤",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29029"
     }
    ]
   },
@@ -1724,6 +1780,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/p/DhPCYl5oFmu/",
      "posted": "2026-12-22"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "조이)라즈베리머랭롤",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29047"
     }
    ]
   },
@@ -1912,7 +1975,14 @@
      "posted": "2026-12-17"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801121289143.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801121289143.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "유라가)생초코딸기모찌",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28949"
+    }
+   ]
   },
   {
    "id": "p5069",
@@ -1973,7 +2043,14 @@
      "posted": "2026-12-17"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442066.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442066.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "조이)생딸기초코케익",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28976"
+    }
+   ]
   },
   {
    "id": "p5071",
@@ -2031,6 +2108,13 @@
      "url": "https://www.instagram.com/p/DhCtdhGP_GA/",
      "posted": "2026-12-17"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "라라스윗)딸기요거미니컵",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29019"
+    }
    ]
   },
   {
@@ -2055,6 +2139,13 @@
      "url": "https://www.instagram.com/p/DhCtdhGP_GA/",
      "posted": "2026-12-17"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "라라스윗)초콜릿미니컵",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29017"
+    }
    ]
   },
   {
@@ -2078,6 +2169,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/p/DhCtdhGP_GA/",
      "posted": "2026-12-17"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "라라스윗)바닐라빈미니컵",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29018"
     }
    ]
   },
@@ -2133,7 +2231,14 @@
      "posted": "2026-12-17"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178123365.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178123365.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "비달)사우어레드믹스",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27961"
+    }
+   ]
   },
   {
    "id": "p5077",
@@ -2294,6 +2399,13 @@
      "url": "https://www.instagram.com/p/DhEam06qn06/",
      "posted": "2026-12-18"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "삼립)꿀고구마보름달",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29003"
+    }
    ]
   },
   {
@@ -2398,7 +2510,14 @@
      "posted": "2026-12-18"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809720823287.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809720823287.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "에이스)사우어밤즈24G",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28970"
+    }
+   ]
   },
   {
    "id": "p5087",
@@ -2698,6 +2817,13 @@
      "url": "https://www.instagram.com/p/DhWcLWaCxjx/",
      "posted": "2026-12-25"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "크라운)빅콘레드벨벳",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29079"
+    }
    ]
   },
   {
@@ -2722,6 +2848,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/p/DhM_7OuISvD/",
      "posted": "2026-12-21"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "크라운)키커바레드벨벳",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29078"
     }
    ]
   },
@@ -2750,7 +2883,14 @@
      "posted": "2026-12-21"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809523625866_1.png"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809523625866_1.png",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "참조은)생초코파이",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27190"
+    }
+   ]
   },
   {
    "id": "p5100",
@@ -2773,6 +2913,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/reel/DhM5K1IJPBM/",
      "posted": "2026-12-21"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "참조은)생초코파이고구마",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28906"
     }
    ]
   },
@@ -2801,7 +2948,14 @@
      "posted": "2026-12-21"
     }
    ],
-   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809523626122.jpg"
+   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809523626122.jpg",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "참조은)생초코파이치즈",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28572"
+    }
+   ]
   },
   {
    "id": "p5102",
@@ -3328,7 +3482,14 @@
     "url": "https://www.instagram.com/p/DhPlPIdNOeO/",
     "n": 0
    },
-   "photo": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/966320156_18657991384002422_784623576853858050_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=axYZVZ7A2xUQ7kNvwG5RZRE&_nc_oc=AdqPkwD-UPevxSSzbrbhhFhTsKO9kYzrs4u4wKPFoudkswi_YUnulaoTWvrL7nHT5yU&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=s3Kkd9LUS8qZTGOlbBOZCw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQZlXuKuM87qsvkJNT5LI3zBpVHVjdp4GaI_biFazPq5tw&oe=6B38E4B8"
+   "photo": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/966320156_18657991384002422_784623576853858050_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=axYZVZ7A2xUQ7kNvwG5RZRE&_nc_oc=AdqPkwD-UPevxSSzbrbhhFhTsKO9kYzrs4u4wKPFoudkswi_YUnulaoTWvrL7nHT5yU&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=s3Kkd9LUS8qZTGOlbBOZCw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQZlXuKuM87qsvkJNT5LI3zBpVHVjdp4GaI_biFazPq5tw&oe=6B38E4B8",
+   "sold": [
+    {
+     "store": "CU",
+     "title": "삼립)황치즈호빵1입",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29102"
+    }
+   ]
   },
   {
    "id": "p5120",
@@ -3402,6 +3563,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/p/DhUL-F4hzgy/",
      "posted": "2026-12-24"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "라라스윗)트러플하몽팝콘",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29081"
     }
    ]
   },
@@ -3483,6 +3651,13 @@
      "url": "https://www.instagram.com/p/DhUrDyUn6CC/",
      "posted": "2026-12-24"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "서주)몬치치딸기우유샌드",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29066"
+    }
    ]
   },
   {
@@ -3541,7 +3716,14 @@
     }
    ],
    "price": 1400,
-   "exclusive": false
+   "exclusive": false,
+   "sold": [
+    {
+     "store": "CU",
+     "title": "해태)구운감자블랙24g",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29052"
+    }
+   ]
   },
   {
    "id": "p5128",
@@ -3714,6 +3896,13 @@
      "url": "https://www.instagram.com/p/DhWcLWaCxjx/",
      "posted": "2026-12-25"
     }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "SA)쥬얼스타젤리초코볼",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29077"
+    }
    ]
   },
   {
@@ -3735,6 +3924,13 @@
      "name": "이마트24 인스타그램",
      "url": "https://www.instagram.com/p/DhWcLWaCxjx/",
      "posted": "2026-12-25"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "SA)쥬얼스타말랑젤리",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29048"
     }
    ]
   },
