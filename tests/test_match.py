@@ -68,6 +68,17 @@ class Match(unittest.TestCase):
         match([p], {"CU": [goods("크라운)미니쉘아몬드", barcode="8801111967891", price=1700)]}, {}, says(True))
         self.assertEqual((p["stores"], p["barcodes"], p["aliases"]), (["CU", "GS25"], [], []))
         self.assertNotIn("price", p)
+        self.assertNotIn("listed", p)
+
+    def test_each_stores_own_name_is_kept(self):
+        """재고 보기가 그 편의점 앱에서 그 편의점이 등록한 이름으로 찾는다."""
+        p = product(aliases=["빙그레)말차붕어싸만코150ml"], barcodes=["8801111967891"])
+        match([p], {"세븐일레븐": [goods("빙그레)말차붕어싸만코150ml", "세븐일레븐")],
+                    "CU": [goods("빙그레)말차붕어", barcode="8801111967891")]}, {}, never)
+        self.assertEqual(p["listed"], {"세븐일레븐": "빙그레)말차붕어싸만코150ml", "CU": "빙그레)말차붕어"})
+        q = product(aliases=["빙그레)말차붕어싸만코150ml"])  # 파는 곳으로 적히지 않은 편의점의 이름은 Gemini 가 같다고 해야 적는다
+        match([q], {"CU": [goods("빙그레)말차붕어싸만코150ml")]}, {}, says(False))
+        self.assertNotIn("listed", q)
 
     def test_known_store_is_not_asked_but_fills_barcode(self):
         p = product(aliases=["빙그레)말차붕어싸만코150ml"])

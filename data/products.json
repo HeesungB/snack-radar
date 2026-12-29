@@ -31,7 +31,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967891.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967891.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967891.jpg",
+  "listed": {
+   "CU": "크라운)빅콘레드벨벳"
+  }
  },
  {
   "name": "키커바 레드벨벳",
@@ -65,7 +68,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967846.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967846.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111967846.jpg",
+  "listed": {
+   "CU": "크라운)키커바레드벨벳"
+  }
  },
  {
   "name": "크리스마스 선물세트 3종",
@@ -123,7 +129,10 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111965026.jpg"
   ],
   "photo": "img/p0004.webp",
-  "price": 1700
+  "price": 1700,
+  "listed": {
+   "CU": "크라운)콘칩김장김치"
+  }
  },
  {
   "name": "미니쉘 딸기, 아몬드",
@@ -191,7 +200,10 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111966467.jpg"
   ],
   "photo": "https://pyakmi.com/storage/products/1794670216_6af87e882f118.webp",
-  "price": 1700
+  "price": 1700,
+  "listed": {
+   "CU": "크라운)죠리퐁흑당밀크"
+  }
  },
  {
   "name": "프리미엄 가나 쇼콜라 립파이 K-에디션",
@@ -257,7 +269,10 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259037361.jpg"
   ],
   "photo": "https://pyakmi.com/storage/products/1796653824_6b16c30020432.webp",
-  "exclusive": false
+  "exclusive": false,
+  "listed": {
+   "CU": "롯데)칸쵸초코호빵1입"
+  }
  },
  {
   "name": "칸쵸 옥수수호빵",
@@ -315,7 +330,10 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104955003.jpg",
    "https://www.bing.co.kr/img/sub/news/news_logo.png"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104955003.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104955003.jpg",
+  "listed": {
+   "CU": "빙그레)해리포터모자바"
+  }
  },
  {
   "name": "클린라벨 커피, 화이트 마카다미아",
@@ -428,7 +446,10 @@
    "https://www.orionworld.com/upload/goods/137a8359641eda4bd91f888ca2153d92.png"
   ],
   "price": 2000,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801117001162.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801117001162.jpg",
+  "listed": {
+   "CU": "오리온)꼬북칩치미추리"
+  }
  },
  {
   "name": "로로멜로 딸기꾸덕바",
@@ -528,7 +549,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442073.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442073.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442073.jpg",
+  "listed": {
+   "CU": "조이)피스타치오머랭롤"
+  }
  },
  {
   "name": "라즈베리 머랭롤",
@@ -558,7 +582,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442097.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442097.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442097.jpg",
+  "listed": {
+   "CU": "조이)라즈베리머랭롤"
+  }
  },
  {
   "name": "그릭타임 그릭크래커 2종, 플레인그래놀라",
@@ -1141,7 +1168,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800402600141.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800402600141.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800402600141.jpg",
+  "listed": {
+   "CU": "레쉬피)겹겹이초코찹쌀떡"
+  }
  },
  {
   "name": "너구링",
@@ -1204,7 +1234,10 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801117002503.jpg"
   ],
   "photo": "https://pyakmi.com/storage/products/1793802636_6aeb418c8d8b4.webp",
-  "price": 2000
+  "price": 2000,
+  "listed": {
+   "CU": "오리온)포카칩황치즈60g"
+  }
  },
  {
   "name": "신당동 짜장떡볶이 스낵",
@@ -1240,7 +1273,10 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019613937.jpg"
   ],
   "photo": "https://pyakmi.com/storage/products/1789526555_6aaa021be88f6.webp",
-  "price": 2000
+  "price": 2000,
+  "listed": {
+   "CU": "해태)신당동X우할매짜장맛"
+  }
  },
  {
   "name": "버터링 에쉬레버터",
@@ -1403,7 +1439,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362184.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362184.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362184.jpg",
+  "listed": {
+   "CU": "라라스윗)트러플하몽팝콘"
+  }
  },
  {
   "name": "쥬얼스타 젤리초코볼",
@@ -1433,7 +1472,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655912.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655912.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655912.jpg",
+  "listed": {
+   "CU": "SA)쥬얼스타젤리초코볼"
+  }
  },
  {
   "name": "빤쮸토끼 마시멜로우",
@@ -1463,7 +1505,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809648263158.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809648263158.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809648263158.jpg",
+  "listed": {
+   "CU": "보람)빤쮸토끼마시멜로우"
+  }
  },
  {
   "name": "미나미의 야채호빵",
@@ -1493,7 +1538,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg",
+  "listed": {
+   "CU": "405)미나미의야호빵"
+  }
  },
  {
   "name": "리브제나의 소세지호빵",
@@ -1523,7 +1571,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg",
+  "listed": {
+   "CU": "405)리브제나의소세지호빵"
+  }
  },
  {
   "name": "아기호빵맨 생크림빵",
@@ -1553,7 +1604,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947366.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947366.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947366.jpg",
+  "listed": {
+   "CU": "삼립)아기호빵맨생크림빵"
+  }
  },
  {
   "name": "이노스케 흑당소보루",
@@ -1583,7 +1637,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947236.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947236.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947236.jpg",
+  "listed": {
+   "CU": "귀칼)이노스케흑당소보루"
+  }
  },
  {
   "name": "도우마 우유브레드",
@@ -1613,7 +1670,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947205.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947205.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947205.jpg",
+  "listed": {
+   "CU": "귀칼)도우마우유브레드"
+  }
  },
  {
   "name": "네즈코의 베리샌드",
@@ -1643,7 +1703,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947243.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947243.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947243.jpg",
+  "listed": {
+   "CU": "귀칼)네즈코의베리샌드"
+  }
  },
  {
   "name": "젠이츠 크림카스테라",
@@ -1673,7 +1736,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947229.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947229.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947229.jpg",
+  "listed": {
+   "CU": "귀칼)젠이츠크림카스테라"
+  }
  },
  {
   "name": "탄지로의 회오리빵",
@@ -1703,7 +1769,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947212.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947212.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947212.jpg",
+  "listed": {
+   "CU": "귀칼)탄지로의회오리빵"
+  }
  },
  {
   "name": "피스타치오 꾸덕케이크",
@@ -1733,7 +1802,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947144.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947144.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947144.jpg",
+  "listed": {
+   "CU": "삼립)피스타치오꾸덕케"
+  }
  },
  {
   "name": "꿀고구마 아시나요",
@@ -1763,7 +1835,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947069.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947069.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947069.jpg",
+  "listed": {
+   "CU": "삼립)꿀고구마아시나요"
+  }
  },
  {
   "name": "호빵맨 쿠앤크샌드",
@@ -1793,7 +1868,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946543.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946543.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946543.jpg",
+  "listed": {
+   "CU": "삼립)호빵맨쿠앤크샌드"
+  }
  },
  {
   "name": "구운감자 블랙",
@@ -1823,7 +1901,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321221.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321221.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321221.jpg",
+  "listed": {
+   "CU": "해태)구운감자블랙24g"
+  }
  },
  {
   "name": "아이비 저당 크래커",
@@ -1853,7 +1934,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321214.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321214.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321214.jpg",
+  "listed": {
+   "CU": "해태)아이비77g"
+  }
  },
  {
   "name": "쥬얼스타 말랑젤리",
@@ -1883,7 +1967,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655592.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655592.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655592.jpg",
+  "listed": {
+   "CU": "SA)쥬얼스타말랑젤리"
+  }
  },
  {
   "name": "쥬얼스타 팝핑솜사탕",
@@ -1913,7 +2000,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655899.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655899.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655899.jpg",
+  "listed": {
+   "CU": "SA)쥬얼스타팝핑솜사탕"
+  }
  },
  {
   "name": "더블콘 솜사탕",
@@ -1943,7 +2033,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800292950098.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800292950098.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800292950098.jpg",
+  "listed": {
+   "CU": "에이블)더블콘솜사탕"
+  }
  },
  {
   "name": "오션젤리 4입",
@@ -1973,7 +2066,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409391.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409391.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409391.jpg",
+  "listed": {
+   "CU": "비달)오션젤리4입"
+  }
  },
  {
   "name": "다이노젤리 4입",
@@ -2003,7 +2099,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409384.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409384.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8413178409384.jpg",
+  "listed": {
+   "CU": "비달)다이노젤리4입"
+  }
  },
  {
   "name": "페투치니 레드키위",
@@ -2033,7 +2132,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360368549.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360368549.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360368549.jpg",
+  "listed": {
+   "CU": "스위트)페투치니레드키위"
+  }
  },
  {
   "name": "페투치니 샤인",
@@ -2063,7 +2165,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360364404.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360364404.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4901360364404.jpg",
+  "listed": {
+   "CU": "스위트)페투치니샤인"
+  }
  },
  {
   "name": "버릴스 다크 아몬드",
@@ -2093,7 +2198,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/9556247545565.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/9556247545565.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/9556247545565.jpg",
+  "listed": {
+   "CU": "키즈웰)버릴스다크아몬드"
+  }
  },
  {
   "name": "마블 시나몬메이플빵",
@@ -2123,7 +2231,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791473.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791473.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809895791473.jpg",
+  "listed": {
+   "CU": "405)마블시나몬메이플빵"
+  }
  },
  {
   "name": "킷캣 청키 피넛버터",
@@ -2153,7 +2264,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3800020417447.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3800020417447.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3800020417447.jpg",
+  "listed": {
+   "CU": "네슬레)킷캣청키피넛버터"
+  }
  },
  {
   "name": "데일리민트 레몬체리",
@@ -2183,7 +2297,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781663.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781663.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781663.jpg",
+  "listed": {
+   "CU": "PBICK)데일리민트레몬체리"
+  }
  },
  {
   "name": "데일리민트 딸기블루베리",
@@ -2213,7 +2330,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781656.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781656.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781656.jpg",
+  "listed": {
+   "CU": "PBICK)데일리민트딸기블베"
+  }
  },
  {
   "name": "먼작귀 립스틱캔디",
@@ -2243,7 +2363,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809632256470.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809632256470.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809632256470.jpg",
+  "listed": {
+   "CU": "스위트)먼작귀립스틱캔디"
+  }
  },
  {
   "name": "미각 꿀고구마 바스크치즈케이크",
@@ -2273,7 +2396,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947137.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947137.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947137.jpg",
+  "listed": {
+   "CU": "삼립)미각꿀고구마바치케"
+  }
  },
  {
   "name": "꿀고구마 보름달",
@@ -2303,7 +2429,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947014.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947014.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947014.jpg",
+  "listed": {
+   "CU": "삼립)꿀고구마보름달"
+  }
  },
  {
   "name": "허쉬 딥초코 파운드",
@@ -2333,7 +2462,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946444.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946444.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946444.jpg",
+  "listed": {
+   "CU": "삼립)허쉬딥초코파운드"
+  }
  },
  {
   "name": "오예스 빅위시케이크",
@@ -2364,7 +2496,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321252.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321252.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019321252.jpg",
+  "listed": {
+   "CU": "해태)오예스BIG케이크"
+  }
  },
  {
   "name": "몬치치 딸기우유샌드",
@@ -2394,7 +2529,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007358.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007358.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007358.jpg",
+  "listed": {
+   "CU": "서주)몬치치딸기우유샌드"
+  }
  },
  {
   "name": "산리오 요거트모나카",
@@ -2424,7 +2562,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007341.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007341.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007341.jpg",
+  "listed": {
+   "CU": "서주)산리오요거트모나카"
+  }
  },
  {
   "name": "딸기요거트 미니컵",
@@ -2454,7 +2595,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362061.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362061.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362061.jpg",
+  "listed": {
+   "CU": "라라스윗)딸기요거미니컵"
+  }
  },
  {
   "name": "바닐라빈 미니컵",
@@ -2484,7 +2628,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362016.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362016.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362016.jpg",
+  "listed": {
+   "CU": "라라스윗)바닐라빈미니컵"
+  }
  },
  {
   "name": "초콜릿 미니컵",
@@ -2514,7 +2661,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362009.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362009.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362009.jpg",
+  "listed": {
+   "CU": "라라스윗)초콜릿미니컵"
+  }
  },
  {
   "name": "파리파리 샌드",
@@ -2544,7 +2694,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4902888351747.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4902888351747.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4902888351747.jpg",
+  "listed": {
+   "CU": "모리나가)파리파리샌드"
+  }
  },
  {
   "name": "통초코 더블초코",
@@ -2574,7 +2727,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781670.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781670.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781670.jpg",
+  "listed": {
+   "CU": "알렉스)통초코더블초코"
+  }
  },
  {
   "name": "크런치 생초코바",
@@ -2604,7 +2760,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361989.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361989.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361989.jpg",
+  "listed": {
+   "CU": "라라스윗)크런치생초코바"
+  }
  },
  {
   "name": "크런치 저당말차",
@@ -2634,7 +2793,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361941.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361941.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361941.jpg",
+  "listed": {
+   "CU": "라라스윗)크런치저당말차"
+  }
  },
  {
   "name": "크런치 바닐라바",
@@ -2664,7 +2826,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361835.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361835.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361835.jpg",
+  "listed": {
+   "CU": "라라스윗)크런치바닐라바"
+  }
  },
  {
   "name": "로열저지 우유콘",
@@ -2694,7 +2859,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194495546.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194495546.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194495546.jpg",
+  "listed": {
+   "CU": "삼우)로열저지우유콘"
+  }
  },
  {
   "name": "로열저지 초코모나카",
@@ -2724,7 +2892,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494174.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494174.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494174.jpg",
+  "listed": {
+   "CU": "삼우)로열저지초코모나카"
+  }
  },
  {
   "name": "로열저지 우유모나카",
@@ -2754,7 +2925,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494167.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494167.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809194494167.jpg",
+  "listed": {
+   "CU": "삼우)로열저지우유모나카"
+  }
  },
  {
   "name": "찰떡아이스 쿠키앤크림",
@@ -2791,7 +2965,11 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062887729.jpg"
   ],
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062887729.jpg",
-  "exclusive": false
+  "exclusive": false,
+  "listed": {
+   "CU": "롯데)찰떡아이스쿠앤크",
+   "세븐일레븐": "롯데)찰떡아이스쿠키앤크림90ml"
+  }
  },
  {
   "name": "망고요거트 파인트",
@@ -2821,7 +2999,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361620.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361620.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599361620.jpg",
+  "listed": {
+   "CU": "라라스윗)망고요거파인트"
+  }
  },
  {
   "name": "바스크치즈 파인트",
@@ -2851,7 +3032,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599360517.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599360517.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599360517.jpg",
+  "listed": {
+   "CU": "라라스윗)바스크치즈파인"
+  }
  },
  {
   "name": "잉어킹 소르베",
@@ -2881,7 +3065,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933636.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933636.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933636.jpg",
+  "listed": {
+   "CU": "피치)잉어킹소르베"
+  }
  },
  {
   "name": "창백츄 메타몽바",
@@ -2911,7 +3098,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781649.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781649.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809682781649.jpg",
+  "listed": {
+   "CU": "포코피아)창백츄메타몽바"
+  }
  },
  {
   "name": "얼그레이밤콘",
@@ -2941,7 +3131,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007327.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007327.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007327.jpg",
+  "listed": {
+   "CU": "아소)얼그레이밤콘"
+  }
  },
  {
   "name": "딸기밀크티콘",
@@ -2971,7 +3164,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007310.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007310.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007310.jpg",
+  "listed": {
+   "CU": "아소)딸기밀크티콘"
+  }
  },
  {
   "name": "피카츄 소르베",
@@ -3001,7 +3197,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933544.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933544.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933544.jpg",
+  "listed": {
+   "CU": "피치)피카츄소르베"
+  }
  },
  {
   "name": "라즈베리앤쿠키바",
@@ -3031,7 +3230,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415587456299.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415587456299.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415587456299.jpg",
+  "listed": {
+   "CU": "하겐)라즈베리앤쿠키바"
+  }
  },
  {
   "name": "카라멜와플 미니컵",
@@ -3061,7 +3263,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415584314295.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415584314295.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415584314295.jpg",
+  "listed": {
+   "CU": "하겐)카라멜와플미니컵"
+  }
  },
  {
   "name": "카라멜와플 파인트",
@@ -3091,7 +3296,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583018293.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583018293.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583018293.jpg",
+  "listed": {
+   "CU": "하겐)카라멜와플파인트"
+  }
  },
  {
   "name": "카페모카 파인트",
@@ -3121,7 +3329,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583019290.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583019290.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3415583019290.jpg",
+  "listed": {
+   "CU": "하겐)카페모카파인트"
+  }
  },
  {
   "name": "메타몽 소르베",
@@ -3151,7 +3362,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933322.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933322.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933322.jpg",
+  "listed": {
+   "CU": "피치)메타몽소르베"
+  }
  },
  {
   "name": "폼폼푸린 소르베",
@@ -3181,7 +3395,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933582.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933582.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933582.jpg",
+  "listed": {
+   "CU": "피치)폼폼푸린소르베"
+  }
  },
  {
   "name": "한교동 소르베",
@@ -3211,7 +3428,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933575.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933575.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933575.jpg",
+  "listed": {
+   "CU": "피치)한교동소르베"
+  }
  },
  {
   "name": "흰둥이 소르베",
@@ -3241,7 +3461,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933179.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933179.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933179.jpg",
+  "listed": {
+   "CU": "피치)흰둥이소르베"
+  }
  },
  {
   "name": "짱구 소르베",
@@ -3271,7 +3494,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933162.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933162.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809971933162.jpg",
+  "listed": {
+   "CU": "피치)짱구소르베"
+  }
  },
  {
   "name": "미니언즈 스탬프바",
@@ -3301,7 +3527,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809402813506.jpg"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809402813506.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809402813506.jpg",
+  "listed": {
+   "CU": "스위트)미니언즈스탬프바"
+  }
  },
  {
   "name": "초코바닐라 케이크",
@@ -3331,7 +3560,10 @@
   "images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809276203908.png"
   ],
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809276203908.png"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809276203908.png",
+  "listed": {
+   "CU": "하겐)초코바닐라케이크"
+  }
  },
  {
   "name": "로아커 카카오 45g",
@@ -3369,7 +3601,11 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/0000080001263.png"
   ],
   "photo": "https://www.7-eleven.co.kr/upload/product/80001/263.1.jpg",
-  "exclusive": false
+  "exclusive": false,
+  "listed": {
+   "CU": "삼경)로아커카카오45g",
+   "세븐일레븐": "삼경)로아커카카오45g"
+  }
  },
  {
   "name": "말랑카우 딸기",
@@ -3397,7 +3633,10 @@
   "images": [
    "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg"
   ],
-  "photo": "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg"
+  "photo": "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg",
+  "listed": {
+   "세븐일레븐": "롯데)말랑카우딸기79g"
+  }
  },
  {
   "name": "말차 붕어싸만코",
@@ -3425,7 +3664,10 @@
   "images": [
    "https://ecn.edailystatic.com/data/ecn/image/2025/11/19/ecn20251119000011.551x482.0.png"
   ],
-  "photo": "https://ecn.edailystatic.com/data/ecn/image/2025/11/19/ecn20251119000011.551x482.0.png"
+  "photo": "https://ecn.edailystatic.com/data/ecn/image/2025/11/19/ecn20251119000011.551x482.0.png",
+  "listed": {
+   "세븐일레븐": "빙그레)말차붕어싸만코150ml"
+  }
  },
  {
   "name": "ORIGO 화이트초코스틱",
@@ -3453,7 +3695,10 @@
   "images": [
    "https://m.sevenstarmall.com/web/product/big/202605/637967eb40b117960303d7bed7dcca88.jpg"
   ],
-  "photo": "https://m.sevenstarmall.com/web/product/big/202605/637967eb40b117960303d7bed7dcca88.jpg"
+  "photo": "https://m.sevenstarmall.com/web/product/big/202605/637967eb40b117960303d7bed7dcca88.jpg",
+  "listed": {
+   "세븐일레븐": "글로브)ORIGO화이트초코스틱40g"
+  }
  },
  {
   "name": "쿠앤크림 미니샌드",
@@ -3481,7 +3726,10 @@
   "images": [
    "https://static.7-elevenapp.co.kr/products/images/136343.jpg?w=400&h=400"
   ],
-  "photo": "https://static.7-elevenapp.co.kr/products/images/136343.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/136343.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "글로브)쿠앤크림미니샌드80g"
+  }
  },
  {
   "name": "말랑쫀득 오란다바",
@@ -3509,7 +3757,10 @@
   "date_type": "확인",
   "id": "p0118",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/136739.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/136739.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "힘내고)말랑쫀득오란다바18g"
+  }
  },
  {
   "name": "도넛케이크 다크초콜릿",
@@ -3546,7 +3797,11 @@
   "id": "p0119",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335012.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335012.jpg",
+  "listed": {
+   "CU": "널담)도넛케이크초코",
+   "세븐일레븐": "널담)도넛케이크45g(다크초콜릿)"
+  }
  },
  {
   "name": "도넛케이크 아몬드헤이",
@@ -3583,7 +3838,11 @@
   "id": "p0120",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335005.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335005.jpg",
+  "listed": {
+   "CU": "널담)도넛케이크아몬드",
+   "세븐일레븐": "널담)도넛케이크45g(아몬드헤이"
+  }
  },
  {
   "name": "카스테라 플레인",
@@ -3620,7 +3879,11 @@
   "id": "p0121",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335029.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335029.jpg",
+  "listed": {
+   "CU": "널담)카스테라플레인",
+   "세븐일레븐": "널담)카스테라40g(플레인)"
+  }
  },
  {
   "name": "카스테라 초코",
@@ -3657,7 +3920,11 @@
   "id": "p0122",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335036.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809795335036.jpg",
+  "listed": {
+   "CU": "널담)카스테라초코",
+   "세븐일레븐": "널담)카스테라40g(초코)"
+  }
  },
  {
   "name": "우유생크림빵",
@@ -3685,7 +3952,10 @@
   "date_type": "확인",
   "id": "p0123",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/137984.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/137984.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "소화가잘되는우유)우유생크림빵1"
+  }
  },
  {
   "name": "초코생크림빵",
@@ -3713,7 +3983,10 @@
   "date_type": "확인",
   "id": "p0124",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/137985.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/137985.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "소화가잘되는우유)초코생크림빵1"
+  }
  },
  {
   "name": "누룽지팝 매콤한맛 미니",
@@ -3750,7 +4023,11 @@
   "id": "p0125",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043070331.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043070331.jpg",
+  "listed": {
+   "CU": "농심)누룽지팝매콤미니",
+   "세븐일레븐": "농심)누룽지팝매콤한맛미니60g"
+  }
  },
  {
   "name": "유러피안 치즈스틱",
@@ -3778,7 +4055,10 @@
   "date_type": "확인",
   "id": "p0126",
   "first_seen": "2026-12-24",
-  "photo": "https://pyakmi.com/storage/products/1793197825_6ae20701cd3f4.webp"
+  "photo": "https://pyakmi.com/storage/products/1793197825_6ae20701cd3f4.webp",
+  "listed": {
+   "세븐일레븐": "청우)유러피안치즈스틱85g"
+  }
  },
  {
   "name": "매콤김치호빵",
@@ -3815,7 +4095,11 @@
   "id": "p0127",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/2202000174424.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/2202000174424.jpg",
+  "listed": {
+   "CU": "삼립)26매콤김치호빵",
+   "세븐일레븐": "삼립)매콤김치호빵95g(1입)"
+  }
  },
  {
   "name": "오레오 씬즈 말차",
@@ -3857,7 +4141,12 @@
   "id": "p0128",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037100532.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037100532.jpg",
+  "listed": {
+   "CU": "동서)오레오씬즈말차84g",
+   "세븐일레븐": "동서)오레오씬즈말차84g",
+   "이마트24": "오레오)씬즈말차84g(24)"
+  }
  },
  {
   "name": "저당 블루베리 베이글",
@@ -3885,7 +4174,10 @@
   "date_type": "확인",
   "id": "p0129",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/138755.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/138755.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "널담)저당블루베리베이글130g"
+  }
  },
  {
   "name": "저당 매콤치즈갈릭 베이글",
@@ -3913,7 +4205,10 @@
   "date_type": "확인",
   "id": "p0130",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/138756.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/138756.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "널담)저당매콤치즈갈릭베이글130"
+  }
  },
  {
   "name": "블랙썬더 코코넛 하와이안",
@@ -3941,7 +4236,10 @@
   "date_type": "확인",
   "id": "p0131",
   "first_seen": "2026-12-24",
-  "photo": "https://www.napajapan.com/cdn/shop/files/Black-Thunder-Chocolate-Hawaiian-Coconut-Mini_1024x1024.jpg?v=1779366773"
+  "photo": "https://www.napajapan.com/cdn/shop/files/Black-Thunder-Chocolate-Hawaiian-Coconut-Mini_1024x1024.jpg?v=1779366773",
+  "listed": {
+   "세븐일레븐": "엔제이)블랙썬더코코넛하와이안2"
+  }
  },
  {
   "name": "바닐라빈 생크림빵",
@@ -3969,7 +4267,10 @@
   "date_type": "확인",
   "id": "p0132",
   "first_seen": "2026-12-24",
-  "photo": "https://pyakmi.com/storage/products/1795617038_6b06f10e5c2d0.webp"
+  "photo": "https://pyakmi.com/storage/products/1795617038_6b06f10e5c2d0.webp",
+  "listed": {
+   "세븐일레븐": "소화가잘되는우유)바닐라빈생크"
+  }
  },
  {
   "name": "자가비 매운카레맛",
@@ -3997,7 +4298,10 @@
   "date_type": "확인",
   "id": "p0133",
   "first_seen": "2026-12-24",
-  "photo": "https://pyakmi.com/storage/products/1795012224_6afdb680cd990.webp"
+  "photo": "https://pyakmi.com/storage/products/1795012224_6afdb680cd990.webp",
+  "listed": {
+   "세븐일레븐": "해태)자가비매운카레맛45g"
+  }
  },
  {
   "name": "미각제빵소 제주말차 브라우니",
@@ -4034,7 +4338,11 @@
   "id": "p0134",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946345.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946345.jpg",
+  "listed": {
+   "CU": "삼립)미각말차브라우니",
+   "세븐일레븐": "삼립)미각제빵소제주말차브라우"
+  }
  },
  {
   "name": "오레오 마시멜로 파티컵",
@@ -4062,7 +4370,10 @@
   "date_type": "확인",
   "id": "p0135",
   "first_seen": "2026-12-24",
-  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8801037100440.JPG"
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8801037100440.JPG",
+  "listed": {
+   "세븐일레븐": "동서)오레오마시멜로파티컵25g"
+  }
  },
  {
   "name": "카라무쵸 핫칠리 감자스틱",
@@ -4090,7 +4401,10 @@
   "date_type": "확인",
   "id": "p0136",
   "first_seen": "2026-12-24",
-  "photo": "https://product-image.kurly.com/hdims/resize/%3E1010x/quality/90/src/product/image/d26ecfd9-a2de-4495-8b0e-f874929a53bd.png"
+  "photo": "https://product-image.kurly.com/hdims/resize/%3E1010x/quality/90/src/product/image/d26ecfd9-a2de-4495-8b0e-f874929a53bd.png",
+  "listed": {
+   "세븐일레븐": "대한)카라무쵸핫칠리감자스틱35g"
+  }
  },
  {
   "name": "정통 타코호빵",
@@ -4127,7 +4441,11 @@
   "id": "p0137",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946390.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946390.jpg",
+  "listed": {
+   "CU": "삼립)정통타코호빵1입",
+   "세븐일레븐": "삼립)정통타코호빵(1입)"
+  }
  },
  {
   "name": "김치 타코호빵",
@@ -4164,7 +4482,11 @@
   "id": "p0138",
   "first_seen": "2026-12-24",
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946383.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068946383.jpg",
+  "listed": {
+   "CU": "삼립)김치타코호빵1입",
+   "세븐일레븐": "삼립)김치타코호빵(1입)"
+  }
  },
  {
   "name": "도라에몽 포켓젤리 새콤달콤",
@@ -4192,7 +4514,10 @@
   "date_type": "확인",
   "id": "p0139",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/139077.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/139077.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "SMT)도라에몽포켓젤리새콤달콤50"
+  }
  },
  {
   "name": "도라에몽 포켓젤리 사우어",
@@ -4220,7 +4545,10 @@
   "date_type": "확인",
   "id": "p0140",
   "first_seen": "2026-12-24",
-  "photo": "https://static.7-elevenapp.co.kr/products/images/139078.jpg?w=400&h=400"
+  "photo": "https://static.7-elevenapp.co.kr/products/images/139078.jpg?w=400&h=400",
+  "listed": {
+   "세븐일레븐": "SMT)도라에몽포켓젤리사우어50g"
+  }
  },
  {
   "name": "스스스 두바이샌드",
@@ -4319,7 +4647,10 @@
   "first_seen": "2026-12-29",
   "bad_images": [
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362191.jpg"
-  ]
+  ],
+  "listed": {
+   "CU": "라라스윗)트러플프레첼"
+  }
  },
  {
   "name": "허쉬 멜론 쿠키",
@@ -4349,7 +4680,10 @@
   "date_type": "확인",
   "id": "p0144",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809827252751.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809827252751.jpg",
+  "listed": {
+   "CU": "미성)허쉬멜론쿠키"
+  }
  },
  {
   "name": "레드벨벳 롤케익",
@@ -4379,7 +4713,10 @@
   "date_type": "확인",
   "id": "p0145",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg",
+  "listed": {
+   "CU": "연세)레드벨벳롤케익"
+  }
  },
  {
   "name": "원이메이의 달구마 호빵",
@@ -4409,7 +4746,10 @@
   "date_type": "확인",
   "id": "p0146",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg",
+  "listed": {
+   "CU": "405)원이메이의달구마호빵"
+  }
  },
  {
   "name": "황치즈 호빵",
@@ -4440,7 +4780,10 @@
   "id": "p0147",
   "first_seen": "2026-12-29",
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947526.jpg",
-  "shown_as": "p5119"
+  "shown_as": "p5119",
+  "listed": {
+   "CU": "삼립)황치즈호빵1입"
+  }
  },
  {
   "name": "주종 단팥 크림 소보로",
@@ -4470,7 +4813,10 @@
   "date_type": "확인",
   "id": "p0148",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947168.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947168.jpg",
+  "listed": {
+   "CU": "삼립)주종단팥크림소보로"
+  }
  },
  {
   "name": "미각 모카 브리오슈",
@@ -4500,7 +4846,10 @@
   "date_type": "확인",
   "id": "p0149",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068944549.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068944549.jpg",
+  "listed": {
+   "CU": "삼립)미각모카브리오슈"
+  }
  },
  {
   "name": "산리오 딥초코 쿠키",
@@ -4530,7 +4879,10 @@
   "date_type": "확인",
   "id": "p0150",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442172.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442172.jpg",
+  "listed": {
+   "CU": "기프트)산리오딥초코쿠키"
+  }
  },
  {
   "name": "고구마 크림 큐브빵",
@@ -4560,7 +4912,10 @@
   "date_type": "확인",
   "id": "p0151",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg",
+  "listed": {
+   "CU": "405)고구마크림큐브빵"
+  }
  },
  {
   "name": "카푸치노 커피 캔디",
@@ -4590,7 +4945,10 @@
   "date_type": "확인",
   "id": "p0152",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800314660301.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800314660301.jpg",
+  "listed": {
+   "CU": "대경)카푸치노커피캔디"
+  }
  },
  {
   "name": "레드벨벳 소금빵",
@@ -4620,6 +4978,9 @@
   "date_type": "확인",
   "id": "p0153",
   "first_seen": "2026-12-29",
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg",
+  "listed": {
+   "CU": "405)레드벨벳소금빵"
+  }
  }
 ]

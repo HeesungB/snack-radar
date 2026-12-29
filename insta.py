@@ -23,8 +23,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from apply import STORES, absorb, norm, same, similar
-from collect import KST, TODAY, load, save
+from apply import STORES, absorb, names, norm, same, similar
+from collect import CACHE, KST, TODAY, load, save
 from insta_photos import fill
 from judge import MAKERS
 
@@ -325,6 +325,7 @@ def merged(products, items):
     out = copy.deepcopy(products)
     base = list(out)
     for i in copy.deepcopy(items):
+        sold = i.pop("sold", [])
         i["sources"] = [{k: s[k] for k in ("name", "url")} for s in i["sources"]]
         if i.get("photo") and "shot" in i:
             i["photo_by"] = next(s["name"] for s in i["sources"] if s["url"] == i["shot"]["url"])
@@ -334,12 +335,36 @@ def merged(products, items):
             absorb(p, i)
             if i.get("photo") and not p.get("photo"):
                 p |= {k: i[k] for k in ("photo", "photo_by") if k in i}
-            continue
-        near = next((p["name"] for p in base if similar(i, p)), None)
-        if near:
-            i["maybe_same"] = near
-        out.append(i)
+        else:
+            near = next((p["name"] for p in base if similar(i, p)), None)
+            if near:
+                i["maybe_same"] = near
+            out.append(i)
+        for s in sold:  # 편의점 목록에서 이름이 똑같은 상품을 찾은 곳 (shelved)
+            absorb(p or i, {"stores": [s["store"]], "sources": [{"name": s["store"], "url": s["url"]}]})
+            (p or i).setdefault("listed", {}).setdefault(s["store"], s["title"])
     return out
+
+
+EXACT = 5  # 이보다 짧은 이름은 흔한 말이라 이름만으로 같다고 보지 않는다
+
+
+def shelved(items, shelves):
+    """편의점 목록(shelves 는 {편의점: 상품 목록})에 이름이 똑같은 상품이 있으면 sold 에 적는다. merged 가 파는 곳에 더한다.
+    인스타그램에서 본 이름은 밖으로 보내지 않기로 해서 Gemini 에게 묻지 않고, 받아 둔 목록과 여기서만 맞춘다."""
+    log = []
+    for store, shelf in shelves.items():
+        named = {}
+        for i in shelf:
+            named.setdefault(norm(i["title"]), i)
+        for p in items:
+            if "," in p["name"] or p["name"].endswith("종") or any(s["store"] == store for s in p.get("sold", [])):
+                continue  # 여러 상품을 묶은 이름은 그중 하나와만 같다
+            i = next((named[n] for n in sorted(names(p)) if len(n) >= EXACT and n in named), None)
+            if i:
+                p.setdefault("sold", []).append({"store": store, "title": i["title"], "url": i["url"]})
+                log.append(f"이름이 같음: {p['id']} {p['name']} = {store} {i['title']}")
+    return log
 
 
 def keep_marks(products, items):
@@ -437,6 +462,9 @@ def main():
         update(box, posts)
         keep_marks(products, box["products"])
         shots = add_photos(box["products"], products, posts, user, token)
+        shelves = CACHE / "shelves.json"  # match.py 가 조금 전에 받아 둔 편의점 목록
+        for line in shelved(box["products"], json.loads(shelves.read_text("utf-8")) if shelves.exists() else {}):
+            print(line)
         save("insta.json", box)
         save("products.json", products)
         status["인스타그램"] = {"ok": True, "checked": now, "last_ok": now, "found": len(box["products"]), "new": box["next"] - before}
