@@ -12,7 +12,7 @@ import difflib
 import json
 
 from apply import absorb, names, norm
-from collect import SHELVES, load, save
+from collect import CACHE, SHELVES, load, save
 from judge import ask
 
 BATCH = 40
@@ -51,6 +51,7 @@ def add(p, i):
     if not bundle(p):
         new |= {"aliases": [i["title"]], "price": i.get("price"), "images": [i["image"]] if i.get("image") else [],
                 "barcodes": [i["barcode"]] if real(i.get("barcode")) else []}
+        p.setdefault("listed", {})[i["store"]] = i["title"]
     absorb(p, new)
 
 
@@ -99,12 +100,14 @@ def match(products, shelves, no, ask=ask):
     """파는 곳을 더하고 기록할 글을 돌려준다. shelves 는 {편의점: 상품 목록}."""
     log, unsure = [], []
     for shelf in shelves.values():
-        # 처음 담을 때 몰랐던 바코드를, 이름이 똑같은 그 편의점 상품에서 채운다
-        titles = {i["title"]: i for i in shelf if real(i.get("barcode"))}
+        # 이름이 똑같은 그 편의점 상품에서, 그 편의점이 등록한 이름과 처음 담을 때 몰랐던 바코드를 채운다
+        titles = {i["title"]: i for i in sorted(shelf, key=lambda i: real(i.get("barcode")))}
         for p in products:
             i = next((titles[a] for a in p.get("aliases", []) if a in titles), None)
             if i and i["store"] in p["stores"] and not bundle(p):
-                p["barcodes"] = sorted({*p.get("barcodes", []), i["barcode"]})
+                p.setdefault("listed", {})[i["store"]] = i["title"]  # 재고 보기가 이 이름으로 찾는다
+                if real(i.get("barcode")):
+                    p["barcodes"] = sorted({*p.get("barcodes", []), i["barcode"]})
         sure, more = pairs(products, shelf, no)
         for p, i in sure:
             add(p, i)
@@ -146,6 +149,8 @@ def main():
         print(line)
     save("products.json", products)
     save("not_same.json", dict(sorted(no.items())))
+    CACHE.mkdir(exist_ok=True)  # 뒤에 도는 프로그램이 편의점 목록을 다시 받지 않게 잠깐 둔다. 커밋하지 않는다
+    (CACHE / "shelves.json").write_text(json.dumps(shelves, ensure_ascii=False), "utf-8")
 
 
 if __name__ == "__main__":

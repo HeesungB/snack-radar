@@ -14,12 +14,23 @@ PAGE = (ROOT / "template.html").read_text("utf-8").replace("__SYNC__", (ROOT / "
 APPS = ("CU", "GS25", "세븐일레븐", "이마트24")  # 재고 찾기를 열 수 있는 앱. 여는 주소는 template.html 의 apps 에 있다
 
 
+SHELF = re.compile(r"[^()\s]{1,8}\)(.+)")  # 편의점 목록의 "회사)이름" 모양
+
+
+def listed(p, store):
+    """그 편의점이 등록한 이름. 다른 편의점이 줄여 쓴 이름은 그 앱에서 찾아지지 않아 쓰지 않는다."""
+    name = p.get("listed", {}).get(store)
+    if not name and {s["name"] for s in p.get("sources", [])} & {"CU", "세븐일레븐", "이마트24"} == {store}:
+        name = next((a for a in p.get("aliases", []) if SHELF.match(a)), "")  # 목록을 한 곳에서만 읽었으면 그곳의 이름이다
+    m = SHELF.match(name or "")
+    return m[1] if m else name or ""
+
+
 def stock_words(p):
-    """편의점 앱마다 재고를 찾을 때 쓸 이름. 파는 곳으로 적히지 않은 편의점에서도 찾아볼 수 있게 모두 적는다. CU와 세븐일레븐은 줄여서 등록한 이름이 많아 그 이름을 먼저 쓴다."""
-    official = next((m[1] for a in p.get("aliases", []) if (m := re.match(r"[^()\s]{1,8}\)(.+)", a))), "")
+    """편의점 앱마다 재고를 찾을 때 쓸 이름. 파는 곳으로 적히지 않은 편의점에서도 찾아볼 수 있게 모두 적는다. CU와 세븐일레븐은 줄여서 등록한 이름이 많아 그 편의점의 이름을 알면 먼저 쓴다."""
     # 여러 맛을 묶은 "미니쉘 딸기, 아몬드"는 편의점마다 파는 맛이 달라 첫 낱말만 쓴다
     plain = p["name"].split()[0].rstrip(",") if "," in p["name"] else re.sub(r"\s*\d+종$", "", p["name"])
-    return {s: official or plain if s in ("CU", "세븐일레븐") else plain for s in APPS}
+    return {s: s in ("CU", "세븐일레븐") and listed(p, s) or plain for s in APPS}
 
 
 def main():

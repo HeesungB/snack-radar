@@ -184,6 +184,53 @@ class Read(unittest.TestCase):
         self.assertFalse(saved["status.json"]["인스타그램"]["ok"])
 
 
+def seen(name, **kw):
+    return {"id": "p5001", "name": name, "category": "과자", "stores": [], "aliases": [], "barcodes": [], "images": [],
+            "date": "2026-12-23", "date_type": "소개", "first_seen": "2026-12-24", "feature": "소개한 과자",
+            "sources": [{"name": "해태제과 인스타그램", "url": "https://www.instagram.com/p/1/", "posted": "2026-12-23"}], **kw}
+
+
+def shelf(*titles, store="CU"):
+    return {store: [{"store": store, "source": store, "key": f"{store}:{t}", "title": t, "url": f"https://{store}/{n}"}
+                    for n, t in enumerate(titles)]}
+
+
+class Shelved(unittest.TestCase):
+    def test_same_name_is_noted_once(self):
+        item = seen("오예스 메도빅")
+        log = insta.shelved([item], shelf("해태)오예스메도빅딸기", "해태)오예스메도빅280g"))
+        self.assertEqual(item["sold"], [{"store": "CU", "title": "해태)오예스메도빅280g", "url": "https://CU/1"}])
+        self.assertEqual((len(log), item["stores"]), (1, []))
+        self.assertEqual(insta.shelved([item], shelf("해태)오예스메도빅280g")), [])
+        insta.shelved([item], shelf("해태)오예스메도빅280g", store="이마트24"))
+        self.assertEqual([s["store"] for s in item["sold"]], ["CU", "이마트24"])
+
+    def test_only_the_very_same_name(self):
+        items = [seen("오예스 메도빅"), seen("빅콘"), seen("미니쉘 딸기, 아몬드"), seen("휘태커스 미니슬랩 2종")]
+        got = insta.shelved(items, shelf("해태)오예스메도빅딸기", "해태)오예스", "크라운)빅콘", "크라운)미니쉘딸기", "휘태커스미니슬랩"))
+        self.assertEqual((got, [i.get("sold") for i in items]), ([], [None] * 4))
+
+    def test_no_list_changes_nothing(self):
+        item = seen("오예스 메도빅")
+        self.assertEqual((insta.shelved([item], {}), insta.shelved([item], {"CU": []}), "sold" in item), ([], [], False))
+
+    def test_page_shows_the_store_and_its_own_name(self):
+        item = seen("오예스 메도빅", sold=[{"store": "CU", "title": "해태)오예스메도빅280g", "url": "https://CU/1"}])
+        before = json.dumps(item, ensure_ascii=False)
+        got = insta.merged([], [item])[0]
+        self.assertEqual((got["stores"], got["listed"], "sold" in got), (["CU"], {"CU": "해태)오예스메도빅280g"}, False))
+        self.assertIn({"name": "CU", "url": "https://CU/1"}, got["sources"])
+        self.assertEqual(json.dumps(item, ensure_ascii=False), before)
+
+    def test_joined_product_keeps_its_own_listed_name(self):
+        item = seen("오예스 메도빅", sold=[{"store": "CU", "title": "해태)오예스메도빅280g", "url": "https://CU/1"},
+                                      {"store": "이마트24", "title": "오예스)메도빅", "url": "https://이마트24/1"}])
+        mine = product("오예스 메도빅", listed={"CU": "해태)오예스메도빅"})
+        got = insta.merged([mine], [item])
+        self.assertEqual([(p["id"], p["stores"], p["listed"]) for p in got],
+                         [("p0001", ["CU", "이마트24"], {"CU": "해태)오예스메도빅", "이마트24": "오예스)메도빅"})])
+
+
 class Policy(unittest.TestCase):
     def test_gemini_programs_do_not_open_the_instagram_list(self):
         for name in ("judge.py", "match.py", "photos.py"):
