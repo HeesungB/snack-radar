@@ -4982,5 +4982,38 @@
   "listed": {
    "CU": "405)레드벨벳소금빵"
   }
+ },
+ {
+  "name": "산리오 아몬드 쿠키",
+  "maker": "기프트",
+  "category": "과자",
+  "feature": "고소한 아몬드 쿠키에 오독오독한 초코칩이 가득 들어간 과자",
+  "stores": [
+   "CU"
+  ],
+  "price": 2100,
+  "sources": [
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29121"
+   }
+  ],
+  "barcodes": [
+   "8800361442158"
+  ],
+  "images": [],
+  "aliases": [
+   "기프트)산리오아몬드쿠키"
+  ],
+  "date": "2026-12-30",
+  "date_type": "확인",
+  "id": "p0154",
+  "first_seen": "2026-12-30",
+  "listed": {
+   "CU": "기프트)산리오아몬드쿠키"
+  },
+  "bad_images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442158.png"
+  ]
  }
 ]
