@@ -1,11 +1,13 @@
 name: 신상 갱신
 on:
   schedule:
-    # GitHub 의 예약 실행은 붐비면 늦어지거나 빠진다. 여러 번 걸어 두고, 그날 이미 끝났으면 건너뛴다
-    - cron: "17 21 * * *"  # 한국 시간 아침 6시 17분
-    - cron: "47 22 * * *"  # 7시 47분
-    - cron: "23 0 * * *"   # 9시 23분
-    - cron: "37 3 * * *"   # 낮 12시 37분
+    # GitHub 의 예약 실행은 보통 4시간, 심하면 6시간 넘게 늦고 가끔 빠진다. 그래서 아침 8시 전에 끝나도록 새벽에 걸어 둔다.
+    # 하루에 두 번 갱신한다. 그날 처음 온 실행이 한 번, 낮 12시 뒤에 온 실행이 한 번 더 하고 나머지는 건너뛴다 (due.py)
+    - cron: "27 16 * * *"  # 한국 시간 새벽 1시 27분
+    - cron: "53 17 * * *"  # 새벽 2시 53분
+    - cron: "17 21 * * *"  # 아침 6시 17분. 앞의 둘이 빠진 날에 대비한다
+    - cron: "23 0 * * *"   # 9시 23분. 늦게 시작해 오후 갱신이 된다
+    - cron: "37 3 * * *"   # 낮 12시 37분. 제때 시작해도 오후 갱신이 된다
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,8 +24,9 @@ jobs:
       - id: today
         run: |
           go=true
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "\"checked\": \"$(TZ=Asia/Seoul date +%F)T" data/status.json; then
-            go=false; echo "오늘은 이미 갱신했습니다."
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            go=$(python3 due.py || echo true)  # 차례를 알 수 없으면 갱신한다
+            [ "$go" = true ] || echo "이번 차례는 이미 갱신했습니다."
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
   update:
