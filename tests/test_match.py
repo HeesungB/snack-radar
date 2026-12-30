@@ -1,11 +1,13 @@
+import io
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import collect
-from match import close, match, pairs, real
+from match import close, match, pairs, real, shelf
 
 
 def product(**kw):
@@ -84,6 +86,27 @@ class Match(unittest.TestCase):
         p = product(aliases=["빙그레)말차붕어싸만코150ml"])
         match([p], {"세븐일레븐": [goods("빙그레)말차붕어싸만코150ml", "세븐일레븐", barcode="8801111967891")]}, {}, never)
         self.assertEqual((p["stores"], p["barcodes"]), (["세븐일레븐"], ["8801111967891"]))
+
+    def test_list_is_read_once_more(self):
+        calls = []
+
+        def flaky(seen):
+            calls.append(seen)
+            if len(calls) == 1:
+                raise TimeoutError("늦음")
+            return [goods("빙그레)말차붕어")]
+        with mock.patch("time.sleep") as rest, mock.patch("builtins.print"):
+            self.assertEqual(len(shelf("CU", flaky)), 1)
+        self.assertEqual((len(calls), rest.call_count), (2, 1))
+        self.assertGreater(rest.call_args[0][0], 60)  # 서울 서버가 실패한 답을 1분 동안 그대로 돌려준다
+
+    def test_real_reason_is_kept_when_it_fails_twice(self):
+        def refused(seen):
+            raise urllib.error.HTTPError("u", 502, "Bad Gateway", {}, io.BytesIO('{"error": "TimeoutError: 7쪽이 늦음"}'.encode()))
+        with mock.patch("time.sleep"), mock.patch("builtins.print"), self.assertRaises(RuntimeError) as e:
+            shelf("세븐일레븐", refused)
+        self.assertIn("7쪽이 늦음", str(e.exception))
+        self.assertIn("502", str(e.exception))
 
     def test_close(self):
         self.assertTrue(close("찰떡아이스쿠키앤크림", "찰떡아이스쿠앤크"))

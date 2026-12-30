@@ -65,7 +65,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-      - run: python -m unittest discover -s tests
+      - run: python -m unittest discover -s tests -b  # 통과한 시험이 흉내 낸 경고가 실행 화면에 뜨지 않게 한다
       - run: python build.py
       - name: 상품 사진 주소가 페이지에 반영됐는지 확인
         run: python tests/check_photo_build.py

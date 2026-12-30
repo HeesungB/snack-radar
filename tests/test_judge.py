@@ -85,6 +85,30 @@ class Judge(unittest.TestCase):
         self.assertEqual(products, [])
 
 
+class Photo(unittest.TestCase):
+    def product(self, photo, *barcodes):
+        return {"id": "p0001", "name": "트러플 프레첼", "maker": "라라스윗", "category": "과자", "photo": photo, "barcodes": list(barcodes)}
+
+    def test_address_with_the_barcode_is_the_stores_own_photo(self):
+        self.assertTrue(judge.own(self.product("https://a.example/product/8809599362191.jpg", "8809599362191")))
+        self.assertTrue(judge.own(self.product("https://www.7-eleven.co.kr/upload/product/8801155/731632.1.jpg", "8801155731632")))
+        self.assertFalse(judge.own(self.product("https://a.example/product/8809599362191.jpg", "8800361442158")))
+        self.assertFalse(judge.own(self.product("https://8809599362191.example/storage/1795617038.webp", "8809599362191")))
+        self.assertFalse(judge.own(self.product("https://a.example/product/8809599362191.jpg")))
+
+    def test_short_name_is_explained_only_for_the_stores_own_photo(self):
+        asked = []
+
+        def ask(parts, schema):
+            asked.append(parts[0]["text"])
+            return {"same": True, "person": False, "reason": ""}
+        with mock.patch.object(judge, "picture", return_value="사진"):
+            judge.look_at(self.product("https://a.example/product/8809599362191.jpg", "8809599362191"), ask)
+            judge.look_at(self.product("https://a.example/storage/1.webp", "8809599362191"), ask)
+        self.assertIn("바코드로 올린 공식 사진", asked[0])
+        self.assertNotIn("바코드로 올린 공식 사진", asked[1])
+
+
 class Ask(unittest.TestCase):
     def test_붐비면_다른_모델로_넘어간다(self):
         used = []

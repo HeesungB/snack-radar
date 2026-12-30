@@ -17,6 +17,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import photos
@@ -206,6 +207,12 @@ def picture(p):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def own(p):
+    """사진 주소에 이 상품의 바코드가 들어 있는지. 편의점이 바로 그 상품에 붙여 올린 사진이다."""
+    digits = re.sub(r"\D", "", urllib.parse.urlparse(p["photo"]).path)
+    return any(len(b) >= 8 and b in digits for b in p.get("barcodes", []))
+
+
 def look_at(p, ask=ask):
     """사진이 이 상품의 것인지 Gemini 에게 묻는다."""
     data = picture(p)
@@ -214,6 +221,9 @@ def look_at(p, ask=ask):
     q = (f"상품 이름: {p['name']} ({p.get('maker', '회사 모름')}, {p['category']})\n"
          "이 사진이 이 상품의 사진인지 본다. 포장에 적힌 이름이나 맛이 다르거나, 로고, 광고, 다른 상품이면 "
          "same 은 false 다. 실제 사람이 상품을 들거나 곁에 있으면 person 은 true 다. 포장지에 인쇄된 모델이나 캐릭터는 사람으로 보지 않는다. reason 은 한국어로 짧게 적는다.")
+    if own(p):  # 편의점은 이름을 줄여 등록해서 "트러플프레첼" 의 포장에 "블랙트러플하몽 프레첼" 이라고 적혀 있기도 하다
+        q += ("\n이 사진은 편의점이 이 상품의 바코드로 올린 공식 사진이다. 위 상품 이름은 편의점이 줄여 적은 것이라 포장의 이름과 다를 수 있으니, "
+              "이름이나 맛이 달라 보여도 상품 포장이 찍힌 사진이면 same 은 true 다. 상품이 아니라 로고나 안내 그림뿐이면 false 다.")
     return ask([{"type": "text", "text": q}, {"type": "image", "data": data, "mime_type": "image/jpeg"}], PHOTO)
 
 

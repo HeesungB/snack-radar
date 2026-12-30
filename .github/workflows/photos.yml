@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -q -r requirements.txt
-      - run: python -m unittest discover -s tests
+      - run: python -m unittest discover -s tests -b  # 통과한 시험이 흉내 낸 경고가 실행 화면에 뜨지 않게 한다
       - run: python build.py
       - run: python tests/check_photo_build.py
       - name: 실제 상품 검색 및 이미지 응답 확인
