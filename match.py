@@ -10,6 +10,7 @@
 import concurrent.futures as cf
 import difflib
 import json
+import time
 
 from apply import absorb, names, norm
 from collect import CACHE, SHELVES, load, save
@@ -134,16 +135,32 @@ def match(products, shelves, no, ask=ask):
     return log
 
 
+def shelf(name, read, wait=70):
+    """편의점 상품 목록을 읽는다. 수십 쪽 가운데 한 쪽만 늦어도 전체가 실패하므로 한 번 더 읽어 본다.
+    서울 서버는 실패한 답을 1분 동안 그대로 돌려주므로 그보다 길게 쉰다."""
+    for last in (False, True):
+        try:
+            return read({})
+        except Exception as e:
+            why = f"{type(e).__name__}: {str(e)[:120]}"
+            if hasattr(e, "read"):  # 서울 서버가 실패했다고 답하며 적어 준 진짜 이유
+                why += " " + e.read().decode("utf-8", "ignore")[:200]
+            if last:
+                raise RuntimeError(why) from None
+            print(f"{name} 상품 목록을 다시 읽어 봄: {why}")
+            time.sleep(wait)
+
+
 def main():
     shelves = {}
     with cf.ThreadPoolExecutor(len(SHELVES)) as ex:
-        jobs = {name: ex.submit(fn, {}) for name, fn in SHELVES.items()}
+        jobs = {name: ex.submit(shelf, name, fn) for name, fn in SHELVES.items()}
         for name, job in jobs.items():
             try:
                 shelves[name] = job.result()
                 print(name, "상품", len(shelves[name]))
             except Exception as e:
-                print(f"::warning::{name} 상품 목록을 읽지 못함: {type(e).__name__}: {str(e)[:120]}")
+                print(f"::warning::{name} 상품 목록을 읽지 못함: {e}")
     products, no = load("products.json", []), load("not_same.json", {})
     for line in match(products, shelves, no):
         print(line)
