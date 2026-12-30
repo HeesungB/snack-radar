@@ -1523,6 +1523,10 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29061"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/753"
    }
   ],
   "barcodes": [
@@ -1531,12 +1535,13 @@
   "aliases": [
    "405)미나미의야호빵"
   ],
-  "date": "2026-12-22",
-  "date_type": "확인",
+  "date": "2026-12-30",
+  "date_type": "출시",
   "id": "p0050",
   "first_seen": "2026-12-22",
   "images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg"
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg",
+   "https://pyakmi.com/storage/products/1798641048_6b351598d8e0c.webp"
   ],
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947557.jpg",
   "listed": {
@@ -1556,6 +1561,10 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29060"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/753"
    }
   ],
   "barcodes": [
@@ -1564,12 +1573,13 @@
   "aliases": [
    "405)리브제나의소세지호빵"
   ],
-  "date": "2026-12-22",
-  "date_type": "확인",
+  "date": "2026-12-30",
+  "date_type": "출시",
   "id": "p0051",
   "first_seen": "2026-12-22",
   "images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg"
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg",
+   "https://pyakmi.com/storage/products/1798641048_6b351598d8e0c.webp"
   ],
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947540.jpg",
   "listed": {
@@ -4698,19 +4708,24 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29110"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/748"
    }
   ],
   "barcodes": [
    "8801753118552"
   ],
   "images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg"
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg",
+   "https://pyakmi.com/storage/products/1798641033_6b351589dedd4.webp"
   ],
   "aliases": [
    "연세)레드벨벳롤케익"
   ],
   "date": "2026-12-29",
-  "date_type": "확인",
+  "date_type": "출시",
   "id": "p0145",
   "first_seen": "2026-12-29",
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801753118552.jpg",
@@ -4731,19 +4746,24 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29103"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/753"
    }
   ],
   "barcodes": [
    "8801068947533"
   ],
   "images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg"
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg",
+   "https://pyakmi.com/storage/products/1798641048_6b351598d8e0c.webp"
   ],
   "aliases": [
    "405)원이메이의달구마호빵"
   ],
-  "date": "2026-12-29",
-  "date_type": "확인",
+  "date": "2026-12-30",
+  "date_type": "출시",
   "id": "p0146",
   "first_seen": "2026-12-29",
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947533.jpg",
@@ -4897,19 +4917,24 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29094"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/748"
    }
   ],
   "barcodes": [
    "8800348946761"
   ],
   "images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg"
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg",
+   "https://pyakmi.com/storage/products/1798641033_6b351589dedd4.webp"
   ],
   "aliases": [
    "405)고구마크림큐브빵"
   ],
   "date": "2026-12-29",
-  "date_type": "확인",
+  "date_type": "출시",
   "id": "p0151",
   "first_seen": "2026-12-29",
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800348946761.jpg",
@@ -4963,19 +4988,24 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29088"
+   },
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/748"
    }
   ],
   "barcodes": [
    "8809893310881"
   ],
   "images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg"
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg",
+   "https://pyakmi.com/storage/products/1798641033_6b351589dedd4.webp"
   ],
   "aliases": [
    "405)레드벨벳소금빵"
   ],
   "date": "2026-12-29",
-  "date_type": "확인",
+  "date_type": "출시",
   "id": "p0153",
   "first_seen": "2026-12-29",
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809893310881.jpg",
@@ -5015,5 +5045,197 @@
    "CU": "기프트)산리오아몬드쿠키"
   },
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442158.png"
+ },
+ {
+  "name": "트러플 시리즈 5종",
+  "maker": "라라스윗",
+  "category": "과자",
+  "feature": "스틱과 칩, 깡, 팝콘, 프레첼 등 다양한 식감에 트러플 풍미를 입힌 스낵 모음",
+  "stores": [
+   "CU"
+  ],
+  "exclusive": true,
+  "date": "2026-12-29",
+  "date_type": "출시",
+  "price": 1900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/751"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "라라스윗 트러플 시리즈 5종"
+  ],
+  "id": "p0155",
+  "first_seen": "2026-12-31",
+  "bad_images": [
+   "https://pyakmi.com/storage/products/1798641042_6b351592c5549.webp"
+  ]
+ },
+ {
+  "name": "스뀨샤 우유샌드",
+  "category": "디저트",
+  "feature": "딸기와 귤, 샤인머스캣 세 가지 생과일과 우유크림을 듬뿍 넣은 디저트 샌드위치",
+  "stores": [
+   "CU"
+  ],
+  "date": "2026-12-28",
+  "date_type": "출시",
+  "price": 3900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/746"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "스뀨샤우유샌드"
+  ],
+  "id": "p0156",
+  "first_seen": "2026-12-31",
+  "bad_images": [
+   "https://pyakmi.com/storage/products/1798641027_6b351583f3176.webp"
+  ]
+ },
+ {
+  "name": "베리스윗 딸기 아이스 디저트 3종",
+  "maker": "GS25",
+  "category": "아이스크림",
+  "feature": "딸기를 활용하여 찹쌀떡과 아이스바, 브륄레의 세 가지 식감으로 즐기는 디저트",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-28",
+  "date_type": "출시",
+  "price": 3900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/744"
+   }
+  ],
+  "barcodes": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1798641022_6b35157ebd34e.webp"
+  ],
+  "aliases": [],
+  "id": "p0157",
+  "first_seen": "2026-12-31",
+  "photo": "https://pyakmi.com/storage/products/1798641022_6b35157ebd34e.webp"
+ },
+ {
+  "name": "머랭롤케이크 화이트피치",
+  "maker": "GS25",
+  "category": "디저트",
+  "feature": "겉은 바삭하고 속은 쫀득한 머랭 롤케이크에 상큼한 복숭아를 더한 디저트",
+  "stores": [
+   "GS25"
+  ],
+  "date": "2026-12-28",
+  "date_type": "출시",
+  "price": 3800,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/743"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [],
+  "id": "p0158",
+  "first_seen": "2026-12-31",
+  "bad_images": [
+   "https://pyakmi.com/storage/products/1798641020_6b35157c8c48d.webp"
+  ],
+  "shown_as": "p5140"
+ },
+ {
+  "name": "옐로우 잼있지 샌드위치비스킷 2종",
+  "maker": "이마트24",
+  "category": "과자",
+  "feature": "바삭한 샌드 비스킷 속에 쫀득한 잼을 넣어 커피와 함께 즐기기 좋은 간식 과자",
+  "stores": [
+   "이마트24"
+  ],
+  "date": "2026-12-21",
+  "date_type": "출시",
+  "price": 1200,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/741"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [],
+  "id": "p0159",
+  "first_seen": "2026-12-31",
+  "bad_images": [
+   "https://pyakmi.com/storage/products/1798641014_6b3515765109a.webp"
+  ]
+ },
+ {
+  "name": "버터 한입 패스츄리",
+  "maker": "이마트24",
+  "category": "과자",
+  "feature": "풍부한 버터의 풍미와 바삭하게 부서지는 식감을 살린 한입 크기의 패스츄리 과자",
+  "stores": [
+   "이마트24"
+  ],
+  "date": "2026-12-21",
+  "date_type": "출시",
+  "price": 1200,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/741"
+   }
+  ],
+  "barcodes": [],
+  "images": [
+   "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/6926768594312.JPG"
+  ],
+  "aliases": [],
+  "id": "p0160",
+  "first_seen": "2026-12-31",
+  "bad_images": [
+   "https://pyakmi.com/storage/products/1798641014_6b3515765109a.webp"
+  ],
+  "photo": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/6926768594312.JPG"
+ },
+ {
+  "name": "딸기 머랭롤",
+  "category": "디저트",
+  "feature": "바삭한 머랭 겉면과 쫀득한 속 식감에 제철 딸기를 결합한 롤 디저트",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "date": "2026-12-30",
+  "date_type": "출시",
+  "price": 4900,
+  "sources": [
+   {
+    "name": "퍅미",
+    "url": "https://pyakmi.com/products/737"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "딸기머랭롤"
+  ],
+  "id": "p0161",
+  "first_seen": "2026-12-31",
+  "bad_images": [
+   "https://pyakmi.com/storage/products/1798641007_6b35156f4411f.webp"
+  ],
+  "shown_as": "p5146"
  }
 ]
