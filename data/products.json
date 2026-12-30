@@ -4637,7 +4637,9 @@
   "barcodes": [
    "8809599362191"
   ],
-  "images": [],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362191.jpg"
+  ],
   "aliases": [
    "라라스윗)트러플프레첼"
   ],
@@ -4645,12 +4647,10 @@
   "date_type": "확인",
   "id": "p0143",
   "first_seen": "2026-12-29",
-  "bad_images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362191.jpg"
-  ],
   "listed": {
    "CU": "라라스윗)트러플프레첼"
-  }
+  },
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809599362191.jpg"
  },
  {
   "name": "허쉬 멜론 쿠키",
@@ -5001,7 +5001,9 @@
   "barcodes": [
    "8800361442158"
   ],
-  "images": [],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442158.png"
+  ],
   "aliases": [
    "기프트)산리오아몬드쿠키"
   ],
@@ -5012,8 +5014,6 @@
   "listed": {
    "CU": "기프트)산리오아몬드쿠키"
   },
-  "bad_images": [
-   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442158.png"
-  ]
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800361442158.png"
  }
 ]
