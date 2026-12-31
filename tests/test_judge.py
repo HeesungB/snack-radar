@@ -108,6 +108,22 @@ class Photo(unittest.TestCase):
         self.assertIn("바코드로 올린 공식 사진", asked[0])
         self.assertNotIn("바코드로 올린 공식 사진", asked[1])
 
+    def test_ad_photo_that_shows_the_product_is_kept(self):
+        """2026-12-31 에 상품이 찍힌 홍보 사진 세 장이 광고라는 이유로 빠졌다."""
+        asked = []
+
+        def ask(parts, schema):
+            asked.append(parts[0]["text"])
+            return {"same": True, "person": False, "reason": ""}
+        with mock.patch.object(judge, "picture", return_value="사진"):
+            judge.look_at(self.product("https://a.example/storage/1.webp"), ask)
+        self.assertIn("홍보 사진이어도", asked[0])
+        self.assertIn("다른 상품과 함께 찍혀 있어도", asked[0])
+        self.assertIn("회사 이름은 참고용", asked[0])
+        self.assertIn("상품 없이 로고, 글자, 행사 안내뿐이면 same 은 false", asked[0])
+        self.assertIn("실제 사람이 상품을 들거나 곁에 있으면 person 은 true", asked[0])
+        self.assertNotIn("로고, 광고, 다른 상품이면", asked[0])
+
 
 class Ask(unittest.TestCase):
     def test_붐비면_다른_모델로_넘어간다(self):
