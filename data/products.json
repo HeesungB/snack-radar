@@ -5065,15 +5065,15 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1798641042_6b351592c5549.webp"
+  ],
   "aliases": [
    "라라스윗 트러플 시리즈 5종"
   ],
   "id": "p0155",
   "first_seen": "2026-12-31",
-  "bad_images": [
-   "https://pyakmi.com/storage/products/1798641042_6b351592c5549.webp"
-  ]
+  "photo": "https://pyakmi.com/storage/products/1798641042_6b351592c5549.webp"
  },
  {
   "name": "스뀨샤 우유샌드",
@@ -5092,15 +5092,15 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1798641027_6b351583f3176.webp"
+  ],
   "aliases": [
    "스뀨샤우유샌드"
   ],
   "id": "p0156",
   "first_seen": "2026-12-31",
-  "bad_images": [
-   "https://pyakmi.com/storage/products/1798641027_6b351583f3176.webp"
-  ]
+  "photo": "https://pyakmi.com/storage/products/1798641027_6b351583f3176.webp"
  },
  {
   "name": "베리스윗 딸기 아이스 디저트 3종",
@@ -5173,13 +5173,13 @@
    }
   ],
   "barcodes": [],
-  "images": [],
+  "images": [
+   "https://pyakmi.com/storage/products/1798641014_6b3515765109a.webp"
+  ],
   "aliases": [],
   "id": "p0159",
   "first_seen": "2026-12-31",
-  "bad_images": [
-   "https://pyakmi.com/storage/products/1798641014_6b3515765109a.webp"
-  ]
+  "photo": "https://pyakmi.com/storage/products/1798641014_6b3515765109a.webp"
  },
  {
   "name": "버터 한입 패스츄리",
