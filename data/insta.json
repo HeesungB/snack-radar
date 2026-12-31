@@ -4267,8 +4267,12 @@
   {
    "id": "p5148",
    "first_seen": "2026-12-30",
-   "aliases": [],
-   "barcodes": [],
+   "aliases": [
+    "구운감자 블랙"
+   ],
+   "barcodes": [
+    "8801019321221"
+   ],
    "images": [],
    "name": "구운감자 트러플",
    "category": "과자",
@@ -4285,6 +4289,13 @@
      "name": "CU 인스타그램",
      "url": "https://www.instagram.com/p/Dhj4RHHhnsi/",
      "posted": "2026-12-30"
+    }
+   ],
+   "sold": [
+    {
+     "store": "CU",
+     "title": "해태)구운감자블랙24g",
+     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29052"
     }
    ]
   },
