@@ -11,6 +11,8 @@ def main():
     page = (ROOT / "docs/index.html").read_text("utf-8")
     data = page.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0]
     rows = {p["id"]: p for p in json.loads(data)}
+    # 서버에서 확인한 사진이 없는 상품은, 같은 상품으로 묶인 인스타그램 쪽 기록에 사진이 있으면 그 사진이 먼저 쓰인다 (insta.merged)
+    borrowed = {i["photo"] for i in load("insta.json", {}).get("products", []) if i.get("photo")}
     count = 0
     for product in load("products.json", []):
         url = product.get("photo") or product.get("browser_photo")
@@ -19,7 +21,8 @@ def main():
         if not url:
             continue
         pid = product.get("shown_as", product["id"])
-        if rows.get(pid, {}).get("photo") != url:
+        shown = rows.get(pid, {}).get("photo")
+        if shown != url and (product.get("photo") or shown not in borrowed):
             raise SystemExit(f"{pid} 사진 주소가 페이지와 다릅니다.")
         if url.startswith("img/") and not (ROOT / "docs" / url).is_file():
             raise SystemExit(f"{pid} 사진 파일이 없습니다.")
