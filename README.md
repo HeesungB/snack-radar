@@ -40,3 +40,13 @@ GitHub Actions에서 **상품 사진 확인**을 수동 실행하면 `python tes
 인스타그램을 읽으려면 저장소 설정의 Secrets에 `IG_TOKEN`(접속 열쇠)과 `IG_USER_ID`(우리 인스타그램 계정 번호)를 넣습니다. 없으면 인스타그램만 건너뜁니다. 열쇠가 만료되면 그날 갱신은 끝까지 하고 마지막에 실패로 표시해 GitHub가 알림을 보냅니다.
 인스타그램 계정을 빼려면 `insta.py`의 `ACCOUNTS`에서, 글 하나를 빼려면 `data/insta.json`의 `hidden`에 글 주소를 넣습니다. 다음 갱신 때 거기서 나온 내용이 지워집니다. 사진만 빼려면 `data/insta.json`의 그 상품에서 `shot`과 `photo`를 지우고 `"no_photo": true`를 적습니다. 읽을 계정을 바꾸면 개인정보 안내 페이지(`docs/privacy.html`)도 고칩니다.
 Gemini 키는 저장소 설정의 Secrets에 `GEMINI_API_KEY` 라는 이름으로 넣습니다. 파일에는 적지 않습니다.
+
+## PR 자동 리뷰
+
+신상 갱신에 쓰는 Actions Secret `GEMINI_API_KEY`를 함께 씁니다. [Gemini Neon](https://ai.google.dev/gemini-api/docs/models/gemini-4-neon)은 [유료 등급](https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon)에서만 사용할 수 있습니다. 키가 속한 프로젝트에 Neon 사용 권한이 없으면 리뷰가 실패합니다. 신상 갱신은 기존 Flash 모델을 계속 씁니다.
+
+**Gemini Neon PR 리뷰**가 기본 브랜치에 들어가면 같은 저장소의 PR을 열거나 다시 열 때, 초안을 검토 가능 상태로 바꿀 때, 새 커밋을 올릴 때 실행됩니다. 리뷰마다 Gemini API 사용료가 발생합니다.
+
+이미 열려 있는 PR이나 외부 포크의 PR은 **Actions → Gemini Neon PR 리뷰 → Run workflow**에서 기본 브랜치를 선택하고 PR 번호를 입력합니다. 닫힌 PR과 초안은 건너뜁니다.
+
+기본 브랜치의 스크립트만 실행합니다. GitHub가 제공한 코드·설정·문서 패치 중 파일명 포함 총 8만 자 안에 들어가는 파일을 Gemini Interactions API(`gemini-4-neon`, `store: false`)로 보냅니다. `data/`, `docs/`, 인스타그램 게시글 예시가 있는 `tests/test_insta*`는 제외합니다. 다른 소스 파일에도 수집한 자료나 키를 넣지 마세요. 결과는 검토한 커밋과 파일 수를 적은 한국어 댓글 하나로 갱신합니다. 테스트 실행과 병합 승인은 별도로 합니다.
