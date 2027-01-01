@@ -168,7 +168,9 @@
   "category": "과자",
   "feature": "진한 흑당 시럽 맛을 살린 죠리퐁",
   "stores": [
-   "CU"
+   "CU",
+   "세븐일레븐",
+   "이마트24"
   ],
   "date": "2026-11-10",
   "date_type": "소개",
@@ -184,6 +186,14 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28754"
+   },
+   {
+    "name": "이마트24",
+    "url": "https://emart24.co.kr/goods/event?search=%ED%81%AC%EB%9D%BC%EC%9A%B4%29%EC%A3%A0%EB%A6%AC%ED%90%81%ED%9D%91%EB%8B%B9%EB%B0%80%ED%81%AC67g%2816%29%ED%95%9C%EC%A0%95"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=138815"
    }
   ],
   "barcodes": [
@@ -191,7 +201,9 @@
   ],
   "aliases": [
    "크라운 죠리퐁 흑당밀크",
-   "크라운)죠리퐁흑당밀크"
+   "크라운)죠리퐁흑당밀크",
+   "크라운)죠리퐁흑당밀크67g",
+   "크라운)죠리퐁흑당밀크67g(16)한정"
   ],
   "id": "p0006",
   "first_seen": "2026-12-22",
@@ -202,8 +214,11 @@
   "photo": "https://pyakmi.com/storage/products/1794670216_6af87e882f118.webp",
   "price": 1700,
   "listed": {
-   "CU": "크라운)죠리퐁흑당밀크"
-  }
+   "CU": "크라운)죠리퐁흑당밀크",
+   "이마트24": "크라운)죠리퐁흑당밀크67g(16)한정",
+   "세븐일레븐": "크라운)죠리퐁흑당밀크67g"
+  },
+  "exclusive": false
  },
  {
   "name": "프리미엄 가나 쇼콜라 립파이 K-에디션",
@@ -1334,16 +1349,23 @@
   "category": "아이스크림",
   "feature": "요거트 아이스크림에 초코 코팅과 딸기 토핑을 더함. 할인점과 온라인 판매",
   "stores": [
+   "세븐일레븐",
    "마트·온라인"
   ],
   "sources": [
    {
     "name": "퍅미",
     "url": "https://pyakmi.com/products/457"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=141963"
    }
   ],
   "barcodes": [],
-  "aliases": [],
+  "aliases": [
+   "빙그레)요맘때초코크러쉬플레인8"
+  ],
   "date": "2026-12-22",
   "date_type": "확인",
   "id": "p0044",
@@ -1351,7 +1373,11 @@
   "images": [
    "https://pyakmi.com/storage/products/1791383413_6ac6577586c2a.webp"
   ],
-  "photo": "https://pyakmi.com/storage/products/1791383413_6ac6577586c2a.webp"
+  "photo": "https://pyakmi.com/storage/products/1791383413_6ac6577586c2a.webp",
+  "exclusive": false,
+  "listed": {
+   "세븐일레븐": "빙그레)요맘때초코크러쉬플레인8"
+  }
  },
  {
   "name": "3:15pm 밀크티 베이커리 8종",
@@ -1955,20 +1981,32 @@
   "category": "과자",
   "feature": "티니핑 캐릭터 모양의 큰 젤리. 타투스티커 동봉",
   "stores": [
-   "CU"
+   "CU",
+   "세븐일레븐",
+   "이마트24"
   ],
   "price": 2000,
   "sources": [
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29048"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=139871"
+   },
+   {
+    "name": "이마트24",
+    "url": "https://emart24.co.kr/goods/event?search=SAMG%29%EC%A5%AC%EC%96%BC%EC%8A%A4%ED%83%80%EB%A7%90%EB%9E%91%EC%A0%A4%EB%A6%AC50g"
    }
   ],
   "barcodes": [
    "8800372655592"
   ],
   "aliases": [
-   "SA)쥬얼스타말랑젤리"
+   "SA)쥬얼스타말랑젤리",
+   "SAMG)쥬얼스타말랑젤리50g",
+   "SAMG)티니핑쥬얼스타말랑젤리50g"
   ],
   "date": "2026-12-22",
   "date_type": "확인",
@@ -1979,8 +2017,11 @@
   ],
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372655592.jpg",
   "listed": {
-   "CU": "SA)쥬얼스타말랑젤리"
-  }
+   "CU": "SA)쥬얼스타말랑젤리",
+   "세븐일레븐": "SAMG)티니핑쥬얼스타말랑젤리50g",
+   "이마트24": "SAMG)쥬얼스타말랑젤리50g"
+  },
+  "exclusive": false
  },
  {
   "name": "쥬얼스타 팝핑솜사탕",
@@ -2417,20 +2458,26 @@
   "category": "디저트",
   "feature": "폭신한 케이크 사이에 고구마크림을 넣은 보름달 빵",
   "stores": [
-   "CU"
+   "CU",
+   "세븐일레븐"
   ],
   "price": 2000,
   "sources": [
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29003"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=139447"
    }
   ],
   "barcodes": [
    "8801068947014"
   ],
   "aliases": [
-   "삼립)꿀고구마보름달"
+   "삼립)꿀고구마보름달",
+   "삼립)꿀고구마보름달88g"
   ],
   "date": "2026-12-22",
   "date_type": "확인",
@@ -2441,8 +2488,10 @@
   ],
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947014.jpg",
   "listed": {
-   "CU": "삼립)꿀고구마보름달"
-  }
+   "CU": "삼립)꿀고구마보름달",
+   "세븐일레븐": "삼립)꿀고구마보름달88g"
+  },
+  "exclusive": false
  },
  {
   "name": "허쉬 딥초코 파운드",
@@ -2517,20 +2566,26 @@
   "category": "아이스크림",
   "feature": "몬치치 캐릭터의 딸기우유 샌드 아이스크림",
   "stores": [
-   "CU"
+   "CU",
+   "세븐일레븐"
   ],
   "price": 3000,
   "sources": [
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29066"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=141962"
    }
   ],
   "barcodes": [
    "8801206007358"
   ],
   "aliases": [
-   "서주)몬치치딸기우유샌드"
+   "서주)몬치치딸기우유샌드",
+   "서주)몬치치의딸기우유샌드180ml"
   ],
   "date": "2026-12-22",
   "date_type": "확인",
@@ -2541,8 +2596,10 @@
   ],
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007358.jpg",
   "listed": {
-   "CU": "서주)몬치치딸기우유샌드"
-  }
+   "CU": "서주)몬치치딸기우유샌드",
+   "세븐일레븐": "서주)몬치치의딸기우유샌드180ml"
+  },
+  "exclusive": false
  },
  {
   "name": "산리오 요거트모나카",
@@ -3630,22 +3687,30 @@
    {
     "name": "세븐일레븐",
     "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=123326"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=117124"
    }
   ],
-  "barcodes": [],
+  "barcodes": [
+   "8801062013395"
+  ],
   "aliases": [
-   "롯데)말랑카우딸기79g"
+   "롯데)말랑카우딸기79g",
+   "롯데)말랑카우딸기맛(유미)79g"
   ],
   "date": "2026-12-22",
   "date_type": "확인",
   "id": "p0113",
   "first_seen": "2026-12-22",
   "images": [
-   "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg"
+   "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg",
+   "https://www.7-eleven.co.kr/upload/product/8801062/013395.1.jpg"
   ],
   "photo": "https://product-image.kurly.com/hdims/resize/%5E%3E720x%3E936/cropcenter/720x936/quality/85/src/product/image/28c40112-5581-49fb-af09-4680191429f2.jpg",
   "listed": {
-   "세븐일레븐": "롯데)말랑카우딸기79g"
+   "세븐일레븐": "롯데)말랑카우딸기맛(유미)79g"
   }
  },
  {
@@ -4005,7 +4070,8 @@
   "feature": "바삭한 누룽지에 매콤한 시즈닝을 더한 스낵",
   "stores": [
    "CU",
-   "세븐일레븐"
+   "세븐일레븐",
+   "이마트24"
   ],
   "price": 1800,
   "sources": [
@@ -4016,6 +4082,10 @@
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28665"
+   },
+   {
+    "name": "이마트24",
+    "url": "https://emart24.co.kr/goods/event?search=%EB%86%8D%EC%8B%AC%29%EB%88%84%EB%A3%BD%EC%A7%80%ED%8C%9D%EB%AF%B8%EB%8B%88%EB%A7%A4%EC%BD%A4%ED%95%9C%EB%A7%9B60g%2812%29"
    }
   ],
   "barcodes": [
@@ -4026,7 +4096,8 @@
   ],
   "aliases": [
    "농심)누룽지팝매콤미니",
-   "농심)누룽지팝매콤한맛미니60g"
+   "농심)누룽지팝매콤한맛미니60g",
+   "농심)누룽지팝미니매콤한맛60g(12)"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
@@ -4036,7 +4107,8 @@
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043070331.jpg",
   "listed": {
    "CU": "농심)누룽지팝매콤미니",
-   "세븐일레븐": "농심)누룽지팝매콤한맛미니60g"
+   "세븐일레븐": "농심)누룽지팝매콤한맛미니60g",
+   "이마트24": "농심)누룽지팝미니매콤한맛60g(12)"
   }
  },
  {
@@ -4504,21 +4576,29 @@
   "category": "과자",
   "feature": "새콤달콤한 맛을 담은 휴대가 편리한 캐릭터 젤리",
   "stores": [
-   "세븐일레븐"
+   "세븐일레븐",
+   "이마트24"
   ],
   "price": 2500,
   "sources": [
    {
     "name": "세븐일레븐",
     "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=139077"
+   },
+   {
+    "name": "이마트24",
+    "url": "https://emart24.co.kr/goods/event?search=%EC%97%90%EC%8A%A4%EC%97%A0%ED%8B%B0%29%EB%8F%84%EB%9D%BC%EC%97%90%EB%AA%BD%EC%83%88%EC%BD%A4%EB%8B%AC%EC%BD%A4%ED%8F%AC%EC%BC%93%EC%A0%A4%EB%A6%AC50g"
    }
   ],
-  "barcodes": [],
+  "barcodes": [
+   "8809535032928"
+  ],
   "images": [
    "https://static.7-elevenapp.co.kr/products/images/139077.jpg?w=400&h=400"
   ],
   "aliases": [
-   "SMT)도라에몽포켓젤리새콤달콤50"
+   "SMT)도라에몽포켓젤리새콤달콤50",
+   "에스엠티)도라에몽새콤달콤포켓젤리50g"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
@@ -4526,8 +4606,10 @@
   "first_seen": "2026-12-24",
   "photo": "https://static.7-elevenapp.co.kr/products/images/139077.jpg?w=400&h=400",
   "listed": {
-   "세븐일레븐": "SMT)도라에몽포켓젤리새콤달콤50"
-  }
+   "세븐일레븐": "SMT)도라에몽포켓젤리새콤달콤50",
+   "이마트24": "에스엠티)도라에몽새콤달콤포켓젤리50g"
+  },
+  "exclusive": false
  },
  {
   "name": "도라에몽 포켓젤리 사우어",
@@ -4535,21 +4617,29 @@
   "category": "과자",
   "feature": "새콤한 사우어 맛을 즐길 수 있는 도라에몽 포켓 젤리",
   "stores": [
-   "세븐일레븐"
+   "세븐일레븐",
+   "이마트24"
   ],
   "price": 2500,
   "sources": [
    {
     "name": "세븐일레븐",
     "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=139078"
+   },
+   {
+    "name": "이마트24",
+    "url": "https://emart24.co.kr/goods/event?search=%EC%97%90%EC%8A%A4%EC%97%A0%ED%8B%B0%29%EB%8F%84%EB%9D%BC%EC%97%90%EB%AA%BD%EC%82%AC%EC%9A%B0%EC%96%B4%ED%8F%AC%EC%BC%93%EC%A0%A4%EB%A6%AC50g"
    }
   ],
-  "barcodes": [],
+  "barcodes": [
+   "8809535032942"
+  ],
   "images": [
    "https://static.7-elevenapp.co.kr/products/images/139078.jpg?w=400&h=400"
   ],
   "aliases": [
-   "SMT)도라에몽포켓젤리사우어50g"
+   "SMT)도라에몽포켓젤리사우어50g",
+   "에스엠티)도라에몽사우어포켓젤리50g"
   ],
   "date": "2026-12-24",
   "date_type": "확인",
@@ -4557,8 +4647,10 @@
   "first_seen": "2026-12-24",
   "photo": "https://static.7-elevenapp.co.kr/products/images/139078.jpg?w=400&h=400",
   "listed": {
-   "세븐일레븐": "SMT)도라에몽포켓젤리사우어50g"
-  }
+   "세븐일레븐": "SMT)도라에몽포켓젤리사우어50g",
+   "이마트24": "에스엠티)도라에몽사우어포켓젤리50g"
+  },
+  "exclusive": false
  },
  {
   "name": "스스스 두바이샌드",
@@ -4617,17 +4709,26 @@
    {
     "name": "편의점도감",
     "url": "https://pyeondogam.com/p/2014/"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=139756"
    }
   ],
   "barcodes": [],
   "images": [
    "https://pyeondogam.com/img/p/2014.webp"
   ],
-  "aliases": [],
+  "aliases": [
+   "해태)생생감자칩시오콘부맛55g"
+  ],
   "id": "p0142",
   "first_seen": "2026-12-24",
   "price": 2000,
-  "photo": "https://pyeondogam.com/img/p/2014.webp"
+  "photo": "https://pyeondogam.com/img/p/2014.webp",
+  "listed": {
+   "세븐일레븐": "해태)생생감자칩시오콘부맛55g"
+  }
  },
  {
   "name": "트러플 프레첼",
@@ -4777,13 +4878,18 @@
   "category": "디저트",
   "feature": "노란 호빵 피 속에 풍미 진한 황치즈 커스터드를 가득 담은 호빵",
   "stores": [
-   "CU"
+   "CU",
+   "세븐일레븐"
   ],
   "price": 1900,
   "sources": [
    {
     "name": "CU",
     "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=29102"
+   },
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=141936"
    }
   ],
   "barcodes": [
@@ -4793,7 +4899,8 @@
    "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947526.jpg"
   ],
   "aliases": [
-   "삼립)황치즈호빵1입"
+   "삼립)황치즈호빵1입",
+   "삼립)황치즈호빵95g(1입)"
   ],
   "date": "2026-12-29",
   "date_type": "확인",
@@ -4802,8 +4909,10 @@
   "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068947526.jpg",
   "shown_as": "p5119",
   "listed": {
-   "CU": "삼립)황치즈호빵1입"
-  }
+   "CU": "삼립)황치즈호빵1입",
+   "세븐일레븐": "삼립)황치즈호빵95g(1입)"
+  },
+  "exclusive": false
  },
  {
   "name": "주종 단팥 크림 소보로",
@@ -5237,5 +5346,875 @@
    "https://pyakmi.com/storage/products/1798641007_6b35156f4411f.webp"
   ],
   "shown_as": "p5146"
+ },
+ {
+  "name": "뿌셔뿌셔 불고기맛",
+  "maker": "오뚜기",
+  "category": "과자",
+  "feature": "불고기맛 스프를 뿌려 먹는 라면 스낵",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 1500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=101961"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=5185"
+   }
+  ],
+  "barcodes": [
+   "8801045560038"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/8801045/560038.1.jpg",
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045560038_1.png"
+  ],
+  "aliases": [
+   "오뚜기)뿌셔뿌셔불고기맛",
+   "오뚜기)뿌셔뿌셔불고기맛90g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0162",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "오뚜기)뿌셔뿌셔불고기맛90g",
+   "CU": "오뚜기)뿌셔뿌셔불고기맛"
+  },
+  "exclusive": false,
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801045/560038.1.jpg"
+ },
+ {
+  "name": "생미쉘 마들렝",
+  "maker": "TDF",
+  "category": "디저트",
+  "feature": "프랑스 정통 베이커리 스타일 마들렌 디저트",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 3900,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=115109"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=12025"
+   }
+  ],
+  "barcodes": [
+   "3178530402353"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/3178530/402353.1.jpg",
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3178530402353.jpg"
+  ],
+  "aliases": [
+   "TDF)생미쉘마들렝175g",
+   "티디)생미쉘마들렝"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0163",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "CU": "티디)생미쉘마들렝",
+   "세븐일레븐": "TDF)생미쉘마들렝175g"
+  },
+  "exclusive": false,
+  "photo": "https://www.7-eleven.co.kr/upload/product/3178530/402353.1.jpg"
+ },
+ {
+  "name": "생미쉘 초코칩 마들렝",
+  "maker": "TDF",
+  "category": "디저트",
+  "feature": "초콜릿 칩이 들어간 부드러운 마들렌 디저트",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 3900,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=116130"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=12026"
+   }
+  ],
+  "barcodes": [
+   "3178530407938"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/3178530/407938.1.jpg",
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/3178530407938.jpg"
+  ],
+  "aliases": [
+   "TDF)생미쉘초코칩마들렝175g",
+   "티디)생미쉘초코칩마들렝"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0164",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "CU": "티디)생미쉘초코칩마들렝",
+   "세븐일레븐": "TDF)생미쉘초코칩마들렝175g"
+  },
+  "exclusive": false,
+  "photo": "https://www.7-eleven.co.kr/upload/product/3178530/407938.1.jpg"
+ },
+ {
+  "name": "팝콘 붕어싸만코",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "고소한 팝콘 풍미를 살린 붕어싸만코 아이스크림",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 2700,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=124551"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=23438"
+   }
+  ],
+  "barcodes": [
+   "8801104949477"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104949477.jpg"
+  ],
+  "aliases": [
+   "빙그레)팝콘붕어싸만코",
+   "빙그레)팝콘붕어싸만코150ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0165",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "빙그레)팝콘붕어싸만코150ml",
+   "CU": "빙그레)팝콘붕어싸만코"
+  },
+  "exclusive": false,
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104949477.jpg"
+ },
+ {
+  "name": "바삭바삭 크런키 모나카",
+  "maker": "롯데웰푸드",
+  "category": "아이스크림",
+  "feature": "바삭한 식감을 강조한 크런키 모나카 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=128543"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "롯데)바삭바삭크런키모나카150ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0166",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "롯데)바삭바삭크런키모나카150ml"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/128543.jpg?w=400&h=400"
+ },
+ {
+  "name": "투게더 스트로베리",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "딸기 맛을 시원하게 즐길 수 있는 투게더 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 9800,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=133665"
+   }
+  ],
+  "barcodes": [
+   "8801104142380"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/8801104/142380.1.jpg"
+  ],
+  "aliases": [
+   "빙그레)투게더스트로베리710ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0167",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "빙그레)투게더스트로베리710ml"
+  },
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/142380.1.jpg"
+ },
+ {
+  "name": "이나피 러브 믹스",
+  "maker": "PB",
+  "category": "과자",
+  "feature": "이나피 러브 믹스로 달콤하게 즐길 수 있는 간식 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=133886"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "PB)이나피러브믹스72g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0168",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "PB)이나피러브믹스72g"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/133886.jpg?w=400&h=400"
+ },
+ {
+  "name": "돼지바 빵",
+  "maker": "롯데웰푸드",
+  "category": "아이스크림",
+  "feature": "돼지바의 달콤한 맛을 시원하게 즐기는 샌드 아이스크림",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=135381"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27041"
+   }
+  ],
+  "barcodes": [],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259030676_1.png"
+  ],
+  "aliases": [
+   "롯데)돼지바빵",
+   "롯데)돼지바빵140ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0169",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "롯데)돼지바빵140ml",
+   "CU": "롯데)돼지바빵"
+  },
+  "exclusive": false,
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259030676_1.png"
+ },
+ {
+  "name": "요맘때 초코크러쉬 딸기",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "초코 크러쉬를 곁들인 딸기 요거트 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2200,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=136345"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "빙그레)요맘때초코크러쉬딸기70m"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0170",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "빙그레)요맘때초코크러쉬딸기70m"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136345.jpg?w=400&h=400"
+ },
+ {
+  "name": "헌터스 트러플 포테이토칩",
+  "maker": "삼경",
+  "category": "과자",
+  "feature": "트러플 향을 입힌 바삭한 감자칩 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 3500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=136539"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "삼경)헌터스트러플포테이토칩40g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0171",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "삼경)헌터스트러플포테이토칩40g"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136539.jpg?w=400&h=400"
+ },
+ {
+  "name": "꼬깔콘 버터구이오징어맛",
+  "maker": "롯데웰푸드",
+  "category": "과자",
+  "feature": "고소한 버터구이오징어 맛을 낸 옥수수 스낵 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 1700,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=136922"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "롯데)꼬깔콘버터구이오징어맛67g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0172",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "롯데)꼬깔콘버터구이오징어맛67g"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136922.jpg?w=400&h=400"
+ },
+ {
+  "name": "포테토칩 버터갈릭새우맛",
+  "maker": "농심",
+  "category": "과자",
+  "feature": "풍미 가득한 버터갈릭과 새우 맛을 더한 감자칩 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 1800,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=137472"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "농심)포테토칩버터갈릭새우맛55g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0173",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "농심)포테토칩버터갈릭새우맛55g"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137472.jpg?w=400&h=400"
+ },
+ {
+  "name": "빅콘 캔털루프멜론",
+  "maker": "크라운",
+  "category": "과자",
+  "feature": "달콤한 캔털루프멜론 맛을 입힌 바삭한 콘스낵 과자",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 1700,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=137569"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28031"
+   }
+  ],
+  "barcodes": [
+   "8801111965231"
+  ],
+  "images": [
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111965231.jpg"
+  ],
+  "aliases": [
+   "크라운)빅콘캔털루프멜론",
+   "크라운)빅콘캔털루프멜론60g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0174",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "크라운)빅콘캔털루프멜론60g",
+   "CU": "크라운)빅콘캔털루프멜론"
+  },
+  "exclusive": false,
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111965231.jpg"
+ },
+ {
+  "name": "찰떡아이스 IN 우주떡집",
+  "maker": "롯데웰푸드",
+  "category": "아이스크림",
+  "feature": "우주떡집과 협업해 선보인 찰떡 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=137698"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "롯데)찰떡아이스IN우주떡집90ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0175",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "롯데)찰떡아이스IN우주떡집90ml"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137698.jpg?w=400&h=400"
+ },
+ {
+  "name": "씨지브이 팝콘 바질어니언맛",
+  "maker": "CGV",
+  "category": "과자",
+  "feature": "바질과 어니언 향이 어우러진 바삭한 팝콘 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=137922"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "CGV)씨지브이팝콘바질어니언맛50"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0176",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "CGV)씨지브이팝콘바질어니언맛50"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137922.jpg?w=400&h=400"
+ },
+ {
+  "name": "포켓몬스터 초코칩쿠키 2탄",
+  "maker": "대산",
+  "category": "과자",
+  "feature": "달콤한 초콜릿 칩이 쏙쏙 박힌 포켓몬스터 쿠키 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2200,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=138225"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "대산)포켓몬스터초코칩쿠키(2탄)"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0177",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "대산)포켓몬스터초코칩쿠키(2탄)"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/138225.jpg?w=400&h=400"
+ },
+ {
+  "name": "생생감자칩 감자전맛",
+  "maker": "해태",
+  "category": "과자",
+  "feature": "고소하고 담백한 감자전 특유의 풍미를 살린 생감자칩 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=138559"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "해태)생생감자칩감자전맛80g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0178",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "해태)생생감자칩감자전맛80g"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/138559.jpg?w=400&h=400"
+ },
+ {
+  "name": "블랙트러플 감자크래커",
+  "maker": "에이트",
+  "category": "과자",
+  "feature": "그윽한 블랙트러플의 맛과 향을 더한 바삭한 감자 크래커 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=139256"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "에이트)블랙트러플감자크래커88g"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0179",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "에이트)블랙트러플감자크래커88g"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/139256.jpg?w=400&h=400"
+ },
+ {
+  "name": "산리오 자몽 요거트 모나카",
+  "maker": "서주",
+  "category": "아이스크림",
+  "feature": "상큼한 자몽 요거트 맛을 담은 모나카 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 3000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=141961"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "서주)산리오자몽요거트모나카140"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0180",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "서주)산리오자몽요거트모나카140"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/141961.jpg?w=400&h=400",
+  "shown_as": "p5124"
+ },
+ {
+  "name": "구구콘",
+  "maker": "롯데웰푸드",
+  "category": "아이스크림",
+  "feature": "160ml 용량의 롯데 구구콘 아이스크림",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=150955"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=416"
+   }
+  ],
+  "barcodes": [
+   "8801118250606"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/8801118/250606.1.jpg",
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801118250606.jpg"
+  ],
+  "aliases": [
+   "롯데)구구콘",
+   "롯데)구구콘160ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0181",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "CU": "롯데)구구콘",
+   "세븐일레븐": "롯데)구구콘160ml"
+  },
+  "exclusive": false,
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801118/250606.1.jpg"
+ },
+ {
+  "name": "엔초바",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "초콜릿 코팅 속 진한 달콤함을 즐기는 바 아이스크림",
+  "stores": [
+   "CU",
+   "세븐일레븐"
+  ],
+  "price": 2200,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=211081"
+   },
+   {
+    "name": "CU",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=18539"
+   }
+  ],
+  "barcodes": [
+   "8801104301169"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/8801104/301169.1.jpg",
+   "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104301169.jpg"
+  ],
+  "aliases": [
+   "빙그레)엔초바",
+   "빙그레)엔초바85ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0182",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "CU": "빙그레)엔초바",
+   "세븐일레븐": "빙그레)엔초바85ml"
+  },
+  "exclusive": false,
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/301169.1.jpg"
+ },
+ {
+  "name": "토마토마",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "달콤하고 시원한 토마토 맛의 빙그레 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2200,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=211190"
+   }
+  ],
+  "barcodes": [
+   "8809713220888"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/8809713/220888.1.jpg"
+  ],
+  "aliases": [
+   "빙그레)토마토마120ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0183",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "빙그레)토마토마120ml"
+  },
+  "photo": "https://www.7-eleven.co.kr/upload/product/8809713/220888.1.jpg"
+ },
+ {
+  "name": "흑당 아이스바",
+  "maker": "제이스",
+  "category": "아이스크림",
+  "feature": "달콤한 흑당 풍미를 살린 제이스의 바 아이스크림",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 2500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=211494"
+   }
+  ],
+  "barcodes": [
+   "4710122204960"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/4710122/204960.1.jpg"
+  ],
+  "aliases": [
+   "제이스)흑당아이스바80ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0184",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "제이스)흑당아이스바80ml"
+  },
+  "photo": "https://www.7-eleven.co.kr/upload/product/4710122/204960.1.jpg"
+ },
+ {
+  "name": "쿠앤크 피스타치오",
+  "maker": "빙그레",
+  "category": "아이스크림",
+  "feature": "쿠앤크 아이스크림에 고소한 피스타치오 맛을 더한 바",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 1500,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=211547"
+   }
+  ],
+  "barcodes": [
+   "8801104668897"
+  ],
+  "images": [
+   "https://www.7-eleven.co.kr/upload/product/8801104/668897.1.jpg"
+  ],
+  "aliases": [
+   "빙그레)쿠앤크피스타치오70ml"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0185",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "빙그레)쿠앤크피스타치오70ml"
+  },
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/668897.1.jpg"
+ },
+ {
+  "name": "랑그드샤 화이트초코 8입",
+  "maker": "7P",
+  "category": "과자",
+  "feature": "달콤한 화이트 초콜릿을 샌드한 부드러운 랑그드샤 쿠키 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 4000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=601328"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "7P)랑그드샤화이트초코8입"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0186",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "7P)랑그드샤화이트초코8입"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/601328.jpg?w=400&h=400"
+ },
+ {
+  "name": "랑그드샤 초코 8입",
+  "maker": "7P",
+  "category": "과자",
+  "feature": "달콤한 초콜릿을 샌드한 8개입 랑그드샤 과자",
+  "stores": [
+   "세븐일레븐"
+  ],
+  "price": 4000,
+  "sources": [
+   {
+    "name": "세븐일레븐",
+    "url": "https://www.7-eleven.co.kr/product/presentView.asp?pCd=601329"
+   }
+  ],
+  "barcodes": [],
+  "images": [],
+  "aliases": [
+   "7P)랑그드샤초코8입"
+  ],
+  "date": "2027-01-02",
+  "date_type": "확인",
+  "id": "p0187",
+  "first_seen": "2027-01-02",
+  "listed": {
+   "세븐일레븐": "7P)랑그드샤초코8입"
+  },
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/601329.jpg?w=400&h=400"
  }
 ]
