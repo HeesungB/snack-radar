@@ -1,0 +1,40 @@
+name: 신상 확인 답글 반영
+on:
+  issue_comment:
+    types: [created, edited]
+  workflow_dispatch:  # 직접 돌리면 아직 알리지 않은 상품을 바로 이슈로 물어본다
+permissions:
+  contents: write
+  issues: write
+jobs:
+  answer:
+    # 답글의 내용은 여기서 쓰지 않는다. fresh.py 가 저장소 주인이 쓴 답글만 골라 읽는다
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.issue.pull_request && github.event.issue.user.login == 'github-actions[bot]'
+      && github.event.comment.author_association == 'OWNER')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: daily  # 신상 갱신과 동시에 파일을 고치지 않는다
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements.txt
+      - run: python fresh.py
+      - run: python build.py
+      - run: python tests/check_photo_build.py
+      - name: 바뀐 내용 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet && exit 0
+          git commit -q -m "신상 확인 답글 반영 $(TZ=Asia/Seoul date +%F)"
+          git push
+      - run: python fresh.py --report

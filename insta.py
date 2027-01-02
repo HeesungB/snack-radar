@@ -33,6 +33,7 @@ DAYS, POSTS = 30, 50  # 처음 읽을 때 담는 기간과 계정마다 읽는 �
 PAGES = 6  # 사진 주소를 새로 받으려고 지난 글을 찾을 때 넘겨 보는 쪽 수
 MEDIA = "caption,permalink,timestamp,media_type,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}"
 FIRST_ID = 5001  # products.json 의 번호와 겹치지 않게 뒤쪽 번호를 쓴다
+SINCE = "2027-01-01"  # 이날부터 담은 상품은 새로 나왔다는 말이 있는 글에서 왔는지 함께 적는다 (fresh.py)
 TOO_DEAR = 20000  # 이보다 비싼 것은 선물 세트나 예약 상품이다
 
 # 이름만 보고 회사와 분류를 알 수 있는 상품들
@@ -176,6 +177,7 @@ def store(words, posted, where):
     out = []
     album = re.search(r"신상 앨범|주차 이마트24 신상", words)
     only = re.search(r"오직 CU에서만|단독", words) if where == "CU" else None
+    new = album or re.search(r"신상|신제품|신메뉴|출시|\bNEW\b|새로\s*나|새롭게", words, re.I)
     for line in words.split("\n"):
         if album and "📍" in line:
             raw, _, tail = line.split("📍")[1].partition(" / ")
@@ -187,7 +189,7 @@ def store(words, posted, where):
             if m and price <= TOO_DEAR:
                 raw = line.strip()[m.start(1):m.end(1)]
                 out.append(found(raw, words, posted, line, [where], bool(only) or f"{where} 단독" in line, price))
-    return out
+    return out if new else [{**g, "weak": True} for g in out if g]
 
 
 GENERIC = r"신상|신제품|이벤트|협찬|체험단|출시|제과|추천|스타그램|세일|캘린더|한정|콜라보|에디션$"
@@ -303,9 +305,11 @@ def update(box, posts, today=TODAY):
     items[:] = [p for p in items if p["sources"]]
     fresh = [(day(post), a, post) for a, got in posts.items() for post in got
              if (today - day(post)).days <= DAYS and post["permalink"] not in hidden]
+    told, quiet = set(), set()  # 새로 나왔다는 말이 있는 글에서 본 상품과, 그런 말이 없는 글에서 본 상품
     for posted, a, post in sorted(fresh, key=lambda f: (f[0], f[2]["permalink"])):
         for new in pick(a, post):
             new["sources"][0]["posted"] = posted.isoformat()
+            weak = new.pop("weak", False)
             old = next((p for p in items if twin(new, p)), None)
             if old:
                 absorb(old, new)
@@ -317,6 +321,10 @@ def update(box, posts, today=TODAY):
                 new = {"id": f"p{box['next']:04d}", "first_seen": today.isoformat(), "aliases": [], "barcodes": [], "images": [], **new}
                 box["next"] += 1
                 items.append(new)
+            (quiet if weak else told).add((old or new)["id"])
+    for p in items:
+        if p["first_seen"] >= SINCE and p["id"] in told | quiet and p.get("weak") is not False:
+            p["weak"] = p["id"] not in told  # 한 번이라도 새로 나왔다고 했으면 그 글이 밀려난 뒤에도 그대로 둔다
     return box
 
 

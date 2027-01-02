@@ -45,7 +45,7 @@ DECISIONS = {"type": "object", "required": ["decisions"], "properties": {"decisi
         "date": TEXT, "date_type": {"type": "string", "enum": ["출시", "소개"]},
         "price": {"type": "integer"},
         "different_from": {"type": "array", "items": TEXT},
-        "maybe_same": TEXT, "reason": TEXT}}}}}
+        "maybe_same": TEXT, "old_hint": TEXT, "reason": TEXT}}}}}
 PHOTO = {"type": "object", "required": ["same", "person", "reason"], "properties": {
     "same": {"type": "boolean"}, "person": {"type": "boolean"}, "reason": TEXT}}
 
@@ -138,7 +138,7 @@ def clean(d, inbox):
     if not (m and d.get("date_type") and any((int(m[1]), int(m[2])) in full or int(m[2]) in days for full, days in found)):
         d.pop("date", None)
         d.pop("date_type", None)
-    for k in ("name", "feature", "maker"):
+    for k in ("name", "feature", "maker", "old_hint"):
         if d.get(k):
             d[k] = re.sub(r"\s*[·—–→]\s*", ", ", re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", "", d[k])).strip().rstrip(".")
     if d.get("maker"):

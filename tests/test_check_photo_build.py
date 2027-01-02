@@ -43,6 +43,10 @@ class Check(unittest.TestCase):
     def test_confirmed_photo_on_the_page_passes(self):
         self.run_check(product(photo=OTHER), OTHER)
 
+    def test_product_waiting_for_an_answer_must_not_be_on_the_page(self):
+        with self.assertRaises(SystemExit):
+            self.run_check(product(photo=OTHER, fresh="wait"), OTHER)
+
     def test_confirmed_photo_missing_from_the_page_fails(self):
         with self.assertRaises(SystemExit):
             self.run_check(product(photo=OTHER), STORE, [seen_on_instagram(photo=STORE)])
