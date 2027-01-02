@@ -34,7 +34,7 @@ NO_REUSE = re.compile(r"재판매|DB\s*금지|무단\s*(사용|복제)")
 IMG = ROOT / "docs" / "img"
 SIZE = 400  # 앨범형에서 200 정도로 보이므로 두 배로 저장한다
 NO_FETCH = ("https://www.7-eleven.co.kr/", "https://www.orionworld.com/", SEVEN_IMAGES)
-PAGE = "https://heesungb.github.io/"  # 외부 이미지에 브라우저가 보내는 출처
+PAGE = "https://snack-radar-seoul.vercel.app/"  # 외부 이미지에 브라우저가 보내는 출처
 
 
 NOT_PRODUCT = re.compile(r"logo|banner|/ico|icon|reporter|/member/|/btn/|\.svg|\.gif", re.I)

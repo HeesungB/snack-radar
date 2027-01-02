@@ -369,7 +369,7 @@ function draw(keep){
 
 // 관심 표시는 모두가 목록 하나를 함께 쓴다. 기기에는 IndexedDB 에 둔다. localStorage 와 달리 탭 여러 개가 함께 고쳐도 하나씩 차례로 처리된다
 const LIST='snack-radar-shared-list-00000001'; // api/marks.py 의 SHARED 와 같아야 한다
-const API='https://snack-radar-seoul.vercel.app/api/marks';
+const HOME='https://snack-radar-seoul.vercel.app/',API=HOME+'api/marks',OLD='https://heesungb.github.io/';
 const db=new Promise((ok,no)=>{const r=indexedDB.open('snack',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 db.catch(()=>{});
 const tell='BroadcastChannel'in window?new BroadcastChannel('snack'):null;
@@ -380,7 +380,8 @@ async function edit(f){const d=await db;return new Promise((ok,no)=>{ // f 는 h
  t.onerror=t.onabort=()=>no(t.error)})}
 const again=()=>{const was=JSON.stringify(mark);return edit().catch(()=>{}).then(()=>{if(!link)mark=read('mark')||{};if(JSON.stringify(mark)!==was)draw(true)})};
 // 처음 온 기기나 전에 따로 쓰던 기기는 눌러 둔 표시를 가지고 함께 쓰는 목록에 들어온다
-const enter=()=>edit(h=>{if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw(true)});
+const enter=()=>edit(h=>{if(!h.s&&came){h.s=Sync.start(LIST,came.dev,{});h.s.seq=came.seq}
+ if(!h.s||h.s.code!==LIST)h.s=Sync.start(LIST,random(9),h.s?Sync.view(h.s):read('mark')||{})}).catch(()=>{}).then(()=>{draw(true)});
 const random=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_');
 let later,fails=0,busy=false;
 const send=()=>{const body=JSON.stringify(Sync.ask(link,Date.now()));return fetch(API,{method:'POST',body,keepalive:body.length<60000,signal:AbortSignal.timeout(10000)})};
@@ -403,8 +404,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)match();el
 // 보고 있는 동안에는 30초마다 다른 사람이 누른 것을 받는다. 5분 동안 만지지 않으면 쉰다
 let touched=Date.now();for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,()=>{touched=Date.now()},{passive:true});
 setInterval(()=>{if(!document.hidden&&Date.now()-touched<300000&&!fails)match()},30000);
-if(location.hash.startsWith('#list='))history.replaceState(null,'',location.pathname+location.search);
-draw();enter().then(match);
+// 2027년 1월에 주소를 옮겼다. 옛 주소는 못 보낸 표시를 다 보낸 뒤 기기 번호를 들려 새 주소로 보낸다. 그래야 내 후기를 계속 고칠 수 있다
+// 남이 만든 링크로 기기 번호가 바뀌지 않게, 옛 주소에서 넘어온 것만 받고 이 기기에 번호가 이미 있으면 쓰지 않는다
+let came=null;
+if(location.hash.startsWith('#from=')&&document.referrer===OLD)try{const[dev,seq,tab,view]=JSON.parse(decodeURIComponent(location.hash.slice(6)));
+ if(/^[\w-]{8,16}$/.test(dev)&&Number.isSafeInteger(seq)&&seq>=0)came={dev,seq};
+ if(memo.get('tab')===null&&tabs.some(t=>t[0]===tab)){S.tab=tab;memo.set('tab',tab)}
+ if(memo.get('view')===null&&['list','album'].includes(view)){S.view=view;memo.set('view',view)}}catch{}
+async function leave(){if(location.origin+'/'!==OLD||link&&(fails||Sync.left(link)))return;
+ try{if(!(await fetch(HOME,{method:'HEAD',signal:AbortSignal.timeout(5000)})).ok)return}catch{return} // 새 주소가 열리지 않으면 여기서 그대로 쓴다
+ location.replace(HOME+(link?'#from='+encodeURIComponent(JSON.stringify([link.dev,link.seq,memo.get('tab'),memo.get('view')])):''))}
+if(/^#(list|from)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+draw();enter().then(match).then(leave);
 </script>
 </body>
 </html>

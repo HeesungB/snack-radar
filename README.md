@@ -1,7 +1,7 @@
 # 신상 과자 모음
 
 편의점과 과자 회사의 신상 과자, 디저트, 아이스크림을 매일 아침과 오후에 모아 한 페이지로 보여 줍니다.
-페이지 주소는 https://heesungb.github.io/snack-radar/ 입니다.
+페이지 주소는 https://snack-radar-seoul.vercel.app 입니다. 전에 쓰던 https://heesungb.github.io/snack-radar/ 로 들어오면 새 주소로 보냅니다.
 
 GitHub Actions(`.github/workflows/daily.yml`)가 하루에 두 번, 아침 8시 전과 오후에 아래 순서로 돌립니다. 예약 실행은 보통 4시간쯤 늦고 가끔 빠지므로 새벽 1시 27분, 2시 53분, 6시 17분, 9시 23분, 12시 37분에 걸어 두었습니다. 그날 처음 온 실행이 한 번 갱신하고, 낮 12시 뒤에 온 실행이 한 번 더 갱신해 아침에 올라온 소식을 담습니다. 나머지는 건너뜁니다(`due.py`).
 
@@ -33,7 +33,15 @@ GitHub Actions에서 **상품 사진 확인**을 수동 실행하면 `python tes
 - `api/marks.py` 서버 쪽 규칙. 누가 이기는지 정하는 순서가 맨 위에 적혀 있습니다. 저장 공간은 Vercel에 연결한 Upstash Redis입니다.
 - `node tests/sync_sim.mjs` 가상의 기기들로 충돌과 끊김을 시험합니다. `redis-server`가 있어야 합니다. 두 규칙 중 하나라도 고치면 꼭 돌려 봅니다.
 
-`api` 폴더나 `collect.py`를 고치면 Vercel 서울 서버에도 다시 올려야 합니다.
+## Vercel
+
+Vercel 프로젝트 `snack-radar-seoul` 하나가 페이지(`docs`)와 서울 서버(`api`)를 함께 맡습니다. Vercel에 이 저장소를 이어 두면 `main`에 올라온 변경이 저절로 올라갑니다. 다른 브랜치는 올리지 않습니다(`vercel.json`). 시험용 페이지도 진짜 관심 표시와 후기를 고치게 되기 때문입니다. 올라가는 파일은 `.vercelignore`에서 정합니다.
+
+비공개 저장소이고 Vercel 무료 요금제이면 [계정 주인이 쓴 변경만](https://vercel.com/docs/git) 올라갑니다. 그래서 자동 갱신은 쓴 사람을 저장소 주인으로 적습니다.
+
+`api/posts.py`는 저장소 대신 함께 올라온 `data/seen.json`을 읽습니다. 갱신이 끝날 때마다 새로 올라가므로 언제나 지난번 갱신까지의 내용입니다.
+
+옛 주소에서 온 사람에게는 못 보낸 표시를 먼저 서버에 보낸 뒤 기기 번호를 새 주소로 넘겨 줍니다(`template.html`의 `leave`). 저장소를 비공개로 바꾸면 옛 주소는 열리지 않습니다.
 
 `apply.py`는 중복을 거르는 규칙이고, `TASK.md`는 Claude에게 직접 정리를 맡길 때 쓰는 지시서입니다.
 

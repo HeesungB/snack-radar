@@ -2,3 +2,7 @@
 !/api
 !/collect.py
 !/vercel.json
+!/docs
+!/data
+/data/*
+!/data/seen.json

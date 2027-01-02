@@ -34,6 +34,11 @@ class Marks(unittest.TestCase):
         self.assertNotIn("203.0.113.7", json.dumps(sent))
         self.assertEqual(head["Access-Control-Allow-Origin"], "https://heesungb.github.io")
 
+    def test_새_주소와_옛_주소에서_온_요청을_받는다(self):
+        for origin in ("https://snack-radar-seoul.vercel.app", "https://heesungb.github.io"):
+            code, _, head = ask(OK, origin)
+            self.assertEqual((code, head["Access-Control-Allow-Origin"]), (200, origin))
+
     def test_다른_곳에서_온_요청은_막는다(self):
         for origin in ("", "https://example.com", "https://heesungb.github.io.example.com"):
             code, sent, head = ask(OK, origin)

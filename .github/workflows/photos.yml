@@ -63,6 +63,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: 사진 주소 반영
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
         run: |
           git diff --quiet -- data/products.json && exit 0
           python build.py
@@ -70,5 +73,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/products.json docs/index.html
-          git commit -m "편의점 상품 사진 보충"
+          # 비공개 저장소에서는 저장소 주인이 쓴 변경만 Vercel 에 올라간다. 그래서 쓴 사람은 주인, 저장한 것은 로봇으로 적는다
+          git commit --author "$OWNER <$OWNER_ID+$OWNER@users.noreply.github.com>" -m "편의점 상품 사진 보충"
           git push
