@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write  # 신상인지 근거가 약한 상품을 이슈로 물어본다 (fresh.py)
 concurrency: daily
 jobs:
   check:
@@ -68,6 +69,10 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      - name: 신상 확인 답글을 반영하고, 근거가 약한 상품 가려내기
+        run: python fresh.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python -m unittest discover -s tests -b  # 통과한 시험이 흉내 낸 경고가 실행 화면에 뜨지 않게 한다
       - run: python build.py
       - name: 상품 사진 주소가 페이지에 반영됐는지 확인
@@ -80,5 +85,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "신상 갱신 $(TZ=Asia/Seoul date +%F)"
           git push
+      - name: 근거가 약한 상품을 이슈로 물어보기
+        run: python fresh.py --report
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: 인스타그램 접속 열쇠 확인  # 다른 내용은 이미 올렸고, 실패로 끝내 알림만 보낸다
         run: python insta.py --check

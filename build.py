@@ -6,6 +6,7 @@ import json
 import re
 
 from collect import KST, ROOT, load
+from fresh import HIDDEN
 from insta import merged
 
 PAGE = (ROOT / "template.html").read_text("utf-8").replace("__SYNC__", (ROOT / "sync.js").read_text("utf-8"))
@@ -36,6 +37,7 @@ def stock_words(p):
 def main():
     status = load("status.json", {})
     products = merged(load("products.json", []), load("insta.json", {}).get("products", []))
+    products = [p for p in products if p.get("fresh") not in HIDDEN]  # 신상인지 확인을 기다리거나 신상이 아닌 상품
     for p in products:
         if not p.get("photo") and p.get("browser_photo") and p["browser_photo"] not in p.get("bad_images", []):
             p["photo"] = p["browser_photo"]  # 이미지가 열리지 않으면 화면이 회사명으로 대체한다.

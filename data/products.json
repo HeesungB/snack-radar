@@ -5387,7 +5387,9 @@
    "CU": "오뚜기)뿌셔뿌셔불고기맛"
   },
   "exclusive": false,
-  "photo": "https://www.7-eleven.co.kr/upload/product/8801045/560038.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801045/560038.1.jpg",
+  "fresh": "old",
+  "fresh_why": "CU 등록 번호가 5185번 (요즘 신상은 29121번 근처)"
  },
  {
   "name": "생미쉘 마들렝",
@@ -5429,7 +5431,9 @@
    "세븐일레븐": "TDF)생미쉘마들렝175g"
   },
   "exclusive": false,
-  "photo": "https://www.7-eleven.co.kr/upload/product/3178530/402353.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/3178530/402353.1.jpg",
+  "fresh": "old",
+  "fresh_why": "CU 등록 번호가 12025번 (요즘 신상은 29121번 근처)"
  },
  {
   "name": "생미쉘 초코칩 마들렝",
@@ -5471,7 +5475,9 @@
    "세븐일레븐": "TDF)생미쉘초코칩마들렝175g"
   },
   "exclusive": false,
-  "photo": "https://www.7-eleven.co.kr/upload/product/3178530/407938.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/3178530/407938.1.jpg",
+  "fresh": "old",
+  "fresh_why": "CU 등록 번호가 12026번 (요즘 신상은 29121번 근처)"
  },
  {
   "name": "팝콘 붕어싸만코",
@@ -5512,7 +5518,8 @@
    "CU": "빙그레)팝콘붕어싸만코"
   },
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104949477.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104949477.jpg",
+  "fresh": "wait"
  },
  {
   "name": "바삭바삭 크런키 모나카",
@@ -5541,7 +5548,8 @@
   "listed": {
    "세븐일레븐": "롯데)바삭바삭크런키모나카150ml"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/128543.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/128543.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "투게더 스트로베리",
@@ -5574,7 +5582,8 @@
   "listed": {
    "세븐일레븐": "빙그레)투게더스트로베리710ml"
   },
-  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/142380.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/142380.1.jpg",
+  "fresh": "wait"
  },
  {
   "name": "이나피 러브 믹스",
@@ -5603,7 +5612,8 @@
   "listed": {
    "세븐일레븐": "PB)이나피러브믹스72g"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/133886.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/133886.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "돼지바 빵",
@@ -5642,7 +5652,8 @@
    "CU": "롯데)돼지바빵"
   },
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259030676_1.png"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259030676_1.png",
+  "fresh": "wait"
  },
  {
   "name": "요맘때 초코크러쉬 딸기",
@@ -5671,7 +5682,8 @@
   "listed": {
    "세븐일레븐": "빙그레)요맘때초코크러쉬딸기70m"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136345.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136345.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "헌터스 트러플 포테이토칩",
@@ -5700,7 +5712,8 @@
   "listed": {
    "세븐일레븐": "삼경)헌터스트러플포테이토칩40g"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136539.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136539.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "꼬깔콘 버터구이오징어맛",
@@ -5729,7 +5742,8 @@
   "listed": {
    "세븐일레븐": "롯데)꼬깔콘버터구이오징어맛67g"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136922.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/136922.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "포테토칩 버터갈릭새우맛",
@@ -5758,7 +5772,8 @@
   "listed": {
    "세븐일레븐": "농심)포테토칩버터갈릭새우맛55g"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137472.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137472.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "빅콘 캔털루프멜론",
@@ -5799,7 +5814,8 @@
    "CU": "크라운)빅콘캔털루프멜론"
   },
   "exclusive": false,
-  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111965231.jpg"
+  "photo": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111965231.jpg",
+  "fresh": "wait"
  },
  {
   "name": "찰떡아이스 IN 우주떡집",
@@ -5828,7 +5844,8 @@
   "listed": {
    "세븐일레븐": "롯데)찰떡아이스IN우주떡집90ml"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137698.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137698.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "씨지브이 팝콘 바질어니언맛",
@@ -5857,7 +5874,8 @@
   "listed": {
    "세븐일레븐": "CGV)씨지브이팝콘바질어니언맛50"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137922.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/137922.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "포켓몬스터 초코칩쿠키 2탄",
@@ -5886,7 +5904,8 @@
   "listed": {
    "세븐일레븐": "대산)포켓몬스터초코칩쿠키(2탄)"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/138225.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/138225.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "생생감자칩 감자전맛",
@@ -5915,7 +5934,8 @@
   "listed": {
    "세븐일레븐": "해태)생생감자칩감자전맛80g"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/138559.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/138559.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "블랙트러플 감자크래커",
@@ -5944,7 +5964,8 @@
   "listed": {
    "세븐일레븐": "에이트)블랙트러플감자크래커88g"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/139256.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/139256.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "산리오 자몽 요거트 모나카",
@@ -6016,7 +6037,9 @@
    "세븐일레븐": "롯데)구구콘160ml"
   },
   "exclusive": false,
-  "photo": "https://www.7-eleven.co.kr/upload/product/8801118/250606.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801118/250606.1.jpg",
+  "fresh": "old",
+  "fresh_why": "CU 등록 번호가 416번 (요즘 신상은 29121번 근처)"
  },
  {
   "name": "엔초바",
@@ -6058,7 +6081,9 @@
    "세븐일레븐": "빙그레)엔초바85ml"
   },
   "exclusive": false,
-  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/301169.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/301169.1.jpg",
+  "fresh": "old",
+  "fresh_why": "CU 등록 번호가 18539번 (요즘 신상은 29121번 근처)"
  },
  {
   "name": "토마토마",
@@ -6091,7 +6116,8 @@
   "listed": {
    "세븐일레븐": "빙그레)토마토마120ml"
   },
-  "photo": "https://www.7-eleven.co.kr/upload/product/8809713/220888.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/8809713/220888.1.jpg",
+  "fresh": "wait"
  },
  {
   "name": "흑당 아이스바",
@@ -6124,7 +6150,8 @@
   "listed": {
    "세븐일레븐": "제이스)흑당아이스바80ml"
   },
-  "photo": "https://www.7-eleven.co.kr/upload/product/4710122/204960.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/4710122/204960.1.jpg",
+  "fresh": "wait"
  },
  {
   "name": "쿠앤크 피스타치오",
@@ -6157,7 +6184,8 @@
   "listed": {
    "세븐일레븐": "빙그레)쿠앤크피스타치오70ml"
   },
-  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/668897.1.jpg"
+  "photo": "https://www.7-eleven.co.kr/upload/product/8801104/668897.1.jpg",
+  "fresh": "wait"
  },
  {
   "name": "랑그드샤 화이트초코 8입",
@@ -6186,7 +6214,8 @@
   "listed": {
    "세븐일레븐": "7P)랑그드샤화이트초코8입"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/601328.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/601328.jpg?w=400&h=400",
+  "fresh": "wait"
  },
  {
   "name": "랑그드샤 초코 8입",
@@ -6215,6 +6244,7 @@
   "listed": {
    "세븐일레븐": "7P)랑그드샤초코8입"
   },
-  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/601329.jpg?w=400&h=400"
+  "browser_photo": "https://static.7-elevenapp.co.kr/products/images/601329.jpg?w=400&h=400",
+  "fresh": "wait"
  }
 ]

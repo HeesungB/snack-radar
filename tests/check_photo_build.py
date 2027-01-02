@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from collect import ROOT, load
+from fresh import HIDDEN
 from insta import merged
 
 
@@ -20,11 +21,15 @@ def main():
         url = product.get("photo") or product.get("browser_photo")
         if url in product.get("bad_images", []):
             raise SystemExit(f"{product['id']} 제외한 사진이 다시 지정됐습니다.")
+        pid = product.get("shown_as", product["id"])
+        if product.get("fresh") in HIDDEN:
+            if pid in rows:
+                raise SystemExit(f"{pid} 신상인지 확인되지 않은 상품이 페이지에 있습니다.")
+            continue
         if not url:
             continue
         # 서버에서 확인한 사진이 없으면, 묶인 인스타그램 쪽 기록의 사진이 확인하지 못한 주소보다 먼저 쓰인다
         url = joined[product["id"]].get("photo") or url
-        pid = product.get("shown_as", product["id"])
         if rows.get(pid, {}).get("photo") != url:
             raise SystemExit(f"{pid} 사진 주소가 페이지와 다릅니다.")
         if url.startswith("img/") and not (ROOT / "docs" / url).is_file():
