@@ -43,6 +43,18 @@ class Pick(unittest.TestCase):
         p = got["생생감자칩 시오콘부맛"]
         self.assertEqual((p["price"], p["maker"], p["date"], p["date_type"]), (2000, "해태", "2026-12-23", "소개"))
 
+    def test_price_without_a_word_about_new_is_weak(self):
+        self.assertTrue(pick("7elevenkorea", "오늘의 간식\n오하요 저지우유푸딩 4,200원")["오하요 저지우유푸딩"]["weak"])
+        self.assertNotIn("weak", pick("7elevenkorea", "이번 주 신상\n오하요 저지우유푸딩 4,200원")["오하요 저지우유푸딩"])
+        self.assertNotIn("weak", pick("emart24_official", "12월 3주차 이마트24 신상\n📍[삼립] 꿀고구마보름달")["꿀고구마보름달"])
+
+    def test_weak_mark_is_lifted_once_a_post_says_new(self):
+        plain, new = post("오하요 저지우유푸딩 4,200원", 1, "2027-01-02T05:00:00+0000"), post("신상\n오하요 저지우유푸딩 4,200원", 2, "2027-01-03T05:00:00+0000")
+        box = {"next": 5001, "products": []}
+        for posts, weak in (([plain], True), ([plain, new], False), ([plain], False)):
+            insta.update(box, {"7elevenkorea": posts}, dt.date(2027, 1, 4))
+            self.assertEqual((len(box["products"]), box["products"][0]["weak"]), (1, weak))
+
     def test_release_day_on_the_line(self):
         got = pick("cu_official", "💜오직 CU에서만💜\n라즈베리머랭롤  4,900원 (1/3 출시 예정)\n고추장삼겹살김밥 3,700원")
         p = got["라즈베리머랭롤"]

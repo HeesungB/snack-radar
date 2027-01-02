@@ -4,7 +4,8 @@
 decisions.json 은 목록이고, 한 칸이 상품 하나(또는 건너뛸 글 묶음)다.
   {"action": "add",  "keys": [...], "name", "maker", "category", "feature", "stores": [...],
    "exclusive": bool, "date": "YYYY-MM-DD", "date_type": "출시|소개|확인", "price": 1700,
-   "different_from": [비슷하지만 다른 상품 id], "maybe_same": "같은 상품일 수도 있는 상품 이름"}
+   "different_from": [비슷하지만 다른 상품 id], "maybe_same": "같은 상품일 수도 있는 상품 이름",
+   "old_hint": "오래전부터 팔던 상품이라고 보는 까닭"}
   {"action": "merge", "keys": [...], "id": "기존 상품 id", ...바꿀 칸}
   {"action": "skip", "keys": [...], "reason": "..."}
 이름이나 바코드가 같으면 add 라도 자동으로 합친다. 비슷하기만 하면 멈추고 알려 준다.
@@ -116,7 +117,7 @@ def apply(decisions, inbox, products, seen, today):
         else:
             got = [inbox[k] for k in d["keys"]]
             new = {k: d[k] for k in ("name", "maker", "category", "feature", "stores", "exclusive",
-                                     "date", "date_type", "price", "maybe_same") if d.get(k) not in (None, "")}
+                                     "date", "date_type", "price", "maybe_same", "old_hint") if d.get(k) not in (None, "")}
             new["sources"] = sorted(({"name": g["source"], "url": g["url"]} for g in got),
                                     key=lambda s: s["name"] not in OFFICIAL)
             new["barcodes"] = sorted({g["barcode"] for g in got if g.get("barcode") and not g.get("shared")})
