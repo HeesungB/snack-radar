@@ -1,1 +1,32 @@
-{"regions": ["icn1"], "functions": {"api/posts.py": {"maxDuration": 300}, "api/marks.py": {"maxDuration": 15}}}
+{
+  "regions": [
+    "icn1"
+  ],
+  "framework": null,
+  "outputDirectory": "docs",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://heesungb.github.io"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/posts.py": {
+      "maxDuration": 300
+    },
+    "api/marks.py": {
+      "maxDuration": 15
+    }
+  }
+}

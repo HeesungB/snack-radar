@@ -27,7 +27,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler
 
 SHARED = "snack-radar-shared-list-00000001"  # 모두가 함께 쓰는 목록. template.html 의 LIST 와 같아야 한다
-ORIGINS = {"https://heesungb.github.io"}
+ORIGINS = {"https://snack-radar-seoul.vercel.app", "https://heesungb.github.io"}  # 뒤의 것은 옛 주소다. 아직 못 보낸 표시를 받는다
 KEEP = 365 * 24 * 3600  # 1년 동안 열지 않은 목록은 지워진다
 PER_MINUTE = 60  # 한 곳에서 1분에 받는 요청 수
 MAX_OPS, MAX_ITEMS, MAX_BODY = 200, 3000, 60_000
